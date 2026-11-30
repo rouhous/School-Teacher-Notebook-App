@@ -39,7 +39,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
 <section class="card" aria-label="تنزيل إضافة نور">
 <h2>أدوات نور للمعلم</h2>
 <p class="summary">تحضير الدروس، إدخال الدرجات، الاختبارات والدروس التفاعلية.</p>
-<a class="button" id="install-xpi" href="./files/Noor-Unified-v2.8.152-signed.xpi">تنزيل إضافة Firefox — 2.8.151</a>
+<a class="button" id="install-xpi" href="./files/Noor-Unified-v2.8.154-signed.xpi">تنزيل إضافة Firefox — 2.8.151</a>
 <p class="status" id="release-status">جارٍ التحقق من أحدث إصدار</p>
 <p class="status" id="browser-note" role="status" aria-live="polite"></p>
 </section>
@@ -78,7 +78,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
  const min=android?142:140;
  const link=document.getElementById('install-xpi');
  const note=document.getElementById('browser-note');
- if(android)link.setAttribute('download','Noor-Unified-v2.8.152-signed.xpi');
+ if(android)link.setAttribute('download','Noor-Unified-v2.8.154-signed.xpi');
  if(!firefox){
   note.textContent='أنت تستخدم متصفحًا غير Firefox أو متصفحًا داخليًا. افتح رابط المكتبة في Firefox نفسه؛ تنزيل XPI وحده لا يثبّت الإضافة.';
  }else if(version<min){
