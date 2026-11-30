@@ -6,7 +6,7 @@ import org.json.*;
 import java.time.*;
 public class ScheduleWidget extends AppWidgetProvider {
  public static void refresh(Context ctx){AppWidgetManager m=AppWidgetManager.getInstance(ctx);for(int i:m.getAppWidgetIds(new ComponentName(ctx,ScheduleWidget.class)))render(ctx,m,i);}
- @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){for(int id:ids)render(c,m,id);WidgetUpdateJob.schedule(c);}
+ @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){for(int id:ids)render(c,m,id);WidgetUpdateJob.schedule(c);LessonAlarmScheduler.scheduleNextBoundary(c);}
  private static void render(Context c,AppWidgetManager m,int id){
   RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget_schedule);JSONObject data=WidgetUi.snapshot(c);
   WidgetUi.text(c,v,"widget_date",LocalDate.now()+"  •  "+new String[]{"الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"}[LocalDate.now().getDayOfWeek().getValue()%7]);
