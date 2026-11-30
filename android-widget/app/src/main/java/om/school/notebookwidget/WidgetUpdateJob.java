@@ -8,7 +8,7 @@ import org.json.*;
 import java.io.*;
 import java.net.*;
 
-/** Every ~30 min: reads two small PUBLIC files from the site (no teacher data, no login):
+/** Every ~30 min: reads two small PUBLIC files from the site (widget-config.json and addons/widget/latest.json) (no teacher data, no login):
  *  widget-config.json (which shortcuts to show) and update.json (newest APK). A newer APK only posts a notification;
  *  the teacher taps it, downloads, and confirms the install. Nothing is installed silently. */
 public class WidgetUpdateJob extends JobService {
@@ -23,8 +23,9 @@ public class WidgetUpdateJob extends JobService {
     .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPeriodic(30*60*1000L).build());
   }catch(Exception ignored){}
  }
- private static String get(String name)throws Exception{
-  HttpURLConnection h=(HttpURLConnection)new URL(BASE+name).openConnection();
+ private static String get(String name)throws Exception{return getUrl(BASE+name);}
+ private static String getUrl(String address)throws Exception{
+  HttpURLConnection h=(HttpURLConnection)new URL(address).openConnection();
   h.setConnectTimeout(10000);h.setReadTimeout(10000);
   try(InputStream in=h.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
    byte[] b=new byte[4096];int n,total=0;
@@ -44,7 +45,7 @@ public class WidgetUpdateJob extends JobService {
       ScheduleWidget.refresh(c);WeeklyScheduleWidget.refresh(c);
      }
     }catch(Exception ignored){}
-    try{checkUpdate(c,sp,new JSONObject(get("update.json")));}catch(Exception ignored){}
+    try{checkUpdate(c,sp,new JSONObject(getUrl("https://rouhous.github.io/School-Teacher-Notebook-App/addons/widget/latest.json")));}catch(Exception ignored){}
    }finally{jobFinished(p,false);}
   }).start();
   return true;
@@ -54,10 +55,9 @@ public class WidgetUpdateJob extends JobService {
   int remote=u.getInt("versionCode");
   String url=u.optString("apkUrl","");
   Uri uri=Uri.parse(url);
-  // Only follow download links on this project's own GitHub locations.
-  boolean ok="https".equals(uri.getScheme())&&uri.getHost()!=null&&(
-   (uri.getHost().equals("github.com")&&uri.getPath()!=null&&uri.getPath().startsWith("/rouhous/School-Teacher-Notebook-App/"))
-   ||uri.getHost().equals("rouhous.github.io"));
+  if(uri.getScheme()==null)uri=Uri.parse("https://rouhous.github.io/School-Teacher-Notebook-App/addons/widget/").buildUpon().appendEncodedPath(url).build();
+  // Only follow download links on the notebook's own site (addons folder).
+  boolean ok="https".equals(uri.getScheme())&&"rouhous.github.io".equals(uri.getHost())&&uri.getPath()!=null&&uri.getPath().startsWith("/School-Teacher-Notebook-App/addons/");
   int local=c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionCode;
   if(!ok||remote<=local||sp.getInt("notifiedVersion",0)>=remote)return;
   NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);

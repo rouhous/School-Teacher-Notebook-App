@@ -22,6 +22,7 @@ final class WidgetUi {
   }catch(Exception ignored){}
   return in;
  }
+ static int ver(Context c){try{return c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionCode;}catch(Exception e){return 0;}}
  static int id(Context c,String name){return c.getResources().getIdentifier(name,"id",c.getPackageName());}
  static void text(Context c,RemoteViews v,String id,String txt){v.setTextViewText(id(c,id),txt);}
  static JSONObject snapshot(Context c){try{return new JSONObject(c.getSharedPreferences("widget",0).getString("snapshot","{}"));}catch(Exception e){return new JSONObject();}}
@@ -54,9 +55,9 @@ final class WidgetUi {
   boolean show=!keys[i].equals("grades");
   if(allowed!=null){show=false;for(int k=0;k<allowed.length();k++)if(keys[i].equals(allowed.optString(k)))show=true;}
   v.setViewVisibility(id(ctx,"action_"+keys[i]),show?android.view.View.VISIBLE:android.view.View.GONE);
-  Intent in=viewIntent(ctx,URL+"#widget-"+dest[i]);
+  Intent in=viewIntent(ctx,URL+"?wv="+ver(ctx)+"#widget-"+dest[i]);
   PendingIntent pi=PendingIntent.getActivity(ctx,500+i,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);v.setOnClickPendingIntent(id(ctx,"action_"+keys[i]),pi);
  }}
- static void open(Context c,RemoteViews v,String key,int req){Intent in=viewIntent(c,URL+"#widget-home");PendingIntent p=PendingIntent.getActivity(c,req,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);v.setOnClickPendingIntent(id(c,key),p);}
+ static void open(Context c,RemoteViews v,String key,int req){Intent in=viewIntent(c,URL+"?wv="+ver(c)+"#widget-home");PendingIntent p=PendingIntent.getActivity(c,req,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);v.setOnClickPendingIntent(id(c,key),p);}
  private WidgetUi(){}
 }
