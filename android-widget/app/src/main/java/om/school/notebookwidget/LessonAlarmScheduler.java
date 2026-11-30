@@ -8,7 +8,9 @@ import java.util.*;
 /** Local lesson alarms from the shared timetable snapshot.
  *  0.7.2: 4-week lookahead, stored ids so a new snapshot cancels stale alarms,
  *  confirmed-substitute alerts, duty-day morning alerts, a daily re-arm,
- *  and a one-time cleanup of the 0.7.1 alarm id range. */
+ *  and a one-time cleanup of the 0.7.1 alarm id range.
+ *  0.7.3: rolling widget-refresh alarm at every period boundary (start and end of each
+ *  timetable row) so the "now" highlight rolls on time even for periods the teacher has no slot in. */
 public final class LessonAlarmScheduler {
  private LessonAlarmScheduler(){}
  public static final String ACTION_DAILY_REARM="om.school.notebookwidget.DAILY_REARM";
@@ -17,6 +19,8 @@ public final class LessonAlarmScheduler {
  private static final int COVER_BASE=900000;   // substitute alerts
  private static final int DUTY_BASE=950000;    // duty morning alerts
  private static final int DAILY_ID=999999;     // daily re-arm
+ private static final int BOUNDARY_ID=980000;   // rolling widget "now" refresh at period boundaries
+ public static final String ACTION_WIDGET_BOUNDARY="om.school.notebookwidget.WIDGET_BOUNDARY";
  private static final int MAX_SLOTS=500;
 
  public static void schedule(Context context,String snapshot){
@@ -68,6 +72,7 @@ public final class LessonAlarmScheduler {
   }catch(Exception e){android.util.Log.w("LessonAlarm","Unable to schedule timetable",e);}
   storeIds(context,ids);
   scheduleDailyRearm(context,manager);
+  scheduleNextBoundary(context);
  }
 
  /** Re-arm about 04:35 every day so the lookahead window and new covers stay fresh. */
@@ -85,6 +90,49 @@ public final class LessonAlarmScheduler {
   }catch(Exception ignored){}
  }
 
+ /** Re-render both widgets at every period boundary (start and end of every timetable row),
+  *  not only the teacher's own slots, so the "now" highlight rolls on time. One rolling alarm:
+  *  each fire re-renders and schedules the next boundary. */
+ public static void scheduleNextBoundary(Context context){
+  AlarmManager manager=(AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
+  if(manager==null)return;
+  try{
+   String snapshot=context.getSharedPreferences("widget",0).getString("snapshot","");
+   if(snapshot.isEmpty())return;
+   JSONArray timing=new JSONObject(snapshot).optJSONArray("timing");
+   if(timing==null||timing.length()==0)return;
+   long nowMs=System.currentTimeMillis();
+   long next=-1;
+   for(int day=0;day<2;day++){
+    for(int i=0;i<timing.length();i++){
+     JSONObject t=timing.optJSONObject(i);if(t==null)continue;
+     String[] edges={startOf(t),endOf(t)};
+     for(String hhmm:edges){
+      Calendar at=parseTime(day,hhmm);if(at==null)continue;
+      long ms=at.getTimeInMillis();
+      if(ms>nowMs+2000&&(next<0||ms<next))next=ms;
+     }
+    }
+    if(next>=0)break;
+   }
+   if(next<0)return;
+   Intent intent=new Intent(context,LessonAlarmReceiver.class).setAction(ACTION_WIDGET_BOUNDARY);
+   PendingIntent pi=PendingIntent.getBroadcast(context,BOUNDARY_ID,intent,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+   if(Build.VERSION.SDK_INT>=31&&!manager.canScheduleExactAlarms())manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next,pi);
+   else if(Build.VERSION.SDK_INT>=23)manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next,pi);
+   else manager.setExact(AlarmManager.RTC_WAKEUP,next,pi);
+  }catch(Exception e){android.util.Log.w("LessonAlarm","Unable to schedule boundary refresh",e);}
+ }
+ private static Calendar parseTime(int addDays,String time){
+  try{
+   String[] x=time.trim().split(":");if(x.length<2)return null;
+   int h=Integer.parseInt(x[0]),minute=Integer.parseInt(x[1].replaceAll("[^0-9].*",""));
+   if(h>23||minute>59)return null;
+   Calendar at=Calendar.getInstance();at.add(Calendar.DATE,addDays);
+   at.set(Calendar.HOUR_OF_DAY,h);at.set(Calendar.MINUTE,minute);at.set(Calendar.SECOND,0);at.set(Calendar.MILLISECOND,0);
+   return at;
+  }catch(Exception e){return null;}
+ }
  private static JSONObject lessonTiming(JSONArray timing,int period){
   int lesson=0;
   for(int ti=0;ti<timing.length();ti++){JSONObject x=timing.optJSONObject(ti);if(x==null)continue;
