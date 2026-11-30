@@ -4,14 +4,43 @@
 'use strict';
 const LIB='../addons/';
 let connected=false;
+let updatesPending=false;
+const isAndroid=/Android/i.test(navigator.userAgent||'');
+const cmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0};
+// The widget app opens the notebook with ?wv=<its versionCode>; remember it to know whether an APK update exists.
+try{const wv=new URLSearchParams(location.search).get('wv');if(/^\d{1,6}$/.test(wv||''))localStorage.setItem('stn-widget-versioncode',wv);}catch(e){}
+function paintBadge(){
+ const nav=document.querySelector('.nav-btn[data-s="moe"]');
+ if(nav){let dot=nav.querySelector('.stn-update-dot');
+  if(updatesPending&&!dot){dot=document.createElement('span');dot.className='stn-update-dot';dot.setAttribute('aria-label','يوجد تحديث');dot.style.cssText='position:absolute;top:4px;inset-inline-end:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:#e11d48;border:2px solid #fff';nav.style.position='relative';nav.appendChild(dot);}
+  if(!updatesPending&&dot)dot.remove();}
+ updateLink();
+}
+async function checkUpdates(){
+ let pending=false;
+ try{
+  const noorInstalled=localStorage.getItem('stn-noor-version');
+  if(noorInstalled){
+   const r=await fetch(LIB+'latest.json?r='+Date.now(),{cache:'no-store',credentials:'omit'});
+   if(r.ok){const l=await r.json();if(/^\d+(\.\d+)*$/.test(l.version||'')&&cmp(l.version,noorInstalled)>0)pending=true;}
+  }
+  const wvInstalled=Number(localStorage.getItem('stn-widget-versioncode')||0);
+  if(isAndroid&&wvInstalled){
+   const r=await fetch(LIB+'widget/latest.json?r='+Date.now(),{cache:'no-store',credentials:'omit'});
+   if(r.ok){const l=await r.json();if(Number(l.versionCode)>wvInstalled)pending=true;}
+  }
+ }catch(e){}
+ updatesPending=pending;paintBadge();
+}
+setTimeout(checkUpdates,2500);setInterval(checkUpdates,6*60*60*1000);window.addEventListener('focus',()=>checkUpdates());
 
 function updateLink(){
  const anchor=document.querySelector('#sc-moe a[href="../addons/"]') || document.getElementById('noorFirefoxInstallService');
  if(!anchor)return;
  anchor.id='noorFirefoxInstallService';
  anchor.href=LIB;
- anchor.textContent=connected?'🧩 إضافة نور ✅':'🧩 إضافة نور';
- anchor.title=connected?'إضافة نور متصلة — فتح صفحة الإضافة':'فتح صفحة تنزيل إضافة نور وتثبيتها';
+ anchor.textContent=(connected?'🧩 إضافات ✅':'🧩 إضافات')+(updatesPending?' 🔴':'');
+ anchor.title=updatesPending?'يوجد تحديث — فتح صفحة الإضافات':(connected?'إضافة نور متصلة — فتح صفحة الإضافات':'فتح صفحة الإضافات: إضافة نور وويدجت أندرويد');
  anchor.setAttribute('aria-label',anchor.title);
  if(connected){
   anchor.dataset.addonConnected='true';
@@ -59,7 +88,9 @@ window.addEventListener('message',event=>{
  if(event.data.type==='STN_NOOR_MEMBERSHIP_ERROR'){const a=document.getElementById('noorFirefoxInstallService');if(a)a.title='لم تكتمل صلاحية إضافة نور؛ حدّث الجلسة وأعد فتح دفتر المعلم.';}
  if(event.data.type==='STN_NOOR_ADDON_CONNECTED'){
   connected=true;
+  try{if(/^\d+(\.\d+)*$/.test(String(event.data.version||'')))localStorage.setItem('stn-noor-version',String(event.data.version));}catch(e){}
   updateLink();
+  checkUpdates();
  }
 });
 
