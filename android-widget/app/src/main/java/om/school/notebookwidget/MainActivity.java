@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
     super.onCreate(state);
     boolean shared=getIntent()!=null && Intent.ACTION_SEND.equals(getIntent().getAction());
     if(shared)receiveSharedSchedule(getIntent());
+    WidgetUpdateJob.schedule(this);
     String cached=getSharedPreferences("widget",MODE_PRIVATE).getString("snapshot","");
     if(!cached.isEmpty())LessonAlarmScheduler.schedule(this,cached);
     getWindow().setStatusBarColor(0xFFF7FAF9);

@@ -49,7 +49,11 @@ final class WidgetUi {
   return j.toString();
  }
  static int[] kinds(JSONObject data){JSONArray timing=array(data,"timing");int[] a=new int[Math.min(10,timing.length())];for(int i=0;i<a.length;i++){String k=timing.optJSONObject(i)==null?"":timing.optJSONObject(i).optString("kind");a[i]="assembly".equals(k)?-1:("break".equals(k)?0:1);}return a;}
- static void shortcuts(Context ctx,RemoteViews v){String[] keys={"home","attendance","grades","now","reports"};String[] dest={"home","att","grades","live","reports"};for(int i=0;i<keys.length;i++){
+ static void shortcuts(Context ctx,RemoteViews v){String[] keys={"home","attendance","grades","now","reports"};String[] dest={"home","att","grades","live","reports"};JSONArray allowed=null;try{allowed=new JSONObject(ctx.getSharedPreferences("widget",0).getString("config","{}")).optJSONArray("shortcuts");}catch(Exception e){}
+ for(int i=0;i<keys.length;i++){
+  boolean show=!keys[i].equals("grades");
+  if(allowed!=null){show=false;for(int k=0;k<allowed.length();k++)if(keys[i].equals(allowed.optString(k)))show=true;}
+  v.setViewVisibility(id(ctx,"action_"+keys[i]),show?android.view.View.VISIBLE:android.view.View.GONE);
   Intent in=viewIntent(ctx,URL+"#widget-"+dest[i]);
   PendingIntent pi=PendingIntent.getActivity(ctx,500+i,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);v.setOnClickPendingIntent(id(ctx,"action_"+keys[i]),pi);
  }}
