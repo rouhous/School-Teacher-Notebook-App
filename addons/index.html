@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#075b47">
 <meta name="description" content="تنزيل إضافة نور لدفتر المعلم المدرسي وطريقة تثبيتها على الكمبيوتر وأندرويد.">
-<title>إضافة نور | دفتر المعلم المدرسي</title>
+<title>الإضافات | دفتر المعلم المدرسي</title>
 <style>
 :root{font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif;color:#173f35;background:#f8f5ec}
 *{box-sizing:border-box}
@@ -33,15 +33,22 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
 </style>
 </head>
 <body>
-<header><h1>🧩 إضافة نور</h1><p>دفتر المعلم المدرسي</p></header>
+<header><h1>🧩 الإضافات</h1><p>دفتر المعلم المدرسي</p></header>
 <main>
 <a class="back" href="../school-edition/school-notebook.html">↩ العودة إلى دفتر المعلم</a>
 <section class="card" aria-label="تنزيل إضافة نور">
 <h2>أدوات نور للمعلم</h2>
 <p class="summary">تحضير الدروس تلقائيًا، إدخال الدرجات، إدراج الاختبارات والأنشطة، وإضافة الدروس التفاعلية.</p>
-<a class="button" id="install-xpi" href="./files/Noor-Unified-v2.8.151-signed.xpi">تنزيل إضافة Firefox — 2.8.135</a>
+<a class="button" id="install-xpi" href="./files/Noor-Unified-v2.8.151-signed.xpi">تنزيل إضافة Firefox — 2.8.151</a>
 <p class="status" id="release-status">جارٍ التحقق من أحدث إصدار</p>
 <p class="status" id="browser-note" role="status" aria-live="polite"></p>
+</section>
+<section class="card" id="widget-card" aria-label="ويدجت أندرويد" hidden>
+<h2>📱 ويدجت دفتر المعلم (أندرويد)</h2>
+<p class="summary">جدول اليوم وتنبيهات الحصص على شاشة الهاتف الرئيسية.</p>
+<a class="button" id="install-apk" href="#">تنزيل الويدجت</a>
+<p class="status" id="widget-status">جارٍ التحقق من أحدث إصدار</p>
+<p class="status" style="color:#486257">بعد التنزيل افتح الملف واسمح بالتثبيت من هذا المتصفح إذا طُلب منك. التحديث يُثبَّت فوق النسخة الحالية.</p>
 </section>
 <h2 class="section">طريقة التثبيت</h2>
 <details id="desktop-guide">
@@ -98,6 +105,26 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
    status.textContent='تعذّر التحقق من أحدث إصدار. أعد تحميل الصفحة لاحقًا.';
   }
  })();
+
+ // Android widget app: shown only on Android phones.
+ if(android){
+  const card=document.getElementById('widget-card');
+  card.hidden=false;
+  (async()=>{
+   const st=document.getElementById('widget-status'),a=document.getElementById('install-apk');
+   try{
+    const r=await fetch('./widget/latest.json?refresh='+Date.now(),{cache:'no-store',credentials:'omit'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const l=await r.json();
+    const u=new URL(l.apkUrl,new URL('./widget/',location.href));
+    if(u.origin!==location.origin||!u.pathname.includes('/addons/widget/')||!u.pathname.endsWith('.apk'))throw new Error('bad address');
+    a.href=u.href;a.setAttribute('download',u.pathname.split('/').pop());
+    a.textContent='تنزيل الويدجت — '+l.versionName;
+    const have=Number(localStorage.getItem('stn-widget-versioncode')||0);
+    st.textContent=have&&Number(l.versionCode)>have?'🔴 يوجد تحديث. الإصدار الحالي: '+l.versionName:'الإصدار الحالي: '+l.versionName+(have&&Number(l.versionCode)<=have?' (مثبّت)':'');
+   }catch(_){st.textContent='تعذّر التحقق من أحدث إصدار. أعد تحميل الصفحة لاحقًا.';a.style.display='none';}
+  })();
+ }
  // Show an installed state only if the running extension explicitly confirms it.
  window.addEventListener('message',function(event){
   if(event.source!==window||event.origin!==location.origin||!event.data||typeof event.data!=='object')return;
