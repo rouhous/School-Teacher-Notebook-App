@@ -103,6 +103,50 @@ public class MainActivity extends Activity {
     setContentView(root);
     // No embedded WebView: use the user's installed default browser for WebAuthn and Web Push.
     // Remain in the native widget companion; open the PWA only on explicit user action.
+    maybePromptAlarmPermissions();
+  }
+  private boolean pendingPermissionChain=false;
+  /** One-time permission chain so lesson alarms and widget updates actually fire:
+   *  notifications (Android 13+), then exact alarms (Android 12+), then battery exemption. */
+  private void maybePromptAlarmPermissions(){
+    if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED
+       && !getSharedPreferences("widget",MODE_PRIVATE).getBoolean("prompted_notifications",false)){
+      getSharedPreferences("widget",MODE_PRIVATE).edit().putBoolean("prompted_notifications",true).apply();
+      pendingPermissionChain=true;
+      requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},1007);
+      return;
+    }
+    maybePromptExactAlarm();
+  }
+  private void maybePromptExactAlarm(){
+    final android.content.SharedPreferences p=getSharedPreferences("widget",MODE_PRIVATE);
+    if(Build.VERSION.SDK_INT>=31){
+      android.app.AlarmManager am=(android.app.AlarmManager)getSystemService(ALARM_SERVICE);
+      if(am!=null&&!am.canScheduleExactAlarms()&&!p.getBoolean("prompted_exact_alarm",false)){
+        p.edit().putBoolean("prompted_exact_alarm",true).apply();
+        android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
+          .setTitle("تنبيهات الحصص الدقيقة")
+          .setMessage("ليصلك تنبيه الحصة في وقته بدقة، اسمح للتطبيق بضبط منبهات دقيقة من إعدادات النظام.")
+          .setPositiveButton("فتح الإعدادات",(dlg,w)->{try{startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:"+getPackageName())));}catch(Exception e){try{startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName())));}catch(Exception ignored){}}})
+          .setNegativeButton("لاحقًا",null).create();
+        d.setOnDismissListener(x->maybePromptBatteryExemption());
+        d.show();
+        return;
+      }
+    }
+    maybePromptBatteryExemption();
+  }
+  private void maybePromptBatteryExemption(){
+    final android.content.SharedPreferences p=getSharedPreferences("widget",MODE_PRIVATE);
+    android.os.PowerManager pm=(android.os.PowerManager)getSystemService(POWER_SERVICE);
+    if(pm!=null&&!pm.isIgnoringBatteryOptimizations(getPackageName())&&!p.getBoolean("prompted_battery_exemption",false)){
+      p.edit().putBoolean("prompted_battery_exemption",true).apply();
+      new android.app.AlertDialog.Builder(this)
+        .setTitle("ثبات تنبيهات الويدجت")
+        .setMessage("حتى لا يؤخر النظام تنبيهات الحصص وتحديث الويدجت في الخلفية، استثنِ التطبيق من تحسين البطارية.")
+        .setPositiveButton("فتح الإعدادات",(dlg,w)->{try{startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,Uri.parse("package:"+getPackageName())));}catch(Exception ignored){}})
+        .setNegativeButton("لاحقًا",null).show();
+    }
   }
   private void requestAndroidNotificationPermission(){
     // Native Android notification permission; this does not grant WebView Web Push support.
@@ -115,6 +159,7 @@ public class MainActivity extends Activity {
     if(requestCode==1007 && (results.length==0||results[0]!=PackageManager.PERMISSION_GRANTED)){
       Toast.makeText(this,"يمكن السماح بإشعارات Android لاحقًا من إعدادات الهاتف",Toast.LENGTH_LONG).show();
     }
+    if(requestCode==1007 && pendingPermissionChain){pendingPermissionChain=false;maybePromptExactAlarm();}
   }
   private void requestOptionalFlashPermission(){
     // The flash is optional: do not block lesson alarms if permission is denied.
