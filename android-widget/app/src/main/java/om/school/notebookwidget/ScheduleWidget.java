@@ -19,17 +19,19 @@ public class ScheduleWidget extends AppWidgetProvider {
     if("assembly".equals(kind)){label="الطابور";subject="الطابور الصباحي";}
     else if("break".equals(kind)){label="فسحة";subject="استراحة";bg=R.drawable.widget_cell_break;}
     else{number++;label="ح"+number;subject=WidgetUi.slot(data,WidgetUi.weekday(),number);}
-    if(active){bg=R.drawable.widget_cell_active;current=label+" الآن  •  "+subject+"\n"+time;}
+    if(active){bg=R.drawable.widget_cell_active;current=label+" الآن • "+(subject.isEmpty()?"":subject+" • ")+time;}
    }else if(i<8 && !hasData){label="";subject=i==0?"شارك جدولك من دفتر المعلم":"";}
    v.setViewVisibility(WidgetUi.id(c,"daily_row_"+i),t==null?android.view.View.GONE:android.view.View.VISIBLE);
    WidgetUi.text(c,v,"day_label_"+i,label);WidgetUi.text(c,v,"day_time_"+i,time);WidgetUi.text(c,v,"day_class_"+i,subject);
    v.setInt(WidgetUi.id(c,"daily_row_"+i),"setBackgroundResource",bg);
   }
   if(!hasData)current="اربط الجدول عبر زر مشاركة في دفتر المعلم";
-  String notes=WidgetUi.todayNotes(data);
-  if(!notes.isEmpty())current=current.isEmpty()?notes:current+"\n"+notes;
   WidgetUi.text(c,v,"widget_current",current);
   v.setViewVisibility(WidgetUi.id(c,"widget_current"),current.isEmpty()?android.view.View.GONE:android.view.View.VISIBLE);
+  // Duty and confirmed-substitute notes get their own row below the now-line; hidden when neither applies.
+  String notes=WidgetUi.todayNotes(data);
+  WidgetUi.text(c,v,"widget_notes",notes);
+  v.setViewVisibility(WidgetUi.id(c,"widget_notes"),notes.isEmpty()?android.view.View.GONE:android.view.View.VISIBLE);
   WidgetUi.shortcuts(c,v);WidgetUi.open(c,v,"widget_title",800);WidgetUi.open(c,v,"widget_current",801);
   m.updateAppWidget(id,v);
  }
