@@ -9,27 +9,27 @@
 <style>
 :root{font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif;color:#173f35;background:#f8f5ec}
 *{box-sizing:border-box}
-body{margin:0;line-height:1.8;min-width:300px}
+body{margin:0;line-height:1.5;min-width:300px}
 a{color:#075c48}
-header{background:linear-gradient(110deg,#075b47,#0d8066);color:white;padding:25px 18px;border-bottom:5px solid #b48a38;text-align:center}
-header h1{font-size:clamp(1.45rem,5vw,2.1rem);margin:0}
-header p{margin:5px 0 0;color:#e9f7ef;font-size:.94rem}
-main{max-width:660px;padding:20px 15px 40px;margin:auto}
-.back{display:inline-block;margin:0 0 17px;padding:7px 15px;background:white;border:1px solid #d9d0b5;border-radius:12px;text-decoration:none;font-weight:700}
-.card{background:#fff;border:1px solid #e2e6d9;border-radius:19px;padding:clamp(20px,5vw,28px);margin-bottom:20px;box-shadow:0 6px 24px #194b3414;text-align:center}
-.card h2{font-size:clamp(1.18rem,4.4vw,1.55rem);margin:0 0 10px}
-.summary{color:#486257;margin:0 auto 20px;max-width:540px;line-height:2}
-.button{display:inline-block;background:#087a5b;color:white;text-decoration:none;border-radius:14px;padding:13px 24px;font-weight:800;min-width:min(100%,280px);box-shadow:0 3px 8px #087a5b20}
+header{background:linear-gradient(110deg,#075b47,#0d8066);color:white;padding:12px 14px;border-bottom:4px solid #b48a38;text-align:center}
+header h1{font-size:1.25rem;margin:0}
+header p{margin:2px 0 0;color:#e9f7ef;font-size:.8rem}
+main{max-width:660px;padding:10px 12px 24px;margin:auto}
+.back{display:inline-block;margin:0 0 8px;padding:5px 10px;background:white;border:1px solid #d9d0b5;border-radius:10px;text-decoration:none;font-weight:700;font-size:.82rem}
+.card{background:#fff;border:1px solid #e2e6d9;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px #194b3414;text-align:center}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.summary{color:#486257;margin:0 0 8px;font-size:.82rem;line-height:1.6}
+.button{display:inline-block;background:#087a5b;color:white;text-decoration:none;border-radius:10px;padding:9px 18px;font-weight:800;font-size:.92rem;min-width:min(100%,230px);box-shadow:0 3px 8px #087a5b20}
 .button:hover{background:#056d50}
-.status{min-height:1.4em;color:#146c42;font-size:.88rem;margin:12px 0 0}
-.section{font-size:1.16rem;margin:25px 0 12px}
-details{background:white;border:1px solid #e5dfcc;border-radius:14px;padding:12px 17px;margin:11px 0}
+.status{min-height:1.2em;color:#146c42;font-size:.78rem;margin:6px 0 0}
+.note{color:#486257;font-size:.75rem;margin:6px 0 0}
+.section{font-size:.98rem;margin:12px 0 8px}
+details{background:white;border:1px solid #e5dfcc;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.85rem}
 summary{cursor:pointer;font-weight:800;color:#075b47}
-ol{padding-inline-start:24px;margin:11px 0 5px}
-li{margin:8px 0}
-footer{text-align:center;color:#677a70;font-size:.8rem;margin-top:30px}
+ol{padding-inline-start:22px;margin:8px 0 4px}
+li{margin:6px 0}
+footer{text-align:center;color:#677a70;font-size:.75rem;margin-top:14px}
 a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3px}
-@media(max-width:450px){header{padding:20px 12px}main{padding:15px 12px 30px}.card{padding:20px 15px}.back{font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -38,7 +38,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
 <a class="back" href="../school-edition/school-notebook.html">↩ العودة إلى دفتر المعلم</a>
 <section class="card" aria-label="تنزيل إضافة نور">
 <h2>أدوات نور للمعلم</h2>
-<p class="summary">تحضير الدروس تلقائيًا، إدخال الدرجات، إدراج الاختبارات والأنشطة، وإضافة الدروس التفاعلية.</p>
+<p class="summary">تحضير الدروس، إدخال الدرجات، الاختبارات والدروس التفاعلية.</p>
 <a class="button" id="install-xpi" href="./files/Noor-Unified-v2.8.151-signed.xpi">تنزيل إضافة Firefox — 2.8.151</a>
 <p class="status" id="release-status">جارٍ التحقق من أحدث إصدار</p>
 <p class="status" id="browser-note" role="status" aria-live="polite"></p>
@@ -48,7 +48,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
 <p class="summary">جدول اليوم وتنبيهات الحصص على شاشة الهاتف الرئيسية.</p>
 <a class="button" id="install-apk" href="#">تنزيل الويدجت</a>
 <p class="status" id="widget-status">جارٍ التحقق من أحدث إصدار</p>
-<p class="status" style="color:#486257">بعد التنزيل افتح الملف واسمح بالتثبيت من هذا المتصفح إذا طُلب منك. التحديث يُثبَّت فوق النسخة الحالية.</p>
+<p class="note">افتح الملف بعد التنزيل واسمح بالتثبيت. التحديث يُثبَّت فوق النسخة الحالية.</p>
 </section>
 <h2 class="section">طريقة التثبيت</h2>
 <details id="desktop-guide">
@@ -78,7 +78,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
  const min=android?142:140;
  const link=document.getElementById('install-xpi');
  const note=document.getElementById('browser-note');
- document.getElementById(android?'android-guide':'desktop-guide').open=true;
  if(android)link.setAttribute('download','Noor-Unified-v2.8.151-signed.xpi');
  if(!firefox){
   note.textContent='أنت تستخدم متصفحًا غير Firefox أو متصفحًا داخليًا. افتح رابط المكتبة في Firefox نفسه؛ تنزيل XPI وحده لا يثبّت الإضافة.';
