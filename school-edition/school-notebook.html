@@ -13,7 +13,7 @@
 <script>
 const schoolNotebookCredential=schoolAuthRestore();
 const schoolNotebookOffline=(!navigator.onLine&&window.schoolOfflinePin?.active())||null;
-const schoolNotebookSubject=schoolNotebookOffline?.subject||(()=>{try{return String(JSON.parse(atob(schoolNotebookCredential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||'')}catch{return sessionStorage.getItem('school-notebook-passkey-subject-v1')||''}})();
+const schoolNotebookSubject=schoolNotebookOffline?.subject||(()=>{try{return String(JSON.parse(atob(schoolNotebookCredential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||'')}catch{return (function(){const s=sessionStorage.getItem('school-notebook-passkey-subject-v1');if(s)return s;if(typeof schoolTeacherSessionActive==='function'&&schoolTeacherSessionActive()){const m=localStorage.getItem('school-notebook-passkey-subject-v1')||'';if(m){sessionStorage.setItem('school-notebook-passkey-subject-v1',m);return m}}return ''})()}})();
 const schoolNotebookKey='school-notebook-v1:'+schoolNotebookSubject+':data';
 async function schoolNotebookPasskeyToken(){
  if(!window.schoolPasskey)await new Promise(resolve=>{window.addEventListener('school-passkey-ready',resolve,{once:true});setTimeout(resolve,12000)});
