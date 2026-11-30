@@ -10,7 +10,7 @@ public class ScheduleWidget extends AppWidgetProvider {
  private static void render(Context c,AppWidgetManager m,int id){
   RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget_schedule);JSONObject data=WidgetUi.snapshot(c);
   WidgetUi.text(c,v,"widget_date",LocalDate.now()+"  •  "+new String[]{"الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"}[LocalDate.now().getDayOfWeek().getValue()%7]);
-  JSONArray timing=WidgetUi.array(data,"timing");int number=0;String current="لا توجد حصة جارية الآن";boolean hasData=timing.length()>0;
+  JSONArray timing=WidgetUi.array(data,"timing");int number=0;String current="";boolean hasData=timing.length()>0;
   for(int i=0;i<10;i++){
    String label="",time="",subject="";boolean active=false;int bg=R.drawable.widget_cell;
    JSONObject t=i<timing.length()?timing.optJSONObject(i):null;
@@ -26,7 +26,10 @@ public class ScheduleWidget extends AppWidgetProvider {
    v.setInt(WidgetUi.id(c,"daily_row_"+i),"setBackgroundResource",bg);
   }
   if(!hasData)current="اربط الجدول عبر زر مشاركة في دفتر المعلم";
+  String notes=WidgetUi.todayNotes(data);
+  if(!notes.isEmpty())current=current.isEmpty()?notes:current+"\n"+notes;
   WidgetUi.text(c,v,"widget_current",current);
+  v.setViewVisibility(WidgetUi.id(c,"widget_current"),current.isEmpty()?android.view.View.GONE:android.view.View.VISIBLE);
   WidgetUi.shortcuts(c,v);WidgetUi.open(c,v,"widget_title",800);WidgetUi.open(c,v,"widget_current",801);
   m.updateAppWidget(id,v);
  }

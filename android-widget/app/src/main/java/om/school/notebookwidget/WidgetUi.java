@@ -10,6 +10,18 @@ import java.util.*;
 
 final class WidgetUi {
  static final String URL="https://rouhous.github.io/School-Teacher-Notebook-App/school-edition/school-notebook.html";
+ /** Prefer the installed PWA (Chrome/Samsung WebAPK, package org.chromium.webapk.*) whose scope covers this URL; otherwise let Android open the default browser. */
+ static Intent viewIntent(Context c,String url){
+  Intent in=new Intent(Intent.ACTION_VIEW,Uri.parse(url));in.addCategory(Intent.CATEGORY_BROWSABLE);
+  try{
+   List<android.content.pm.ResolveInfo> list=c.getPackageManager().queryIntentActivities(in,0);
+   for(android.content.pm.ResolveInfo r:list){
+    String pkg=r.activityInfo==null?null:r.activityInfo.packageName;
+    if(pkg!=null&&pkg.startsWith("org.chromium.webapk")){in.setPackage(pkg);break;}
+   }
+  }catch(Exception ignored){}
+  return in;
+ }
  static int id(Context c,String name){return c.getResources().getIdentifier(name,"id",c.getPackageName());}
  static void text(Context c,RemoteViews v,String id,String txt){v.setTextViewText(id(c,id),txt);}
  static JSONObject snapshot(Context c){try{return new JSONObject(c.getSharedPreferences("widget",0).getString("snapshot","{}"));}catch(Exception e){return new JSONObject();}}
@@ -27,11 +39,20 @@ final class WidgetUi {
    if(x!=null&&LocalDate.now().toString().equals(x.optString("date"))&&period==x.optInt("period")&&"confirmed".equals(x.optString("status","confirmed")))join.add("احتياط "+x.optString("classId",""));}
   String s=join.toString();return s.isEmpty()?"—":s;
  }
+ static boolean dutyToday(JSONObject data){JSONArray d=array(data,"duty");for(int i=0;i<d.length();i++)if(d.optInt(i,-1)==weekday())return true;return false;}
+ static String todayNotes(JSONObject data){
+  StringJoiner j=new StringJoiner("\n");
+  if(dutyToday(data))j.add("📣 أنت مناوب اليوم");
+  JSONArray a=array(data,"cover");String today=LocalDate.now().toString();
+  for(int i=0;i<a.length();i++){JSONObject x=a.optJSONObject(i);
+   if(x!=null&&today.equals(x.optString("date"))&&"confirmed".equals(x.optString("status","confirmed")))j.add("لديك حصة احتياط: الحصة "+x.optInt("period")+"، الصف "+x.optString("classId",""));}
+  return j.toString();
+ }
  static int[] kinds(JSONObject data){JSONArray timing=array(data,"timing");int[] a=new int[Math.min(10,timing.length())];for(int i=0;i<a.length;i++){String k=timing.optJSONObject(i)==null?"":timing.optJSONObject(i).optString("kind");a[i]="assembly".equals(k)?-1:("break".equals(k)?0:1);}return a;}
  static void shortcuts(Context ctx,RemoteViews v){String[] keys={"home","attendance","grades","now","reports"};String[] dest={"home","att","grades","live","reports"};for(int i=0;i<keys.length;i++){
-  Intent in=new Intent(Intent.ACTION_VIEW,Uri.parse(URL+"#widget-"+dest[i]));in.addCategory(Intent.CATEGORY_BROWSABLE);
+  Intent in=viewIntent(ctx,URL+"#widget-"+dest[i]);
   PendingIntent pi=PendingIntent.getActivity(ctx,500+i,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);v.setOnClickPendingIntent(id(ctx,"action_"+keys[i]),pi);
  }}
- static void open(Context c,RemoteViews v,String key,int req){Intent in=new Intent(Intent.ACTION_VIEW,Uri.parse(URL+"#widget-home"));PendingIntent p=PendingIntent.getActivity(c,req,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);v.setOnClickPendingIntent(id(c,key),p);}
+ static void open(Context c,RemoteViews v,String key,int req){Intent in=viewIntent(c,URL+"#widget-home");PendingIntent p=PendingIntent.getActivity(c,req,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);v.setOnClickPendingIntent(id(c,key),p);}
  private WidgetUi(){}
 }
