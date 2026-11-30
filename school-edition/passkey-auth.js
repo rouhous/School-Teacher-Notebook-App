@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.105.0';
 const ROOT='https://czljzhwmtqmtmlsbwgyz.supabase.co';
-const client=createClient(ROOT,'sb_publishable_fwWBrwdO6rsJxzQRS1dfLw_laESLi4U',{auth:{experimental:{passkey:true},storage:sessionStorage,storageKey:'school-notebook-passkey-auth-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const client=createClient(ROOT,'sb_publishable_fwWBrwdO6rsJxzQRS1dfLw_laESLi4U',{auth:{experimental:{passkey:true},storage:localStorage,storageKey:'school-notebook-passkey-auth-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const SUBKEY='school-notebook-passkey-subject-v1';
 const ENROLLED_KEY='school-notebook-passkey-enrolled-v1';
 async function call(path,payload,token){
@@ -22,6 +22,8 @@ async function registerWithGoogle(credential){
  const result=await client.auth.registerPasskey();
  if(result.error)throw result.error;
  sessionStorage.setItem(SUBKEY,bootstrap.google_sub);
+ localStorage.setItem(SUBKEY,bootstrap.google_sub);
+ schoolTeacherSessionMark();
  localStorage.setItem(ENROLLED_KEY,'1');
  return result.data;
 }
@@ -34,15 +36,18 @@ async function signIn(){
  const verify=await call('school-passkey-identity',{action:'resolve'},access);
  if(!verify?.data?.approved)throw Error('NOT_APPROVED');
  sessionStorage.setItem(SUBKEY,verify.google_sub);
+ localStorage.setItem(SUBKEY,verify.google_sub);
+ schoolTeacherSessionMark();
  localStorage.setItem(ENROLLED_KEY,'1');
  return {...verify,role:'teacher'};
 }
 async function existing(){
+ if(!schoolTeacherSessionActive()){await client.auth.signOut().catch(()=>{});sessionStorage.removeItem(SUBKEY);localStorage.removeItem(SUBKEY);schoolTeacherSessionClear();return false;}
  const access=await token();
  if(!access)return false;
- try{const r=await call('school-passkey-identity',{action:'resolve'},access);sessionStorage.setItem(SUBKEY,r.google_sub);return true;}catch{sessionStorage.removeItem(SUBKEY);return false;}
+ try{const r=await call('school-passkey-identity',{action:'resolve'},access);sessionStorage.setItem(SUBKEY,r.google_sub);localStorage.setItem(SUBKEY,r.google_sub);return true;}catch{sessionStorage.removeItem(SUBKEY);return false;}
 }
-async function signOut(){await client.auth.signOut();sessionStorage.removeItem(SUBKEY);}
+async function signOut(){await client.auth.signOut();sessionStorage.removeItem(SUBKEY);localStorage.removeItem(SUBKEY);schoolTeacherSessionClear();}
 window.schoolPasskey={registerWithGoogle,signIn,token,existing,signOut,getSubject:()=>sessionStorage.getItem(SUBKEY)||'',friendlyPasskeyError};
 window.dispatchEvent(new Event('school-passkey-ready'));
 
@@ -109,9 +114,11 @@ if(document.getElementById('teacher-google')){
   (async()=>{
    let promptRequired=true;
    try{
-    const access=await token();
-    if(access){
-     try{const teacher=await call('school-passkey-identity',{action:'resolve'},access);if(teacher.data?.approved){sessionStorage.setItem(SUBKEY,teacher.google_sub);route('teacher');return}}catch(e){/* Reauthenticate as teacher. */}
+    if(schoolTeacherSessionActive()){
+     const access=await token();
+     if(access){
+      try{const teacher=await call('school-passkey-identity',{action:'resolve'},access);if(teacher.data?.approved){sessionStorage.setItem(SUBKEY,teacher.google_sub);localStorage.setItem(SUBKEY,teacher.google_sub);route('teacher');return}}catch(e){/* Reauthenticate as teacher. */}
+     }
     }
    }catch(e){/* Request a fresh passkey assertion if a cached session cannot be restored. */}
    if(promptRequired&&document.visibilityState!=='hidden'&&!running){
