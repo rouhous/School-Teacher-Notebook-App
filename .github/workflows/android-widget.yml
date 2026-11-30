@@ -6,7 +6,8 @@ on:
       - 'android-widget/**'
       - '.github/workflows/android-widget.yml'
 permissions:
-  contents: read
+  contents: write
+  actions: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -76,3 +77,28 @@ jobs:
           name: School-Teacher-Notebook-Android-debug
           path: android-widget/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      # Publish the signed APK to the notebook's own Pages site (addons/widget) with a version feed,
+      # exactly like the Noor extension. Only on main; the app and the addons page read latest.json.
+      - name: Publish signed APK to the Pages site
+        if: ${{ env.HAS_SIGNING_KEY == 'true' && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VC=$(sed -n "s/.*versionCode \([0-9]*\).*/\1/p" android-widget/app/build.gradle | head -1)
+          VN=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" android-widget/app/build.gradle | head -1)
+          test -n "$VC" && test -n "$VN"
+          APK="School-Teacher-Notebook-Widget-$VN.apk"
+          git pull --rebase origin main
+          mkdir -p addons/widget
+          rm -f addons/widget/*.apk
+          cp android-widget/app/build/outputs/apk/release/app-release.apk "addons/widget/$APK"
+          printf '{\n  "versionCode": %s,\n  "versionName": "%s",\n  "apkUrl": "%s",\n  "publishedAt": "%s"\n}\n' "$VC" "$VN" "$APK" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > addons/widget/latest.json
+          # Legacy feed read by already-installed 0.7.0 apps; points to the same Pages APK.
+          printf '{"versionCode":%s,"versionName":"%s","apkUrl":"https://rouhous.github.io/School-Teacher-Notebook-App/addons/widget/%s"}\n' "$VC" "$VN" "$APK" > android-widget/update.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add addons/widget android-widget/update.json
+          git commit -m "Publish widget app $VN to the Pages site"
+          git push origin HEAD:main
+          gh workflow run publish-school-site.yml --ref main
