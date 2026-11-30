@@ -1,5 +1,5 @@
 const CACHE_PREFIX='school-pwa-';
-const CACHE_NAME='school-pwa-20261130-addons-hub';
+const CACHE_NAME='school-pwa-20261130-widget-refresh';
 const SHELL=['./','./index.html','./manifest.webmanifest','./assets/school-icon-192.png','./assets/school-icon-512.png','./assets/school-home-reference-clean1.png','./assets/school-home-reference-clean2.png','./assets/school-home-approved.png','./school-edition/school-notebook.html','./school-edition/update-banner.js','./school-edition/session-auth.js','./school-edition/offline-pin.js','./school-edition/passkey-auth.js','./school-edition/manifest.webmanifest'];
 const REQUIRED=['./','./index.html','./school-edition/school-notebook.html','./school-edition/update-banner.js','./school-edition/session-auth.js','./school-edition/offline-pin.js'];
 async function openBuildCache(){return caches.open(CACHE_NAME)}
