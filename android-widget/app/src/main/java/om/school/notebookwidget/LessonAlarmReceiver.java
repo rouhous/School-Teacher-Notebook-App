@@ -21,6 +21,13 @@ public class LessonAlarmReceiver extends BroadcastReceiver {
    }catch(Exception ignored){}finally{pending.finish();}}).start();
    return;
   }
+  if(LessonAlarmScheduler.ACTION_WIDGET_BOUNDARY.equals(action)){
+   // A period boundary arrived: roll the "now" highlight, then schedule the next boundary.
+   ScheduleWidget.refresh(context);
+   WeeklyScheduleWidget.refresh(context);
+   LessonAlarmScheduler.scheduleNextBoundary(context);
+   return;
+  }
   // Update highlighted timetable rows whenever a lesson alarm arrives.
   ScheduleWidget.refresh(context);
   WeeklyScheduleWidget.refresh(context);
