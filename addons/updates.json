@@ -811,6 +811,16 @@
               "strict_min_version": "140.0"
             }
           }
+        },
+        {
+          "version": "2.8.156",
+          "update_link": "https://rouhous.github.io/School-Teacher-Notebook-App/addons/files/Noor-Unified-v2.8.156-signed.xpi",
+          "update_hash": "sha256:8441eeee487e3d89058f85291bbf90f8fba94838af67463981a7dd22ade59a62",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
         }
       ]
     }
