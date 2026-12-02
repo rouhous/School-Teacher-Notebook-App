@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>تواصل مع جاهز لِنور</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Noto Sans Arabic',Tahoma,Arial,sans-serif;background:#e6f0ea;color:#214b3e;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;background:#f7fcf9;box-shadow:0 0 30px #082c2030}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;background:linear-gradient(115deg,#075b49,#0a765d)}
+header img{width:40px;height:40px}
+header .t{font-size:17px;font-weight:800;line-height:1.2}header .t b{color:#e2ccff}
+header .s{font-size:11px;opacity:.9;font-weight:400;display:block}
+header .id{margin-right:auto;font-size:11px;background:#ffffff22;border-radius:10px;padding:3px 9px;direction:ltr}
+#list{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.m{max-width:84%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 3px #082c2020}
+.m .tm{display:block;font-size:10px;opacity:.65;margin-top:2px}
+.m.teacher{align-self:flex-start;background:linear-gradient(#7b3fb0,#5b2a86);color:#fff;border-bottom-right-radius:5px}
+.m.support{align-self:flex-end;background:#fff;border:1px solid #cfe3d7;border-bottom-left-radius:5px}
+.m.system{align-self:center;background:#ece2f7;color:#5b2a86;font-size:12.5px;font-weight:700;text-align:center;max-width:92%}
+.code{align-self:stretch;max-width:100%;background:#fff;border:2px solid #7b3fb0;border-radius:16px;padding:12px;text-align:center;box-shadow:0 4px 12px #5b2a8630}
+.code h4{color:#5b2a86;font-size:15px;margin-bottom:6px}
+.code textarea{width:100%;height:70px;border:1px solid #cdb9e6;border-radius:9px;background:#f3ecfb;padding:7px;font:11px/1.4 monospace;direction:ltr;resize:none;color:#36184f}
+.code small{display:block;color:#5b6b62;font-size:11.5px;margin-top:6px;line-height:1.6}
+.btn{border:1px solid #4a2270;border-bottom:4px solid #36184f;border-radius:11px;background:linear-gradient(#7b3fb0,#5b2a86);color:#fff;font:800 14px inherit;font-family:inherit;padding:9px 16px;cursor:pointer}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.g{background:linear-gradient(#fff,#eef4f0);color:#4a6355;border:1px solid #c9d8cd;border-bottom:4px solid #b9ccbf}
+.chips{display:flex;gap:6px;padding:4px 12px 0;overflow-x:auto}
+.chips button{flex:none;border:1px solid #b79ad8;background:#f3ecfb;color:#5b2a86;border-radius:16px;padding:5px 12px;font:700 12px inherit;font-family:inherit;cursor:pointer}
+form.c{display:flex;gap:7px;padding:10px 12px 12px;align-items:flex-end}
+form.c textarea{flex:1;min-height:42px;max-height:110px;border:1px solid #b9d6c5;border-radius:14px;padding:9px 12px;font:14px/1.5 inherit;font-family:inherit;resize:none;background:#fff;color:#214b3e}
+.ic{width:44px;height:44px;flex:none;padding:0;font-size:20px;display:flex;align-items:center;justify-content:center}
+#sheet{position:fixed;inset:0;background:#0b3d3199;display:none;align-items:flex-end;justify-content:center;z-index:5}
+#sheet.on{display:flex}
+#sheet .box{width:100%;max-width:520px;background:#f7fcf9;border-radius:20px 20px 0 0;padding:16px;max-height:92%;overflow:auto;border-top:6px solid #7b3fb0}
+#sheet h3{color:#5b2a86;margin-bottom:8px;font-size:17px}
+#sheet label{display:block;font-size:12px;font-weight:800;color:#0d6b53;margin:9px 0 3px}
+#sheet input,#sheet select{width:100%;min-height:40px;border:1px solid #b9d6c5;border-radius:9px;padding:7px 10px;font:14px inherit;font-family:inherit;background:#fff;color:#214b3e}
+#sheet .row{display:flex;gap:8px;margin-top:14px}#sheet .row .btn{flex:1}
+.hint{font-size:11.5px;color:#5b6b62;line-height:1.6;margin-top:4px}
+#prev{max-width:100%;max-height:160px;border-radius:10px;margin-top:8px;display:none;border:1px solid #ccc}
+#err{color:#b3261e;font-size:12.5px;font-weight:700;margin-top:8px;min-height:18px}
+.offline{background:#ffe9e7;color:#b3261e;text-align:center;font-size:12px;font-weight:700;padding:4px;display:none}
+</style>
+</head>
+<body>
+<div class="app">
+ <header><img src="jn.png" alt=""><div class="t">جاهز <b>لِنور</b><span class="s">الدعم والاشتراك</span></div><div class="id" id="who"></div></header>
+ <div class="offline" id="off">لا يوجد اتصال. نعيد المحاولة…</div>
+ <div id="list"></div>
+ <div class="chips"><button data-q="كيف أدفع وأفعّل اشتراكي؟">كيف أدفع؟</button><button data-q="ما أسعار الباقات؟">الأسعار</button><button data-q="عندي مشكلة في الإضافة">مشكلة في الإضافة</button><button id="rc">إرسال إيصال دفع</button></div>
+ <form class="c" id="f"><textarea id="t" rows="1" placeholder="اكتب سؤالك هنا…"></textarea><button class="btn ic" type="submit" aria-label="إرسال">➤</button></form>
+</div>
+<div id="sheet"><div class="box">
+ <h3>إرسال إيصال الدفع</h3>
+ <label>الباقة</label><select id="plan"></select>
+ <label>المبلغ المحوَّل (ر.ع)</label><input id="amt" inputmode="decimal">
+ <label>طريقة الدفع</label><input id="meth" placeholder="مثال: تحويل بنكي">
+ <label>اسم صاحب التحويل</label><input id="snd">
+ <label>رقم العملية (إن وجد)</label><input id="ref" dir="ltr">
+ <label>صورة الإيصال</label><input id="img" type="file" accept="image/jpeg,image/png,image/webp"><img id="prev" alt="">
+ <div class="hint">أخفِ الأجزاء الشخصية الأخرى إن أردت، المهم أن يظهر المبلغ والتاريخ والمرسل. الصورة تُحفظ بشكل خاص ولا يراها غير فريق الدعم.</div>
+ <div id="err"></div>
+ <div class="row"><button class="btn g" id="cx" type="button">إلغاء</button><button class="btn" id="go" type="button">إرسال</button></div>
+</div></div>
+<script>
+// Identity comes from the extension in the URL FRAGMENT (never sent to any server): #nid=<noor id>&t=<per-install secret>
+const API='https://czljzhwmtqmtmlsbwgyz.supabase.co/functions/v1/jahez-chat';
+const H=new URLSearchParams(location.hash.slice(1));
+const DEMO=H.get('demo')==='1';
+const NID=H.get('nid')||'',TOK=H.get('t')||'';
+const clean=(v,n)=>String(v||'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+const NM=clean(H.get('nm'),60),SUB=clean(H.get('sub'),150);
+let regSent=false;
+const $=id=>document.getElementById(id);
+let last=0,busy=false;
+$('who').textContent=NID?((NM?NM+' · ':'')+'نور: '+NID):'';
+async function call(action,extra){
+  if(DEMO)return demo(action,extra);
+  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,noor_id:NID,token:TOK,...extra})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j;
+}
+const AR={bad_identity:'افتح هذه النافذة من زر «تواصل معنا» داخل الإضافة.',rate_limited:'رسائل كثيرة في وقت قصير. حاول بعد قليل.',too_many_devices:'تعذر فتح محادثة جديدة. راسلنا من الجهاز الأول.',bad_amount:'المبلغ غير صحيح.',bad_plan:'اختر الباقة.',bad_mime:'اختر صورة JPG أو PNG.',no_image:'لم تصل الصورة، أعد المحاولة.'};
+const msg=e=>AR[e.message]||'حدث خطأ. حاول مرة أخرى.';
+function el(m){
+  const d=document.createElement('div');
+  if(m.kind==='code'){
+    d.className='code';
+    d.innerHTML='<h4>كود اشتراكك جاهز</h4><textarea readonly></textarea><button class="btn" style="margin-top:8px;width:100%">نسخ الكود</button><small>الصقه في الإضافة من «الاشتراك». الكود خاص بحسابك في نور ولا يعمل عند غيرك.</small>';
+    d.querySelector('textarea').value=m.body;
+    d.querySelector('button').onclick=async e=>{try{await navigator.clipboard.writeText(m.body)}catch(_){d.querySelector('textarea').select();document.execCommand('copy')}e.target.textContent='تم النسخ ✓'};
+  }else{
+    d.className='m '+m.sender;
+    d.textContent=m.body;
+    if(m.sender!=='system'){const t=document.createElement('span');t.className='tm';t.textContent=new Date(m.created_at).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});d.appendChild(t)}
+  }
+  return d;
+}
+function add(ms){
+  if(!ms||!ms.length)return;
+  const L=$('list'),near=L.scrollHeight-L.scrollTop-L.clientHeight<120;
+  for(const m of ms){if(m.id<=last)continue;last=m.id;L.appendChild(el(m))}
+  if(near||last===ms[ms.length-1].id)L.scrollTop=L.scrollHeight;
+}
+async function poll(){
+  if(busy||!NID)return;busy=true;
+  try{const j=await call(last?'poll':'open',{after:last});$('off').style.display='none';add(j.messages);
+    if(!DEMO&&!regSent&&!last&&!(j.messages&&j.messages.length)&&NM){regSent=true;
+      const body='طلب تسجيل\nالاسم: '+NM+'\nرقم نور: '+NID+(SUB?'\nالمواد: '+SUB:'');
+      const r=await call('send',{body,after:0});add(r.messages)}}catch(e){if(e.message==='bad_identity'){$('list').textContent='';add([{id:1,sender:'system',kind:'text',body:AR.bad_identity,created_at:new Date()}])}else $('off').style.display='block'}
+  busy=false;
+}
+function tick(){poll();setTimeout(tick,document.hidden?20000:5000)}
+$('f').onsubmit=async ev=>{ev.preventDefault();const b=$('t').value.trim();if(!b)return;$('t').value='';
+  try{const j=await call('send',{body:b,after:last});add(j.messages)}catch(e){$('t').value=b;alert(msg(e))}};
+$('t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Android|iPhone/i.test(navigator.userAgent)){e.preventDefault();$('f').requestSubmit()}});
+async function payCard(){
+  let rows='';try{const j=await call('plans',{});rows=j.plans.map(p=>`<div>${p.name_ar}: <b>${p.price} ر.ع</b></div>`).join('')}catch(_){}
+  const d=document.createElement('div');d.className='m support';d.style.textAlign='center';
+  d.innerHTML=`<div style="font-weight:800;margin-bottom:6px">طريقة الدفع</div>${rows}<img src="pay-qr.png" onload="document.getElementById('list').scrollTop=1e9" alt="رمز التحويل" style="width:100%;max-width:300px;margin:8px auto;display:block;border-radius:12px"><div style="margin-top:6px;font-size:12px;line-height:1.7">بعد التحويل اضغط «إرسال إيصال دفع» وأرفق الصورة.</div>`;
+  const L=$('list');L.appendChild(d);L.scrollTop=L.scrollHeight}
+document.querySelectorAll('.chips button[data-q]').forEach(b=>b.onclick=async()=>{const pay=b.dataset.q.startsWith('كيف أدفع');$('t').value=b.dataset.q;$('f').requestSubmit();if(pay)setTimeout(payCard,700)});
+// receipt flow
+$('rc').onclick=async()=>{$('err').textContent='';$('sheet').classList.add('on');
+  try{const j=await call('plans',{});$('plan').innerHTML='<option value="">اختر الباقة</option>'+j.plans.map(p=>`<option value="${p.id}">${p.name_ar} — ${p.price} ر.ع</option>`).join('')}catch(_){}};
+$('cx').onclick=()=>$('sheet').classList.remove('on');
+$('img').onchange=()=>{const f=$('img').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').style.display='block'}};
+$('go').onclick=async()=>{
+  const f=$('img').files[0],E=$('err');E.textContent='';
+  if(!$('plan').value)return E.textContent='اختر الباقة.';
+  if(!(parseFloat($('amt').value)>0))return E.textContent='اكتب المبلغ.';
+  if(!$('snd').value.trim())return E.textContent='اكتب اسم صاحب التحويل.';
+  if(!f)return E.textContent='أرفق صورة الإيصال.';
+  if(f.size>5*1024*1024)return E.textContent='الصورة أكبر من 5 ميجابايت.';
+  $('go').disabled=true;$('go').textContent='جارٍ الإرسال…';
+  try{
+    const u=await call('receipt_upload',{mime:f.type});
+    if(!DEMO){const up=await fetch(u.upload_url,{method:'PUT',headers:{'content-type':f.type},body:f});if(!up.ok)throw new Error('no_image')}
+    const j=await call('submit_receipt',{path:u.path,plan_id:$('plan').value,amount:parseFloat($('amt').value),method:$('meth').value,sender_name:$('snd').value,ref_no:$('ref').value,after:last});
+    add(j.messages);$('sheet').classList.remove('on');
+  }catch(e){E.textContent=msg(e)}
+  $('go').disabled=false;$('go').textContent='إرسال';
+};
+// demo backend for visual review only (#demo=1)
+let D=[];
+function demo(a,x){
+  if(a==='plans')return{plans:[{id:'p10',name_ar:'10 دروس',price:'0.000'},{id:'p30',name_ar:'30 درسًا',price:'0.000'}]};
+  if(a==='send'){D.push({id:D.length+1,sender:'teacher',kind:'text',body:x.body,created_at:new Date()})}
+  return{messages:D.filter(m=>m.id>(x.after||0)),path:'demo',upload_url:''};
+}
+if(DEMO){const n=Date.now();D=[
+ {id:1,sender:'support',kind:'text',body:'أهلاً بك في جاهز لِنور  اكتب سؤالك هنا أو أرسل إيصال الدفع، ونرد عليك في هذه النافذة.',created_at:n-600000},
+ {id:2,sender:'teacher',kind:'text',body:'السلام عليكم، كيف أفعّل الاشتراك بعد الدفع؟',created_at:n-500000},
+ {id:3,sender:'support',kind:'text',body:'وعليكم السلام. حوّل المبلغ ثم اضغط «إرسال إيصال دفع» وأرفق الصورة. بعد المراجعة يصلك الكود هنا.',created_at:n-420000},
+ {id:4,sender:'teacher',kind:'receipt',body:'إيصال دفع: 12 ر.ع، الباقة p10',created_at:n-300000},
+ {id:5,sender:'system',kind:'text',body:'وصلنا الإيصال. نراجعه وسيصلك الكود هنا في هذه النافذة بعد الموافقة.',created_at:n-299000},
+ {id:6,sender:'support',kind:'code',body:'JN1.eyJ2IjoxLCJuIjoiMTIzNDU2NzgiLCJwIjoicDEwIiwibCI6MTAsImkiOjIwNjcyLCJlIjoyMDc5MiwiYyI6MTAwMX0.DEMO-SIGNATURE-NOT-REAL-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',created_at:n-60000}];}
+tick();
+</script>
+</body></html>
