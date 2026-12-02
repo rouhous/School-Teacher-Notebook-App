@@ -22,7 +22,7 @@ h2{text-align:center;font-size:26px;color:var(--g);margin-bottom:8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .card{background:#fff;border:1px solid #d8e6df;border-radius:14px;padding:20px;border-top:4px solid var(--g2)}
 .card h3{color:var(--g);font-size:17px;margin-bottom:6px}
-.card p{font-size:14px;color:var(--mut)}
+.card p{font-size:16px;color:#3d5248}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
 .step{background:#fff;border-radius:14px;padding:20px;text-align:center;border:1px solid #d8e6df;position:relative}
 .step::before{counter-increment:s;content:counter(s);display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:19px;align-items:center;justify-content:center;margin-bottom:10px}
@@ -35,8 +35,9 @@ h2{text-align:center;font-size:26px;color:var(--g);margin-bottom:8px}
 .plan .price{font-size:32px;font-weight:800;color:var(--ink);margin:8px 0}
 .plan .price small{font-size:14px;color:var(--mut);font-weight:600}
 .plan .was{font-size:14px;color:#b3261e;text-decoration:line-through}
-.plan ul{list-style:none;font-size:13.5px;color:var(--mut);margin-top:10px}
+.plan ul{list-style:none;font-size:15.5px;font-weight:700;color:#3d5248;margin-top:10px}
 .note{ text-align:center;color:var(--mut);font-size:13.5px;margin-top:18px}
+.allfeat{background:linear-gradient(90deg,var(--g),var(--g2));color:#fff;text-align:center;font-size:19px;font-weight:800;border-radius:14px;padding:14px 18px;margin:0 0 22px;border-bottom:4px solid var(--gold)}
 .log{background:#fff;border:1px solid #d8e6df;border-radius:14px;padding:8px 22px}
 .log details{border-bottom:1px solid #eef4f1;padding:12px 0}
 .log details:last-child{border:0}
@@ -51,7 +52,7 @@ footer b{color:#fff}
  <div class="wrap">
   <img src="https://rouhous.github.io/School-Teacher-Notebook-App/portal/jn.png" alt="جاهز لِنور">
   <h1>جاهز لِنور</h1>
-  <p>إضافة ذكية لمنصة نور التعليمية تحضّر الدروس، تحلّ الأنشطة، تبني الدروس التفاعلية والمرفقات والاختبارات - في دقائق، مباشرة داخل صفحة المعلم.</p>
+  <p>إضافة ذكية لمنصة نور التعليمية تحضّر الدروس، تضيف الأنشطة، تبني الدروس التفاعلية والمرفقات والاختبارات - في دقائق، مباشرة داخل صفحة المعلم.</p>
   <div class="counter">عرض الإطلاق: تبقّى <b id="left">27</b> من <b>30</b> مقعدًا بالسعر المخفّض<small>العدّاد مباشر - يتحدّث مع كل اشتراك جديد</small></div>
  </div>
 </header>
@@ -62,7 +63,7 @@ footer b{color:#fff}
   <p class="sub">خمس مهام أساسية تنجزها من لوحة واحدة داخل منصة نور، دون نسخ ولصق ولا تبويبات إضافية.</p>
   <div class="cards">
    <div class="card"><h3>التحضير</h3><p>تحضير إلكتروني كامل للدرس من شجرة نور نفسها - الأهداف والتمهيد وسير الدرس والتقويم، يُحفظ في ملفك مباشرة.</p></div>
-   <div class="card"><h3>النشاط</h3><p>حلول أنشطة الكتاب المدرسي مؤصلة من المنهاج، جاهزة للحفظ في سجل الأنشطة.</p></div>
+   <div class="card"><h3>النشاط</h3><p>إضافة أنشطة الكتاب المدرسي من المنهاج مباشرة إلى سجل الأنشطة، جاهزة للحفظ.</p></div>
    <div class="card"><h3>الدرس التفاعلي</h3><p>تعبئة حزم SCORM للدرس التفاعلي تلقائيًا وربطها بالدرس الصحيح.</p></div>
    <div class="card"><h3>إضافة مرفقات</h3><p>مرفقات بصيغة PowerPoint أو PDF أو HTML حول موضوع الدرس: سير الدرس، شرح القواعد، المفردات، أو موضوع مخصص.</p></div>
    <div class="card"><h3>الاختبارات</h3><p>بناء اختبارات إلكترونية (اختيار من متعدد وصح/خطأ) مع تأكيد قبل الحفظ يعرض الصف والوحدة ووقت النشر والموعد النهائي.</p></div>
@@ -87,6 +88,7 @@ footer b{color:#fff}
  <div class="wrap">
   <h2>الباقات وعرض الإطلاق</h2>
   <p class="sub">أسعار الإطلاق المخفّضة لأول <b>30 مشتركًا</b> فقط - بعدها تعود الأسعار الاعتيادية.</p>
+  <p class="allfeat">السعر شامل كل الميزات الخمس: التحضير، الأنشطة، الدرس التفاعلي، المرفقات، والاختبارات</p>
   <div class="plans">
    <div class="plan hot"><span class="badge">عرض الإطلاق</span><h3>10 دروس</h3><div class="price">1 <small>ر.ع</small></div><div class="was">1.5 ر.ع</div><ul><li>صالحة 120 يومًا</li><li>كل المهام الخمس</li></ul></div>
    <div class="plan hot"><span class="badge">عرض الإطلاق</span><h3>25 درسًا</h3><div class="price">2 <small>ر.ع</small></div><div class="was">3 ر.ع</div><ul><li>صالحة 120 يومًا</li><li>كل المهام الخمس</li></ul></div>
