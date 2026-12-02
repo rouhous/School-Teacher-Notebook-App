@@ -119,7 +119,7 @@ $('t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Android
 async function payCard(){
   let rows='';try{const j=await call('plans',{});rows=j.plans.map(p=>`<div>${p.name_ar}: <b>${p.price} ر.ع</b></div>`).join('')}catch(_){}
   const d=document.createElement('div');d.className='m support';d.style.textAlign='center';
-  d.innerHTML=`<div style="font-weight:800;margin-bottom:6px">طريقة الدفع</div>${rows}<img src="pay-qr.png" onload="document.getElementById('list').scrollTop=1e9" alt="رمز التحويل" style="width:100%;max-width:300px;margin:8px auto;display:block;border-radius:12px"><div style="margin-top:6px;font-size:12px;line-height:1.7">بعد التحويل اضغط «إرسال إيصال دفع» وأرفق الصورة.</div>`;
+  d.innerHTML=`<div style="font-weight:800;margin-bottom:6px">طريقة الدفع</div>${rows}<div style="font-size:12px;color:#5b2a86;font-weight:700;line-height:1.6">عرض الإطلاق: هذه الأسعار المخفّضة لأول 30 مشتركًا فقط، بعدها تصبح 1.5 و3 و7 ر.ع بالترتيب.</div><img src="pay-qr.png" onload="document.getElementById('list').scrollTop=1e9" alt="رمز التحويل" style="width:100%;max-width:300px;margin:8px auto;display:block;border-radius:12px"><div style="margin-top:6px;font-size:12px;line-height:1.7">بعد التحويل اضغط «إرسال إيصال دفع» وأرفق الصورة.</div>`;
   const L=$('list');L.appendChild(d);L.scrollTop=L.scrollHeight}
 document.querySelectorAll('.chips button[data-q]').forEach(b=>b.onclick=async()=>{const pay=b.dataset.q.startsWith('كيف أدفع');$('t').value=b.dataset.q;$('f').requestSubmit();if(pay)setTimeout(payCard,700)});
 // receipt flow
