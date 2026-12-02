@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جاهز لِنور - مساعد المعلم الذكي</title>
+<style>
+:root{--g:#075b49;--g2:#0d7a5c;--g3:#e6f0ea;--ink:#123f33;--mut:#5b6b62;--gold:#c9a227}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f8f6;color:var(--ink);line-height:1.7}
+.wrap{max-width:960px;margin:auto;padding:0 18px}
+header.hero{background:linear-gradient(160deg,var(--g),#04352b);color:#fff;padding:54px 0 46px;text-align:center;border-bottom:6px solid var(--gold)}
+.hero img{width:88px;height:88px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.hero h1{font-size:34px;margin:14px 0 6px}
+.hero p{font-size:17px;color:#cfe8dd;max-width:640px;margin:0 auto 20px}
+.counter{display:inline-block;background:#fff;color:var(--g);font-weight:800;font-size:18px;border-radius:14px;padding:12px 26px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.counter b{color:#b3261e;font-size:22px}
+.counter small{display:block;font-weight:600;color:var(--mut);font-size:12.5px}
+section{padding:40px 0}
+h2{text-align:center;font-size:26px;color:var(--g);margin-bottom:8px}
+.sub{text-align:center;color:var(--mut);margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #d8e6df;border-radius:14px;padding:20px;border-top:4px solid var(--g2)}
+.card h3{color:var(--g);font-size:17px;margin-bottom:6px}
+.card p{font-size:14px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.step{background:#fff;border-radius:14px;padding:20px;text-align:center;border:1px solid #d8e6df;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:19px;align-items:center;justify-content:center;margin-bottom:10px}
+.step p{font-size:14px;color:var(--mut)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.plan{background:#fff;border:2px solid #d8e6df;border-radius:16px;padding:24px;text-align:center}
+.plan.hot{border-color:var(--gold);box-shadow:0 6px 20px rgba(201,162,39,.18)}
+.plan .badge{display:inline-block;background:var(--gold);color:#fff;font-size:12px;font-weight:800;border-radius:20px;padding:3px 14px;margin-bottom:10px}
+.plan h3{color:var(--g);font-size:18px}
+.plan .price{font-size:32px;font-weight:800;color:var(--ink);margin:8px 0}
+.plan .price small{font-size:14px;color:var(--mut);font-weight:600}
+.plan .was{font-size:14px;color:#b3261e;text-decoration:line-through}
+.plan ul{list-style:none;font-size:13.5px;color:var(--mut);margin-top:10px}
+.note{ text-align:center;color:var(--mut);font-size:13.5px;margin-top:18px}
+.log{background:#fff;border:1px solid #d8e6df;border-radius:14px;padding:8px 22px}
+.log details{border-bottom:1px solid #eef4f1;padding:12px 0}
+.log details:last-child{border:0}
+.log summary{cursor:pointer;font-weight:700;color:var(--g)}
+.log ul{margin:8px 22px 4px 0;font-size:14px;color:var(--mut)}
+footer{background:var(--g);color:#cfe8dd;text-align:center;padding:26px 0;font-size:14px}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <img src="https://rouhous.github.io/School-Teacher-Notebook-App/portal/jn.png" alt="جاهز لِنور">
+  <h1>جاهز لِنور</h1>
+  <p>إضافة ذكية لمنصة نور التعليمية تحضّر الدروس، تحلّ الأنشطة، تبني الدروس التفاعلية والمرفقات والاختبارات - في دقائق، مباشرة داخل صفحة المعلم.</p>
+  <div class="counter">عرض الإطلاق: تبقّى <b id="left">27</b> من <b>30</b> مقعدًا بالسعر المخفّض<small>العدّاد مباشر - يتحدّث مع كل اشتراك جديد</small></div>
+ </div>
+</header>
+
+<section id="what">
+ <div class="wrap">
+  <h2>ماذا تفعل الإضافة؟</h2>
+  <p class="sub">خمس مهام أساسية تنجزها من لوحة واحدة داخل منصة نور، دون نسخ ولصق ولا تبويبات إضافية.</p>
+  <div class="cards">
+   <div class="card"><h3>التحضير</h3><p>تحضير إلكتروني كامل للدرس من شجرة نور نفسها - الأهداف والتمهيد وسير الدرس والتقويم، يُحفظ في ملفك مباشرة.</p></div>
+   <div class="card"><h3>النشاط</h3><p>حلول أنشطة الكتاب المدرسي مؤصلة من المنهاج، جاهزة للحفظ في سجل الأنشطة.</p></div>
+   <div class="card"><h3>الدرس التفاعلي</h3><p>تعبئة حزم SCORM للدرس التفاعلي تلقائيًا وربطها بالدرس الصحيح.</p></div>
+   <div class="card"><h3>إضافة مرفقات</h3><p>مرفقات بصيغة PowerPoint أو PDF أو HTML حول موضوع الدرس: سير الدرس، شرح القواعد، المفردات، أو موضوع مخصص.</p></div>
+   <div class="card"><h3>الاختبارات</h3><p>بناء اختبارات إلكترونية (اختيار من متعدد وصح/خطأ) مع تأكيد قبل الحفظ يعرض الصف والوحدة ووقت النشر والموعد النهائي.</p></div>
+   <div class="card"><h3>دعم مباشر</h3><p>زر «تسجيل / تواصل معنا» داخل اللوحة يفتح محادثة الدعم بحسابك تلقائيًا - بلا تسجيل دخول ولا نماذج.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="how" style="background:var(--g3)">
+ <div class="wrap">
+  <h2>كيف تبدأ؟</h2>
+  <p class="sub">ثلاث خطوات وتعمل الإضافة على متصفح Firefox في هاتفك أو حاسوبك.</p>
+  <div class="steps">
+   <div class="step"><p>ثبّت الإضافة من الرابط الذي يصلك بعد التسجيل.</p></div>
+   <div class="step"><p>افتح صفحة المعلم في منصة نور كالمعتاد - يظهر زر «جاهز لِنور».</p></div>
+   <div class="step"><p>اختر المهمة والصف والدرس، واضغط زر التنفيذ. أول 5 دروس مجانية.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="offers">
+ <div class="wrap">
+  <h2>الباقات وعرض الإطلاق</h2>
+  <p class="sub">أسعار الإطلاق المخفّضة لأول <b>30 مشتركًا</b> فقط - بعدها تعود الأسعار الاعتيادية.</p>
+  <div class="plans">
+   <div class="plan hot"><span class="badge">عرض الإطلاق</span><h3>10 دروس</h3><div class="price">1 <small>ر.ع</small></div><div class="was">1.5 ر.ع</div><ul><li>صالحة 120 يومًا</li><li>كل المهام الخمس</li></ul></div>
+   <div class="plan hot"><span class="badge">عرض الإطلاق</span><h3>25 درسًا</h3><div class="price">2 <small>ر.ع</small></div><div class="was">3 ر.ع</div><ul><li>صالحة 120 يومًا</li><li>كل المهام الخمس</li></ul></div>
+   <div class="plan hot"><span class="badge">عرض الإطلاق</span><h3>غير محدود للفصل</h3><div class="price">5 <small>ر.ع</small></div><div class="was">7 ر.ع</div><ul><li>دروس غير محدودة</li><li>طوال الفصل الدراسي (120 يومًا)</li></ul></div>
+  </div>
+  <p class="note">الدفع بتحويل بنكي على رمز QR الظاهر في بوابة الاشتراك، ويصلك كود التفعيل في المحادثة بعد التحقق من الإيصال. جرّب أولًا: 5 دروس مجانية بلا اشتراك.</p>
+ </div>
+</section>
+
+<section id="updates">
+ <div class="wrap">
+  <h2>آخر التحديثات</h2>
+  <p class="sub">تُحدّث الإضافة تلقائيًا عند كل إصدار جديد.</p>
+  <div class="log">
+   <details open><summary>الإصدار 2.8.169</summary><ul><li>بطاقة الاختبارات تعمل من أول ضغطة (إصلاح).</li><li>بطاقات المهام الخمس في صف واحد على شاشة الهاتف.</li><li>تأكيد قبل حفظ الاختبار: الصف، الوحدة، وقت النشر، والموعد النهائي.</li></ul></details>
+   <details><summary>الإصدار 2.8.166</summary><ul><li>لوحة جديدة بخمس بطاقات مهام.</li><li>تسجيل وتواصل بضغطة واحدة بحساب نور.</li></ul></details>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap"><b>جاهز لِنور</b> - صُنع لمعلمي سلطنة عُمان. الدعم والاشتراك من زر «تسجيل / تواصل معنا» داخل الإضافة.</div>
+</footer>
+
+<script>
+fetch('https://czljzhwmtqmtmlsbwgyz.supabase.co/functions/v1/jahez-chat',{method:'POST',headers:{'content-type':'application/json'},body:'{"action":"launch"}'}).then(r=>r.json()).then(j=>{if(j&&typeof j.remaining==='number')document.getElementById('left').textContent=j.remaining}).catch(()=>{});
+</script>
+</body>
+</html>
