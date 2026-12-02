@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>موافقة على إصدار كود</title>
+<body style="font-family:Tahoma,sans-serif;background:#e6f0ea;padding:24px;text-align:center">
+<div style="max-width:420px;margin:auto;background:#fff;border-radius:16px;padding:22px;border-top:6px solid #7b3fb0" id="box">جارٍ التحميل…</div>
+<script>
+const API='https://czljzhwmtqmtmlsbwgyz.supabase.co/functions/v1/jahez-chat';
+const q=new URLSearchParams(location.search),base={p:q.get('p'),e:q.get('e'),s:q.get('s')};
+const box=document.getElementById('box');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const call=async a=>{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:a,...base})});return r.json()};
+(async()=>{
+ const d=await call('approve_info');
+ if(!d.ok){box.innerHTML='<h3>الرابط غير صالح أو انتهت صلاحيته</h3>';return}
+ const p=d.payment;
+ box.innerHTML=`<h3 style="color:#5b2a86">موافقة على إصدار كود</h3><p>الباقة: <b>${esc(p.plan_id)}</b> | المبلغ: <b>${esc(p.amount)}</b> ر.ع<br>المرسل: ${esc(p.sender_name)} | ${esc(p.method)} | ${esc(p.ref_no||'-')}<br>معرف نور: <b dir="ltr">${esc(p.noor_id)}</b></p>${d.image_url?`<img src="${esc(d.image_url)}" style="max-width:100%;border-radius:10px;border:1px solid #ccc">`:''}<button id="go" style="width:100%;margin-top:14px;padding:14px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(#7b3fb0,#5b2a86);border:0;border-bottom:4px solid #36184f;border-radius:12px" ${p.status==='verified'?'':'disabled'}>موافقة وإصدار الكود</button><p style="color:#777;font-size:12px">الحالة: ${esc(p.status)}</p>`;
+ document.getElementById('go')?.addEventListener('click',async()=>{const g=document.getElementById('go');g.disabled=true;const r=await call('approve_do');box.innerHTML=r.ok?`<h3 style="color:#0d7a5c">✓ تمت الموافقة</h3><p>صدر الكود رقم ${esc(r.code_no)} وظهر للمعلم في النافذة.</p>`:`<h3>لم يتم الإصدار</h3><p>${esc(r.error)}</p>`});
+})();
+</script></body></html>
