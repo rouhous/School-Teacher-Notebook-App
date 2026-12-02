@@ -54,6 +54,9 @@ h2{text-align:center;font-size:26px;color:var(--g);margin-bottom:8px}
 .log ul{margin:8px 22px 4px 0;font-size:16.5px;color:var(--mut)}
 footer{background:var(--g);color:#cfe8dd;text-align:center;padding:26px 0;font-size:16px}
 footer b{color:#fff}
+.vid{max-width:360px;margin:0 auto;border-radius:18px;overflow:hidden;border:4px solid var(--g);box-shadow:0 8px 24px rgba(0,0,0,.18)}.vid video{width:100%;display:block;background:#000}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}.pt{background:#fff;border:1px solid #d8e6df;border-radius:14px;padding:16px;text-align:center;font-weight:700}.pt b{display:block;font-size:34px;color:var(--g)}
+.shots.ph{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.shots.ph .shot img{width:100%}
 </style>
 </head>
 <body>
@@ -65,6 +68,18 @@ footer b{color:#fff}
   <div class="counter">عرض الإطلاق: تبقّى <b id="left">27</b> من <b>30</b> مقعدًا بالسعر المخفّض<small>العدّاد مباشر - يتحدّث مع كل اشتراك جديد</small></div>
  </div>
 </header>
+
+<section id="video">
+ <div class="wrap">
+  <h2>شاهد الفيديو</h2>
+  <p class="sub">45 ثانية تختصر الفكرة.</p>
+  <div class="vid"><video controls playsinline preload="metadata" poster="poster.jpg"><source src="promo.mp4" type="video/mp4"></video></div>
+  <h2 style="margin-top:34px">نقاطك في نور</h2>
+  <p class="sub">كل مهمة تنجزها بالإضافة تضيف نقاطًا إلى رصيدك.</p>
+  <div class="pts"><div class="pt"><b>40</b>لكل ملف درس تفاعلي</div><div class="pt"><b>15</b>لكل ملف مرفق</div><div class="pt"><b>5</b>لكل سؤال (أنشطة واختبارات)</div></div>
+  <p class="note">حوالي 600 نقطة بعد الدروس الخمسة الأولى*. * تقدير، يختلف حسب توزيع العمل على الأيام وتفاعل الطلاب.</p>
+ </div>
+</section>
 
 <section id="what">
  <div class="wrap">
@@ -100,10 +115,8 @@ footer b{color:#fff}
 <section id="see">
  <div class="wrap">
   <h2>الإضافة على منصة نور</h2>
-  <p class="sub">لقطات حقيقية من الإضافة وهي تعمل داخل منصة نور.</p>
-  <div class="shots">
-   <div class="shot"><img src="fab.png" alt="زر جاهز لِنور في صفحة المعلم"><p>زر «جاهز لِنور» يظهر في صفحة المعلم - اضغطه لتفتح اللوحة.</p></div>
-  </div>
+  <p class="sub">لقطات حقيقية من الإضافة وهي تعمل على الهاتف داخل منصة نور.</p>
+  <div class="shots ph"><div class="shot"><img src="shot1.jpg" alt="اللوحة المصغّرة" loading="lazy"><p>اللوحة المصغّرة داخل صفحة نور</p></div><div class="shot"><img src="shot2.jpg" alt="التحضير" loading="lazy"><p>التحضير: اختر الدرس وراجع التحضير قبل الحفظ</p></div><div class="shot"><img src="shot3.jpg" alt="الأنشطة" loading="lazy"><p>الأنشطة من كتابك المدرسي</p></div><div class="shot"><img src="shot4.jpg" alt="الدرس التفاعلي" loading="lazy"><p>الدروس التفاعلية بقصة ولعبة وتلميحات</p></div><div class="shot"><img src="shot5.jpg" alt="الاختبارات" loading="lazy"><p>الاختبارات بتاريخ نشر ومدة تحددها</p></div><div class="shot"><img src="shot6.jpg" alt="المرفقات" loading="lazy"><p>إضافة المرفقات: عروض وملخصات</p></div><div class="shot"><img src="fab.png" alt="زر جاهز لِنور في صفحة المعلم"><p>زر «جاهز لِنور» يظهر في صفحة المعلم - اضغطه لتفتح اللوحة.</p></div></div>
  </div>
 </section>
 
