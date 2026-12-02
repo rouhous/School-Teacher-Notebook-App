@@ -43,12 +43,26 @@ form.c textarea{flex:1;min-height:42px;max-height:110px;border:1px solid #b9d6c5
 #prev{max-width:100%;max-height:160px;border-radius:10px;margin-top:8px;display:none;border:1px solid #ccc}
 #err{color:#b3261e;font-size:12.5px;font-weight:700;margin-top:8px;min-height:18px}
 .offline{background:#ffe9e7;color:#b3261e;text-align:center;font-size:12px;font-weight:700;padding:4px;display:none}
+.gkey{margin:8px 12px 0;background:#fff;border:1px solid #cfe3d7;border-radius:14px;padding:8px 12px;font-size:13px}
+.gkey summary{cursor:pointer;font-weight:800;color:#0d6b53;font-size:13px}
+.gkey ol{padding-inline-start:20px;line-height:1.8;color:#214b3e;margin-top:4px}
 </style>
 </head>
 <body>
 <div class="app">
  <header><img src="jn.png" alt=""><div class="t">جاهز <b>لِنور</b><span class="s">الدعم والاشتراك</span></div><div class="id" id="who"></div></header>
  <div class="offline" id="off">لا يوجد اتصال. نعيد المحاولة…</div>
+ <details class="gkey"><summary>🔑 كيف تحصل على مفتاح Gemini وتفعّله؟ (مجاني)</summary>
+ <ol>
+ <li>من لوحة الإضافة داخل نور اضغط «إعداد مفتاح Gemini» ثم «🔑 إنشاء مفتاح Gemini» (يفتح Google AI Studio)، أو افتح aistudio.google.com/apikey مباشرة.</li>
+ <li>سجّل الدخول بحساب Google (Gmail).</li>
+ <li>اضغط «Create API key»؛ إذا طلب مشروعًا، اختر مشروعًا موجودًا أو «Create API key in new project».</li>
+ <li>انسخ المفتاح الطويل (يبدأ بـ AIza أو AQ.).</li>
+ <li>ارجع إلى نور، الصق المفتاح في خانة «مفتاح Gemini API الشخصي» واضغط «📋 لصق وحفظ المفتاح».</li>
+ <li>المفتاح سري: يبقى في متصفحك فقط ولا يُزامَن بين الأجهزة؛ أدخله مرة في كل جهاز (هاتف أو حاسوب).</li>
+ </ol>
+ <p class="hint">الخطة المجانية فيها حد يومي يتجدد كل يوم (حوالي 11 صباحًا بتوقيت عُمان في الشتاء). لا تضع بيانات شخصية للطلبة في المحتوى المرسل في الخطة المجانية.</p>
+ </details>
  <div id="list"></div>
  <div class="chips"><button data-q="كيف أدفع وأفعّل اشتراكي؟">كيف أدفع؟</button><button data-q="ما أسعار الباقات؟">الأسعار</button><button data-q="عندي مشكلة في الإضافة">مشكلة في الإضافة</button><button id="rc">إرسال إيصال دفع</button></div>
  <form class="c" id="f"><textarea id="t" rows="1" placeholder="اكتب سؤالك هنا…"></textarea><button class="btn ic" type="submit" aria-label="إرسال">➤</button></form>
