@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#075b47">
-<meta name="description" content="تنزيل إضافة نور لدفتر المعلم المدرسي وطريقة تثبيتها على الكمبيوتر وأندرويد.">
+<meta name="description" content="تنزيل إضافة نور لدفتر المعلم المدرسي وطريقة تثبيتها على Firefox وChrome وEdge وأندرويد.">
 <title>الإضافات | دفتر المعلم المدرسي</title>
 <style>
 :root{font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif;color:#173f35;background:#f8f5ec}
@@ -43,6 +43,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
 <p class="status" id="release-status">جارٍ التحقق من أحدث إصدار</p>
 <p class="status" id="browser-note" role="status" aria-live="polite"></p>
 </section>
+<section class="card" id="chromium-card" aria-label="تنزيل إضافة كروم وإيدج">
+<h2>💻 إضافة Chrome و Edge (كمبيوتر)</h2>
+<p class="summary">نفس إضافة دفتر نور، تُثبَّت يدويًا على الكمبيوتر إلى حين نشرها في متجر Chrome ومتجر Edge.</p>
+<a class="button" id="install-chromium" href="#" hidden>تنزيل إضافة Chrome / Edge</a>
+<p class="status" id="chromium-status">جارٍ التحقق من أحدث إصدار</p>
+<p class="note">حمّل الملف ثم اتبع خطوات التثبيت اليدوي أدناه.</p>
+</section>
 <section class="card" id="widget-card" aria-label="ويدجت أندرويد" hidden>
 <h2>📱 ويدجت دفتر المعلم (أندرويد)</h2>
 <p class="summary">جدول اليوم وتنبيهات الحصص على شاشة الهاتف الرئيسية.</p>
@@ -58,6 +65,20 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
 <li>إذا نُزّل ملف الإضافة فقط، افتح <code>about:addons</code> ثم ⚙️ ← «تثبيت إضافة من ملف»، واختر الملف الذي نزّلته.</li>
 <li>افتح منصة نور لبدء استخدام الإضافة.</li>
 </ol>
+</details>
+<details id="chromium-guide" open>
+<summary>🧭 التثبيت اليدوي على Chrome أو Edge (كمبيوتر)</summary>
+<ol>
+<li>اضغط «تنزيل إضافة Chrome / Edge» لتحميل ملف ZIP على الكمبيوتر.</li>
+<li>انقر بالزر الأيمن على الملف واختر «استخراج الكل» (Extract All) لفك الضغط في مجلد ثابت، مثل مستندات. لا تحذف المجلد بعد التثبيت.</li>
+<li>افتح <span dir="ltr">chrome://extensions</span> في Chrome، أو <span dir="ltr">edge://extensions</span> في Edge.</li>
+<li>فعّل «وضع المطور» (Developer mode): في Chrome أعلى يمين الصفحة، وفي Edge في القائمة اليسرى.</li>
+<li>اضغط «تحميل غير مضغوط» (Load unpacked) واختر المجلد الذي استخرجته، وهو الذي يحتوي على ملف <span dir="ltr">manifest.json</span>.</li>
+<li>ثبّت الإضافة في شريط الأدوات من أيقونة القطعة 🧩، ثم افتح منصة نور.</li>
+<li>التحديث لا يتم تلقائيًا في التثبيت اليدوي: عند صدور إصدار جديد نزّل ملف ZIP الجديد من هذه الصفحة، واستبدل محتويات المجلد القديم بالملفات الجديدة، ثم اضغط «إعادة التحميل» (Reload ⟳) على بطاقة الإضافة في صفحة الإضافات، وحدّث صفحة نور.</li>
+</ol>
+<p class="note">بعد نشر الإضافة في متجر Chrome أو Edge يصبح التحديث تلقائيًا من المتجر دون أي خطوة منك.</p>
+<p class="note">قد يعرض المتصفح تنبيه «وضع المطور» عند كل تشغيل. هذا طبيعي مع التثبيت اليدوي.</p>
 </details>
 <details id="android-guide">
 <summary>📱 التثبيت على أندرويد</summary>
@@ -103,6 +124,22 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d9a743;outline-offset:3
   }catch(_){
    status.textContent='تعذّر التحقق من أحدث إصدار. أعد تحميل الصفحة لاحقًا.';
   }
+ })();
+
+ // Chrome / Edge manual-install zip. The button appears only when chromium-latest.json exists and points inside this folder.
+ (async()=>{
+  const a=document.getElementById('install-chromium'),st=document.getElementById('chromium-status');
+  try{
+   const r=await fetch('./chromium-latest.json?refresh='+Date.now(),{cache:'no-store',credentials:'omit'});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const l=await r.json();
+   if(!/^\d+\.\d+\.\d+$/.test(l.version))throw new Error('bad version');
+   const u=new URL(l.download_url,location.href);
+   if(u.origin!==location.origin||!u.pathname.includes('/addons/files/')||!u.pathname.endsWith('.zip'))throw new Error('bad address');
+   a.href=u.href;a.setAttribute('download','Daftar-Noor-chromium-v'+l.version+'.zip');
+   a.textContent='تنزيل إضافة Chrome / Edge — '+l.version;a.hidden=false;
+   st.textContent='الإصدار الحالي: '+l.version;
+  }catch(_){st.textContent='الملف غير جاهز بعد. يُضاف هنا فور اعتماده.';}
  })();
 
  // Android widget app: shown only on Android phones.
