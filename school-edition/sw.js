@@ -1,6 +1,6 @@
 /* Offline shell only. Authorization remains in application/session layer. */
 const CACHE_PREFIX='school-notebook-shell-';
-const CACHE_NAME='school-notebook-shell-20261130-settingsui';
+const CACHE_NAME='school-notebook-shell-20261204-addons';
 const ASSETS=['./teacher-home.html','./attendance.html','./founder-dashboard.html','./duty-roster-admin.html','./supervisor-timetables.html','./data-admin.html','./manifest.webmanifest','./app-icon.svg','./school-notebook.html','./update-banner.js','./firefox-addon-install.js','./session-auth.js','./offline-pin.js','./passkey-auth.js','../index.html','../assets/school-home-approved.png','../assets/school-home-reference-clean1.png','../assets/school-home-reference-clean2.png'];
 const REQUIRED=['./school-notebook.html','./update-banner.js','./session-auth.js','./offline-pin.js','../index.html'];
 async function cacheOfflineFiles(){
