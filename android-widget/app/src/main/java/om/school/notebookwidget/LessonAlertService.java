@@ -27,6 +27,31 @@ public class LessonAlertService extends Service {
   channel.setVibrationPattern(new long[]{0,500,300,500,300,500});
   nm.createNotificationChannel(channel);
  }
+ public static final String CHANNEL_VISUAL="teacher_visual_silent";
+ public static final String CHANNEL_SOUND_ONLY="teacher_sound_only";
+ /** Routes one alert by the two switches. Sound on: run the sound service (its notification shows only if visual is on).
+  *  Sound off, visual on: a silent heads-up notification, no service, no ringtone, no vibration, no flash.
+  *  Works offline: nothing here uses the network. */
+ public static void deliver(Context c,String title){
+  boolean sound=LessonAlarmScheduler.soundEnabled(c),visual=LessonAlarmScheduler.visualEnabled(c);
+  if(title==null||title.isEmpty())title="تنبيه الحصة";
+  if(sound){
+   Intent service=new Intent(c,LessonAlertService.class).putExtra("title",title);
+   try{if(Build.VERSION.SDK_INT>=26)c.startForegroundService(service);else c.startService(service);}
+   catch(Exception e){android.util.Log.e("LessonAlert","Unable to launch alert service",e);}
+  }else if(visual){
+   try{
+    NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);
+    NotificationChannel ch=new NotificationChannel(CHANNEL_VISUAL,"إشعار مرئي للحصص (بدون صوت)",NotificationManager.IMPORTANCE_HIGH);
+    ch.setSound(null,null);ch.enableVibration(false);
+    nm.createNotificationChannel(ch);
+    PendingIntent open=PendingIntent.getActivity(c,2002,new Intent(c,MainActivity.class),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+    nm.notify(2100+(int)((System.currentTimeMillis()/1000)%800),new Notification.Builder(c,CHANNEL_VISUAL)
+     .setSmallIcon(android.R.drawable.ic_lock_idle_alarm).setContentTitle(title).setContentIntent(open)
+     .setAutoCancel(true).setTimeoutAfter(15*60*1000L).setCategory(Notification.CATEGORY_REMINDER).build());
+   }catch(Exception e){android.util.Log.e("LessonAlert","Unable to post visual notification",e);}
+  }
+ }
  /** Hard stop from anywhere: tells a running service to stop, stops it, removes its notification. */
  public static void stopNow(Context c){
   try{c.startService(new Intent(c,LessonAlertService.class).setAction("STOP"));}catch(Exception ignored){}
@@ -47,8 +72,7 @@ public class LessonAlertService extends Service {
    stopSelf();return START_NOT_STICKY;
   }
   // Only the in-app test may ring while alerts are off.
-  boolean test=intent!=null&&intent.getBooleanExtra("test",false);
-  if(!test&&!LessonAlarmScheduler.alertsEnabled(this)){
+  if(!LessonAlarmScheduler.soundEnabled(this)){
    // Android requires startForeground after startForegroundService, then we stop at once, silently.
    try{
     Notification quiet=new Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_lock_idle_alarm).setContentTitle("التنبيهات متوقفة").build();
@@ -63,7 +87,14 @@ public class LessonAlertService extends Service {
   Intent stopIntent=new Intent(this,LessonAlertService.class).setAction("STOP");
   PendingIntent stopPi=PendingIntent.getService(this,2001,stopIntent,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
   PendingIntent openPi=PendingIntent.getActivity(this,2002,new Intent(this,MainActivity.class),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-  Notification n=new Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+  boolean visual=LessonAlarmScheduler.visualEnabled(this);
+  if(!visual){
+   // Visual switch off: Android still needs a notification for the sound service; keep it minimal and silent.
+   NotificationManager nm2=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
+   NotificationChannel low=new NotificationChannel(CHANNEL_SOUND_ONLY,"تنبيه صوتي فقط",NotificationManager.IMPORTANCE_MIN);
+   low.setSound(null,null);nm2.createNotificationChannel(low);
+  }
+  Notification n=new Notification.Builder(this,visual?CHANNEL:CHANNEL_SOUND_ONLY).setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
    .setContentTitle(title).setContentText("التنبيه يعمل لمدة 20 ثانية").setContentIntent(openPi)
    .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_pause,"إيقاف التنبيه",stopPi).build())
    .setOngoing(true).setCategory(Notification.CATEGORY_ALARM).build();
