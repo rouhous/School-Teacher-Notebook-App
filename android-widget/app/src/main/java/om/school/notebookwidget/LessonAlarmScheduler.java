@@ -24,8 +24,15 @@ public final class LessonAlarmScheduler {
  private static final int MAX_SLOTS=500;
 
  /** 0.7.4: master switch. When off, no lesson/cover/duty alarm is ever set and no sound plays. */
- public static boolean alertsEnabled(Context c){return c.getSharedPreferences("widget",0).getBoolean("alerts_enabled",true);}
- public static void setAlertsEnabled(Context c,boolean on){c.getSharedPreferences("widget",0).edit().putBoolean("alerts_enabled",on).apply();}
+ /** 0.7.5: two independent switches. Visual = on-screen notification (works offline, alarms are local);
+  *  sound = ringtone + vibration + flash. A missing key falls back to the 0.7.4 master switch. */
+ public static boolean visualEnabled(Context c){android.content.SharedPreferences p=c.getSharedPreferences("widget",0);return p.getBoolean("visual_enabled",p.getBoolean("alerts_enabled",true));}
+ public static boolean soundEnabled(Context c){android.content.SharedPreferences p=c.getSharedPreferences("widget",0);return p.getBoolean("sound_enabled",p.getBoolean("alerts_enabled",true));}
+ /** Any alert at all (visual or sound). When false nothing is scheduled. */
+ public static boolean alertsEnabled(Context c){return visualEnabled(c)||soundEnabled(c);}
+ public static void setVisualEnabled(Context c,boolean on){c.getSharedPreferences("widget",0).edit().putBoolean("visual_enabled",on).putBoolean("sound_enabled",soundEnabled(c)).apply();}
+ public static void setSoundEnabled(Context c,boolean on){c.getSharedPreferences("widget",0).edit().putBoolean("sound_enabled",on).putBoolean("visual_enabled",visualEnabled(c)).apply();}
+ public static void setAlertsEnabled(Context c,boolean on){c.getSharedPreferences("widget",0).edit().putBoolean("alerts_enabled",on).putBoolean("visual_enabled",on).putBoolean("sound_enabled",on).apply();}
 
  /** Cancel every scheduled alert (stored ids plus a full sweep of every id range ever used,
   *  so alarms whose ids were lost are removed too), stop the sound service and remove its notification. */
