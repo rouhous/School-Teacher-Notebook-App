@@ -91,31 +91,41 @@ public class MainActivity extends Activity {
     alertTest.setOnClickListener(v->{
       requestAndroidNotificationPermission();
       if(android.os.Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)return;
-      Intent i=new Intent(this,LessonAlertService.class).putExtra("title","اختبار تنبيه دفتر المعلم").putExtra("test",true);
-      try{if(Build.VERSION.SDK_INT>=26)startForegroundService(i);else startService(i);}
-      catch(Exception e){Toast.makeText(this,"تعذر تشغيل التنبيه: "+e.getMessage(),Toast.LENGTH_LONG).show();}
+      if(!LessonAlarmScheduler.alertsEnabled(this)){Toast.makeText(this,"التنبيهان (المرئي والصوتي) متوقفان. فعّل أحدهما للتجربة.",Toast.LENGTH_LONG).show();return;}
+      LessonAlertService.deliver(this,"اختبار تنبيه دفتر المعلم");
     });
     root.addView(alertTest);
     final TextView alertState=new TextView(this);
     alertState.setTextSize(15);alertState.setGravity(Gravity.CENTER);alertState.setPadding(0,20,0,4);
     root.addView(alertState);
+    final android.widget.Switch visualSw=new android.widget.Switch(this);
+    visualSw.setText("التنبيه المرئي (إشعار، يعمل بدون إنترنت)");visualSw.setTextSize(16);visualSw.setPadding(8,12,8,12);
+    final android.widget.Switch soundSw=new android.widget.Switch(this);
+    soundSw.setText("التنبيه الصوتي (رنين واهتزاز وفلاش)");soundSw.setTextSize(16);soundSw.setPadding(8,12,8,12);
     final Button alertSwitch=new Button(this);
+    root.addView(visualSw);root.addView(soundSw);root.addView(alertSwitch);
+    final Runnable[] syncUi=new Runnable[1];
+    syncUi[0]=()->{
+      boolean vis=LessonAlarmScheduler.visualEnabled(this),snd=LessonAlarmScheduler.soundEnabled(this);
+      visualSw.setOnCheckedChangeListener(null);soundSw.setOnCheckedChangeListener(null);
+      visualSw.setChecked(vis);soundSw.setChecked(snd);
+      alertState.setText(!vis&&!snd?"التنبيهات: متوقفة (لا صوت ولا إشعارات، الجدول فقط)":(vis&&snd?"التنبيهات: مرئي + صوتي":(vis?"التنبيهات: مرئي فقط (بدون صوت)":"التنبيهات: صوتي فقط")));
+      alertState.setTextColor(!vis&&!snd?0xFFB3261E:0xFF075D4E);
+      alertSwitch.setText(!vis&&!snd?"تشغيل التنبيهات":"إيقاف التنبيهات");
+      visualSw.setOnCheckedChangeListener((x,on)->{LessonAlarmScheduler.setVisualEnabled(this,on);applyAlertChange();syncUi[0].run();});
+      soundSw.setOnCheckedChangeListener((x,on)->{
+        LessonAlarmScheduler.setSoundEnabled(this,on);
+        if(!on)LessonAlertService.stopNow(this);
+        applyAlertChange();syncUi[0].run();});
+    };
     alertSwitch.setOnClickListener(v->{
-      boolean on=LessonAlarmScheduler.alertsEnabled(this);
-      if(on){
-        LessonAlarmScheduler.setAlertsEnabled(this,false);
-        LessonAlarmScheduler.stopEverything(this);
-        Toast.makeText(this,"تم إيقاف كل التنبيهات والصوت. الجدول في الويدجيت يعمل كالعادة.",Toast.LENGTH_LONG).show();
-      }else{
-        LessonAlarmScheduler.setAlertsEnabled(this,true);
-        String snap=getSharedPreferences("widget",MODE_PRIVATE).getString("snapshot","");
-        if(!snap.isEmpty())LessonAlarmScheduler.schedule(this,snap);
-        Toast.makeText(this,"تم تشغيل التنبيهات.",Toast.LENGTH_LONG).show();
-      }
-      refreshAlertSwitch(alertState,alertSwitch);
+      boolean any=LessonAlarmScheduler.alertsEnabled(this);
+      LessonAlarmScheduler.setAlertsEnabled(this,!any);
+      applyAlertChange();
+      Toast.makeText(this,any?"تم إيقاف كل التنبيهات والصوت. الجدول في الويدجيت يعمل كالعادة.":"تم تشغيل التنبيهات (مرئي وصوتي).",Toast.LENGTH_LONG).show();
+      syncUi[0].run();
     });
-    root.addView(alertSwitch);
-    refreshAlertSwitch(alertState,alertSwitch);
+    syncUi[0].run();
     Button flash=new Button(this);
     flash.setText("السماح بالفلاش (اختياري)");
     flash.setOnClickListener(v->requestOptionalFlashPermission());
@@ -125,11 +135,11 @@ public class MainActivity extends Activity {
     // Remain in the native widget companion; open the PWA only on explicit user action.
     maybePromptAlarmPermissions();
   }
-  private void refreshAlertSwitch(TextView state,Button b){
-    boolean on=LessonAlarmScheduler.alertsEnabled(this);
-    state.setText(on?"التنبيهات: تعمل":"التنبيهات: متوقفة (لا صوت ولا إشعارات، الجدول فقط)");
-    state.setTextColor(on?0xFF075D4E:0xFFB3261E);
-    b.setText(on?"إيقاف التنبيهات":"تشغيل التنبيهات");
+  /** Re-arm or cancel the local alarms after any switch change. Alarms are local, so visual alerts work offline. */
+  private void applyAlertChange(){
+    if(!LessonAlarmScheduler.alertsEnabled(this)){LessonAlarmScheduler.stopEverything(this);return;}
+    String snap=getSharedPreferences("widget",MODE_PRIVATE).getString("snapshot","");
+    if(!snap.isEmpty())LessonAlarmScheduler.schedule(this,snap);
   }
   private boolean pendingPermissionChain=false;
   /** One-time permission chain so lesson alarms and widget updates actually fire:
