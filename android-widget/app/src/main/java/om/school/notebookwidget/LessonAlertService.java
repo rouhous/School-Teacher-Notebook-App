@@ -27,8 +27,37 @@ public class LessonAlertService extends Service {
   channel.setVibrationPattern(new long[]{0,500,300,500,300,500});
   nm.createNotificationChannel(channel);
  }
+ /** Hard stop from anywhere: tells a running service to stop, stops it, removes its notification. */
+ public static void stopNow(Context c){
+  try{c.startService(new Intent(c,LessonAlertService.class).setAction("STOP"));}catch(Exception ignored){}
+  try{c.stopService(new Intent(c,LessonAlertService.class));}catch(Exception ignored){}
+  try{((NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(2003);}catch(Exception ignored){}
+ }
+ private void releaseAlerts(){
+  handler.removeCallbacksAndMessages(null);
+  try{if(tone!=null){tone.stop();tone=null;}}catch(Exception ignored){}
+  try{if(vibrator!=null)vibrator.cancel();}catch(Exception ignored){}
+  try{if(cameras!=null&&torchId!=null)cameras.setTorchMode(torchId,false);}catch(Exception ignored){}
+  torchOn=false;torchId=null;
+ }
  @Override public int onStartCommand(Intent intent,int flags,int startId){
-  if(intent!=null&&"STOP".equals(intent.getAction())){stopSelf();return START_NOT_STICKY;}
+  if(intent!=null&&"STOP".equals(intent.getAction())){
+   releaseAlerts();
+   try{stopForeground(true);}catch(Exception ignored){}
+   stopSelf();return START_NOT_STICKY;
+  }
+  // Only the in-app test may ring while alerts are off.
+  boolean test=intent!=null&&intent.getBooleanExtra("test",false);
+  if(!test&&!LessonAlarmScheduler.alertsEnabled(this)){
+   // Android requires startForeground after startForegroundService, then we stop at once, silently.
+   try{
+    Notification quiet=new Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_lock_idle_alarm).setContentTitle("التنبيهات متوقفة").build();
+    startForeground(2003,quiet);stopForeground(true);
+   }catch(Exception ignored){}
+   stopSelf();return START_NOT_STICKY;
+  }
+  // A second alert arriving while one is ringing used to orphan the first looping ringtone (it was never stopped).
+  releaseAlerts();
   String title=intent==null?"تنبيه الحصة":intent.getStringExtra("title");
   if(title==null||title.isEmpty())title="تنبيه الحصة";
   Intent stopIntent=new Intent(this,LessonAlertService.class).setAction("STOP");
@@ -64,11 +93,9 @@ public class LessonAlertService extends Service {
   handler.removeCallbacks(stop);handler.postDelayed(stop,20000);
   return START_NOT_STICKY;
  }
+ @Override public void onTaskRemoved(Intent rootIntent){super.onTaskRemoved(rootIntent);}
  @Override public void onDestroy(){
-  handler.removeCallbacksAndMessages(null);
-  try{if(tone!=null)tone.stop();}catch(Exception ignored){}
-  try{if(vibrator!=null)vibrator.cancel();}catch(Exception ignored){}
-  try{if(cameras!=null&&torchId!=null)cameras.setTorchMode(torchId,false);}catch(Exception ignored){}
+  releaseAlerts();
   super.onDestroy();
  }
  @Override public IBinder onBind(Intent i){return null;}
