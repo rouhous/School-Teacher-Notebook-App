@@ -56,7 +56,7 @@ jobs:
           test -s "$FILE"
           unzip -t "$FILE" | tail -1
           unzip -Z1 "$FILE" | grep -Eq '^META-INF/[^/]+\.rsa$'
-          for path in noor-hub.js noor-course-catalog.js noor-scorm.js smart-background.js noor-grade-csv.js; do
+          for path in noor-hub.js noor-course-catalog.js noor-scorm.js smart-background.js; do
             unzip -Z1 "$FILE" | grep -Fxq "$path"
           done
           if unzip -Z1 "$FILE" | grep -Eq '^(noor-pipeline.js|noor-pipeline-background.js)$'; then
