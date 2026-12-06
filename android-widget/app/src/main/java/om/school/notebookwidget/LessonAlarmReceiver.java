@@ -33,11 +33,6 @@ public class LessonAlarmReceiver extends BroadcastReceiver {
   WeeklyScheduleWidget.refresh(context);
   // Alerts switched off: a stray alarm must never make a sound.
   if(!LessonAlarmScheduler.alertsEnabled(context)){LessonAlarmScheduler.stopEverything(context);return;}
-  Intent service=new Intent(context,LessonAlertService.class);
-  service.putExtra("title",intent==null?"تنبيه الحصة":intent.getStringExtra("title"));
-  try{
-   if(Build.VERSION.SDK_INT>=26)context.startForegroundService(service);
-   else context.startService(service);
-  }catch(Exception e){android.util.Log.e("LessonAlarm","Unable to launch alert service",e);}
+  LessonAlertService.deliver(context,intent==null?"تنبيه الحصة":intent.getStringExtra("title"));
  }
 }
