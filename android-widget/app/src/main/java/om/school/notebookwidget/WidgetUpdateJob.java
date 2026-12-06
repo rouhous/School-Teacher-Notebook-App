@@ -60,6 +60,7 @@ public class WidgetUpdateJob extends JobService {
   boolean ok="https".equals(uri.getScheme())&&"rouhous.github.io".equals(uri.getHost())&&uri.getPath()!=null&&uri.getPath().startsWith("/School-Teacher-Notebook-App/addons/");
   int local=c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionCode;
   if(!ok||remote<=local||sp.getInt("notifiedVersion",0)>=remote)return;
+  if(!LessonAlarmScheduler.alertsEnabled(c))return; // alerts off: no notifications at all
   NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);
   if(Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(new NotificationChannel("widget-update","تحديث الويدجيت",NotificationManager.IMPORTANCE_DEFAULT));
   Intent in=new Intent(Intent.ACTION_VIEW,uri);in.addCategory(Intent.CATEGORY_BROWSABLE);

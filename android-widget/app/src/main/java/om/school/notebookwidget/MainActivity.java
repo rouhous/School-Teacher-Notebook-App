@@ -91,11 +91,31 @@ public class MainActivity extends Activity {
     alertTest.setOnClickListener(v->{
       requestAndroidNotificationPermission();
       if(android.os.Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)return;
-      Intent i=new Intent(this,LessonAlertService.class).putExtra("title","اختبار تنبيه دفتر المعلم");
+      Intent i=new Intent(this,LessonAlertService.class).putExtra("title","اختبار تنبيه دفتر المعلم").putExtra("test",true);
       try{if(Build.VERSION.SDK_INT>=26)startForegroundService(i);else startService(i);}
       catch(Exception e){Toast.makeText(this,"تعذر تشغيل التنبيه: "+e.getMessage(),Toast.LENGTH_LONG).show();}
     });
     root.addView(alertTest);
+    final TextView alertState=new TextView(this);
+    alertState.setTextSize(15);alertState.setGravity(Gravity.CENTER);alertState.setPadding(0,20,0,4);
+    root.addView(alertState);
+    final Button alertSwitch=new Button(this);
+    alertSwitch.setOnClickListener(v->{
+      boolean on=LessonAlarmScheduler.alertsEnabled(this);
+      if(on){
+        LessonAlarmScheduler.setAlertsEnabled(this,false);
+        LessonAlarmScheduler.stopEverything(this);
+        Toast.makeText(this,"تم إيقاف كل التنبيهات والصوت. الجدول في الويدجيت يعمل كالعادة.",Toast.LENGTH_LONG).show();
+      }else{
+        LessonAlarmScheduler.setAlertsEnabled(this,true);
+        String snap=getSharedPreferences("widget",MODE_PRIVATE).getString("snapshot","");
+        if(!snap.isEmpty())LessonAlarmScheduler.schedule(this,snap);
+        Toast.makeText(this,"تم تشغيل التنبيهات.",Toast.LENGTH_LONG).show();
+      }
+      refreshAlertSwitch(alertState,alertSwitch);
+    });
+    root.addView(alertSwitch);
+    refreshAlertSwitch(alertState,alertSwitch);
     Button flash=new Button(this);
     flash.setText("السماح بالفلاش (اختياري)");
     flash.setOnClickListener(v->requestOptionalFlashPermission());
@@ -104,6 +124,12 @@ public class MainActivity extends Activity {
     // No embedded WebView: use the user's installed default browser for WebAuthn and Web Push.
     // Remain in the native widget companion; open the PWA only on explicit user action.
     maybePromptAlarmPermissions();
+  }
+  private void refreshAlertSwitch(TextView state,Button b){
+    boolean on=LessonAlarmScheduler.alertsEnabled(this);
+    state.setText(on?"التنبيهات: تعمل":"التنبيهات: متوقفة (لا صوت ولا إشعارات، الجدول فقط)");
+    state.setTextColor(on?0xFF075D4E:0xFFB3261E);
+    b.setText(on?"إيقاف التنبيهات":"تشغيل التنبيهات");
   }
   private boolean pendingPermissionChain=false;
   /** One-time permission chain so lesson alarms and widget updates actually fire:

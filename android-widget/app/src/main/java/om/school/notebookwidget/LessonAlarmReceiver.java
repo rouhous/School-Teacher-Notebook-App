@@ -31,6 +31,8 @@ public class LessonAlarmReceiver extends BroadcastReceiver {
   // Update highlighted timetable rows whenever a lesson alarm arrives.
   ScheduleWidget.refresh(context);
   WeeklyScheduleWidget.refresh(context);
+  // Alerts switched off: a stray alarm must never make a sound.
+  if(!LessonAlarmScheduler.alertsEnabled(context)){LessonAlarmScheduler.stopEverything(context);return;}
   Intent service=new Intent(context,LessonAlertService.class);
   service.putExtra("title",intent==null?"تنبيه الحصة":intent.getStringExtra("title"));
   try{

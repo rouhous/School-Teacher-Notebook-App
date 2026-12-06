@@ -23,10 +23,40 @@ public final class LessonAlarmScheduler {
  public static final String ACTION_WIDGET_BOUNDARY="om.school.notebookwidget.WIDGET_BOUNDARY";
  private static final int MAX_SLOTS=500;
 
+ /** 0.7.4: master switch. When off, no lesson/cover/duty alarm is ever set and no sound plays. */
+ public static boolean alertsEnabled(Context c){return c.getSharedPreferences("widget",0).getBoolean("alerts_enabled",true);}
+ public static void setAlertsEnabled(Context c,boolean on){c.getSharedPreferences("widget",0).edit().putBoolean("alerts_enabled",on).apply();}
+
+ /** Cancel every scheduled alert (stored ids plus a full sweep of every id range ever used,
+  *  so alarms whose ids were lost are removed too), stop the sound service and remove its notification. */
+ public static void stopEverything(Context context){
+  final Context app=context.getApplicationContext();
+  AlarmManager manager=(AlarmManager)app.getSystemService(Context.ALARM_SERVICE);
+  if(manager!=null){
+   cancelStored(app,manager);
+   cancel(app,manager,DAILY_ID);
+  }
+  LessonAlertService.stopNow(app);
+  if(manager==null)return;
+  final AlarmManager m=manager;
+  new Thread(()->{
+   for(int j=0;j<LOOKAHEAD_DAYS+7;j++)for(int k=0;k<MAX_SLOTS;k++){cancel(app,m,BASE_ID+j*2000+k*2);cancel(app,m,BASE_ID+j*2000+k*2+1);}
+   for(int i=0;i<DUTY_BASE-COVER_BASE;i++)cancel(app,m,COVER_BASE+i);
+   for(int j=0;j<LOOKAHEAD_DAYS+7;j++)cancel(app,m,DUTY_BASE+j);
+   for(int j=0;j<7;j++)for(int k=0;k<MAX_SLOTS;k++){cancel(app,m,100000+j*1000+k*2);cancel(app,m,100000+j*1000+k*2+1);}
+  }).start();
+ }
+
  public static void schedule(Context context,String snapshot){
   AlarmManager manager=(AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
   if(manager==null)return;
   cancelStored(context,manager);
+  if(!alertsEnabled(context)){
+   // Alerts are switched off: keep only the silent widget refresh at period boundaries.
+   cancel(context,manager,DAILY_ID);
+   scheduleNextBoundary(context);
+   return;
+  }
   clearLegacyOnce(context,manager);
   ArrayList<Integer> ids=new ArrayList<>();
   try{
@@ -81,6 +111,7 @@ public final class LessonAlarmScheduler {
   if(manager!=null)scheduleDailyRearm(context,manager);
  }
  public static void scheduleDailyRearm(Context context,AlarmManager manager){
+  if(!alertsEnabled(context))return;
   try{
    Calendar at=Calendar.getInstance();at.set(Calendar.HOUR_OF_DAY,4);at.set(Calendar.MINUTE,35);at.set(Calendar.SECOND,0);
    if(at.getTimeInMillis()<=System.currentTimeMillis())at.add(Calendar.DATE,1);
