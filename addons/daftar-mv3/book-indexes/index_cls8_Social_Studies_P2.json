@@ -1,0 +1,100 @@
+{
+ "book": "cls8_Social_Studies_P2",
+ "name": "الدراسات الاجتماعية Grade 8 Social Studies Part 2",
+ "grade": 8,
+ "subject": "social",
+ "part": 2,
+ "kind": "student",
+ "pages": 120,
+ "readable": false,
+ "source": "ministry",
+ "note": "LEGACY FONT (CP1256-ish encoding): text layer is garbage, OCR required (200dpi tesseract ara --psm 4 works well; header-strip OCR at 150dpi psm 6 for probes). Old curriculum book (وزارة التربية والتعليم), units 4-6, 12 lessons. Contents at pdf 11 (printed 8), read visually. Offset printed->pdf = +3, confirmed at 6 points: contents pdf11/printed8, U4 opener pdf12/9, U4-L1 pdf13/10, U5-L1 pdf47/44, U6-L1 pdf73/70, U6-L5 pdf110/107. Front matter: anthem pdf8, تقديم (minister) printed 6 -> pdf9, المقدمة (authors) 7 -> 10. Book describes unit contents in المقدمة pdf 10.",
+ "units": [
+  {
+   "unit": 4,
+   "title": "المياه"
+  },
+  {
+   "unit": 5,
+   "title": "جوانب من تاريخ أوروبا الحديث"
+  },
+  {
+   "unit": 6,
+   "title": "حواضر عمانية"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "مصادر المياه",
+   "pdfpage": 13
+  },
+  {
+   "unit": 4,
+   "lesson": 2,
+   "title": "استخدامات المياه والأنشطة المرتبطة بها",
+   "pdfpage": 21
+  },
+  {
+   "unit": 4,
+   "lesson": 3,
+   "title": "مشكلات المياه",
+   "pdfpage": 27
+  },
+  {
+   "unit": 4,
+   "lesson": 4,
+   "title": "موارد المياه في سلطنة عمان",
+   "pdfpage": 32
+  },
+  {
+   "unit": 5,
+   "lesson": 1,
+   "title": "قيام النهضة الأوروبية",
+   "pdfpage": 47
+  },
+  {
+   "unit": 5,
+   "lesson": 2,
+   "title": "الاكتشافات الجغرافية ونتائجها",
+   "pdfpage": 55
+  },
+  {
+   "unit": 5,
+   "lesson": 3,
+   "title": "الثورة الصناعية",
+   "pdfpage": 64
+  },
+  {
+   "unit": 6,
+   "lesson": 1,
+   "title": "مسقط",
+   "pdfpage": 73
+  },
+  {
+   "unit": 6,
+   "lesson": 2,
+   "title": "نزوى",
+   "pdfpage": 86
+  },
+  {
+   "unit": 6,
+   "lesson": 3,
+   "title": "الرستاق",
+   "pdfpage": 96
+  },
+  {
+   "unit": 6,
+   "lesson": 4,
+   "title": "صحار",
+   "pdfpage": 102
+  },
+  {
+   "unit": 6,
+   "lesson": 5,
+   "title": "صلالة",
+   "pdfpage": 110
+  }
+ ]
+}

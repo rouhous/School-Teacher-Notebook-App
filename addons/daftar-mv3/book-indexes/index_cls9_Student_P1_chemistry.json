@@ -1,0 +1,124 @@
+{
+ "book": "cls9_Student_P1_chemistry",
+ "name": "الكيمياء Grade 9 Chemistry Student Book Part 1 (Cambridge)",
+ "grade": 9,
+ "subject": "science_chem",
+ "part": 1,
+ "kind": "student",
+ "pages": 110,
+ "readable": false,
+ "source": "ministry",
+ "note": "Legacy font + doubled text layer: OCR recipe (200dpi ara psm 4; header strips 150dpi psm 6). Cambridge integrated science series (سلسلة كامبريدج), وزارة التربية والتعليم. Contents pdf 11 read visually (المحتويات); front matter roman-numbered (المقدمة xi pdf 12, كيف تستخدم هذا الكتاب xii pdf 13, تقديم pdf 10). Offset printed->pdf = +1, confirmed at 4 points: 1-1 pdf16/printed15 (visual), 1-2 pdf27/printed26 (visual), 2-1 pdf40/printed39 (text layer 'Atomic Structure'), مصطلحات علمية pdf103/printed102 (visual). 13 lessons, 5 units. Glossary printed 102 -> pdf 103, periodic table printed 104 -> pdf 105.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "طبيعة المادة"
+  },
+  {
+   "unit": 2,
+   "title": "التركيب الذري"
+  },
+  {
+   "unit": 3,
+   "title": "الجدول الدوري"
+  },
+  {
+   "unit": 4,
+   "title": "الروابط الكيميائية"
+  },
+  {
+   "unit": 5,
+   "title": "معدّل سرعة التفاعل وتغيّرات الطاقة"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "حالات المادة",
+   "pdfpage": 16
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "فصل المواد وتنقيتها",
+   "pdfpage": 27
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "الذرّات والجُزيئات",
+   "pdfpage": 40
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "تركيب الذرّة",
+   "pdfpage": 43
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "ترتيب الإلكترونات في الذرّات",
+   "pdfpage": 48
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "الجدول الدوري للعناصر: تصنيف العناصر",
+   "pdfpage": 53
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "دورية خصائص العناصر في الجدول الدوري",
+   "pdfpage": 59
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "الروابط الكيميائية وأهميتها",
+   "pdfpage": 63
+  },
+  {
+   "unit": 4,
+   "lesson": 2,
+   "title": "الصيغ الكيميائية",
+   "pdfpage": 72
+  },
+  {
+   "unit": 4,
+   "lesson": 3,
+   "title": "البلّورات",
+   "pdfpage": 78
+  },
+  {
+   "unit": 5,
+   "lesson": 1,
+   "title": "معدّل سرعة التفاعل الكيميائي",
+   "pdfpage": 83
+  },
+  {
+   "unit": 5,
+   "lesson": 2,
+   "title": "العوامل المؤثرة في معدّل سرعة التفاعل",
+   "pdfpage": 86
+  },
+  {
+   "unit": 5,
+   "lesson": 3,
+   "title": "تغيّرات الطاقة في التفاعلات الكيميائية",
+   "pdfpage": 96
+  }
+ ],
+ "extras": [
+  {
+   "title": "مصطلحات علمية",
+   "pdfpage": 103
+  },
+  {
+   "title": "الجدول الدوري",
+   "pdfpage": 105
+  }
+ ]
+}

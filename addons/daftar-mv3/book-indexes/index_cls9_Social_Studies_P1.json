@@ -1,0 +1,100 @@
+{
+ "book": "cls9_Social_Studies_P1",
+ "name": "الدراسات الاجتماعية - الصف التاسع - الجزء الأول",
+ "grade": 9,
+ "subject": "social",
+ "part": 1,
+ "kind": "student",
+ "pages": 100,
+ "readable": false,
+ "source": "ministry",
+ "note": "Partial text layer in shaped presentation forms (not searchable as normal Arabic); indexing done visually. No contents page; unit openers list lessons. Offset printed->pdf = +4 confirmed at 8 anchors (pdf13=printed9 ... pdf95=printed91). 3 units. Front matter: copyright pdf 4, Oman map pdf 7, foreword pdf 10. Blank pages pdf 5,6,8,9,11,12,42. Unit 2 lesson 2 opens directly with the البعد السياسي section banner (no separate opener page).",
+ "units": [
+  {
+   "unit": 1,
+   "title": "جغرافية السكان"
+  },
+  {
+   "unit": 2,
+   "title": "التواجد العُماني في شرقي أفريقيا"
+  },
+  {
+   "unit": 3,
+   "title": "عُمان في محيطها الإسلامي والعالمي"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 0,
+   "title": "الوحدة الأولى: جغرافية السكان",
+   "pdfpage": 13
+  },
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "البيانات السكانية ومصادرها",
+   "pdfpage": 14
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "بنية السكان",
+   "pdfpage": 19
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "الهرم السكاني",
+   "pdfpage": 27
+  },
+  {
+   "unit": 1,
+   "lesson": 4,
+   "title": "النمو السكاني والكثافة السكانية",
+   "pdfpage": 31
+  },
+  {
+   "unit": 2,
+   "lesson": 0,
+   "title": "الوحدة الثانية: التواجد العُماني في شرقي أفريقيا",
+   "pdfpage": 43
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "العمانيون في شرقي أفريقيا",
+   "pdfpage": 44
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "الملامح الحضارية للتواجد العماني في شرقي أفريقيا",
+   "pdfpage": 50
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "التواصل العماني مع شرقي أفريقيا",
+   "pdfpage": 66
+  },
+  {
+   "unit": 3,
+   "lesson": 0,
+   "title": "الوحدة الثالثة: عُمان في محيطها الإسلامي والعالمي",
+   "pdfpage": 73
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "عُمان في محيطها الإسلامي",
+   "pdfpage": 74
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "عُمان في محيطها العالمي",
+   "pdfpage": 82
+  }
+ ]
+}

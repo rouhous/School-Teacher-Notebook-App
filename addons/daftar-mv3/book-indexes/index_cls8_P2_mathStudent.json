@@ -1,0 +1,236 @@
+{
+ "book": "cls8_P2_mathStudent",
+ "name": "الرياضيات Grade 8 Math Student Book Part 2",
+ "grade": 8,
+ "subject": "math",
+ "part": 2,
+ "kind": "student",
+ "pages": 134,
+ "readable": false,
+ "source": "ministry",
+ "note": "IMAGE-ONLY. Contents pdf 14-15 (units continue 9-15 from P1). Pages from running-head OCR scan 16-134. تمارين ومسائل عامة closes each unit; مراجعة نهاية الفصل p125-133; tail p134. FLAGGED: 10-3 p38 and 12-2 p73 and 14-2 p95 (blank/garbled headers, bracketed by neighbors). Unit openers: U9 p16, U10 p32, U11 p47, U12 ~p68, U13 ~p82, U14 ~p90, U15 ~p106 (later four inferred from lesson starts).",
+ "units": [
+  {
+   "unit": 9,
+   "title": "النسبة والتناسب"
+  },
+  {
+   "unit": 10,
+   "title": "المعادلات والمتباينات"
+  },
+  {
+   "unit": 11,
+   "title": "الرسوم البيانية"
+  },
+  {
+   "unit": 12,
+   "title": "المضلعات والزوايا"
+  },
+  {
+   "unit": 13,
+   "title": "معالجة البيانات وعرضها"
+  },
+  {
+   "unit": 14,
+   "title": "الرسوم البيانية الواقعية والقياسات المركبة"
+  },
+  {
+   "unit": 15,
+   "title": "المخططات والجداول التكرارية"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 9,
+   "lesson": 1,
+   "title": "تبسيط النسب",
+   "pdfpage": 17
+  },
+  {
+   "unit": 9,
+   "lesson": 2,
+   "title": "المشاركة بالنسب",
+   "pdfpage": 20
+  },
+  {
+   "unit": 9,
+   "lesson": 3,
+   "title": "المقارنة واستخدام النسب",
+   "pdfpage": 23
+  },
+  {
+   "unit": 9,
+   "lesson": 4,
+   "title": "حل المشكلات",
+   "pdfpage": 26
+  },
+  {
+   "unit": 10,
+   "lesson": 1,
+   "title": "حل المعادلات الخطية",
+   "pdfpage": 33
+  },
+  {
+   "unit": 10,
+   "lesson": 2,
+   "title": "حل المشكلات",
+   "pdfpage": 36
+  },
+  {
+   "unit": 10,
+   "lesson": 3,
+   "title": "حل معادلتين آنيا بالتعويض",
+   "pdfpage": 38
+  },
+  {
+   "unit": 10,
+   "lesson": 4,
+   "title": "حل معادلتين آنيا بالحذف",
+   "pdfpage": 40
+  },
+  {
+   "unit": 10,
+   "lesson": 5,
+   "title": "المتباينات",
+   "pdfpage": 42
+  },
+  {
+   "unit": 11,
+   "lesson": 1,
+   "title": "نقطة المنتصف للقطعة المستقيمة",
+   "pdfpage": 48
+  },
+  {
+   "unit": 11,
+   "lesson": 2,
+   "title": "ميل الخط المستقيم",
+   "pdfpage": 51
+  },
+  {
+   "unit": 11,
+   "lesson": 3,
+   "title": "معادلة الخط المستقيم ص = م س + ج",
+   "pdfpage": 54
+  },
+  {
+   "unit": 11,
+   "lesson": 4,
+   "title": "الرسم البياني للخط المستقيم",
+   "pdfpage": 56
+  },
+  {
+   "unit": 11,
+   "lesson": 5,
+   "title": "حل المعادلات الآنية بالرسم البياني",
+   "pdfpage": 59
+  },
+  {
+   "unit": 11,
+   "lesson": 6,
+   "title": "التناسب الطردي",
+   "pdfpage": 62
+  },
+  {
+   "unit": 11,
+   "lesson": 7,
+   "title": "الرسوم البيانية العملية",
+   "pdfpage": 65
+  },
+  {
+   "unit": 12,
+   "lesson": 1,
+   "title": "المضلعات المنتظمة",
+   "pdfpage": 70
+  },
+  {
+   "unit": 12,
+   "lesson": 2,
+   "title": "المزيد من المضلعات",
+   "pdfpage": 73
+  },
+  {
+   "unit": 12,
+   "lesson": 3,
+   "title": "حل مسائل الزوايا",
+   "pdfpage": 75
+  },
+  {
+   "unit": 12,
+   "lesson": 4,
+   "title": "نظرية فيثاغورس",
+   "pdfpage": 78
+  },
+  {
+   "unit": 13,
+   "lesson": 1,
+   "title": "حساب الإحصاء",
+   "pdfpage": 83
+  },
+  {
+   "unit": 13,
+   "lesson": 2,
+   "title": "استخدام الإحصاء",
+   "pdfpage": 86
+  },
+  {
+   "unit": 14,
+   "lesson": 1,
+   "title": "الرسوم البيانية الواقعية (1)",
+   "pdfpage": 92
+  },
+  {
+   "unit": 14,
+   "lesson": 2,
+   "title": "الرسوم البيانية الواقعية (2)",
+   "pdfpage": 95
+  },
+  {
+   "unit": 14,
+   "lesson": 3,
+   "title": "حل مسائل القياس",
+   "pdfpage": 97
+  },
+  {
+   "unit": 14,
+   "lesson": 4,
+   "title": "حل مسائل متوسط السرعة",
+   "pdfpage": 99
+  },
+  {
+   "unit": 14,
+   "lesson": 5,
+   "title": "استخدام القياسات المركبة",
+   "pdfpage": 102
+  },
+  {
+   "unit": 15,
+   "lesson": 1,
+   "title": "استخدام الجدول التكراري",
+   "pdfpage": 108
+  },
+  {
+   "unit": 15,
+   "lesson": 2,
+   "title": "تفسير المخططات التكرارية ورسمها",
+   "pdfpage": 112
+  },
+  {
+   "unit": 15,
+   "lesson": 3,
+   "title": "تفسير المضلعات التكرارية ورسمها",
+   "pdfpage": 115
+  },
+  {
+   "unit": 15,
+   "lesson": 4,
+   "title": "تفسير الرسوم البيانية الخطية ورسمها",
+   "pdfpage": 118
+  },
+  {
+   "unit": 15,
+   "lesson": 5,
+   "title": "مقارنة التوزيعات والتوصل إلى استنتاجات",
+   "pdfpage": 122
+  }
+ ]
+}

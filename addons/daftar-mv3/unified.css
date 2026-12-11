@@ -1,0 +1,17 @@
+#stnNoorWidget{position:fixed;right:15px;bottom:14px;z-index:2147483640;direction:rtl;font:13px/1.65 Tahoma,Arial,sans-serif;color:#174e3f}
+#stnNoorWidget *{box-sizing:border-box}
+#stnNoorToggle{display:flex;align-items:center;gap:8px;background:linear-gradient(#10956f,#076047);color:#fff;border:1px solid #05503c;border-bottom:5px solid #033a2a;border-radius:26px;padding:8px 18px 8px 10px;cursor:pointer;font-weight:800;font-size:15px;box-shadow:0 6px 10px #082c2040,inset 0 1px 0 #ffffff35}
+#stnNoorToggle:active{transform:translateY(2px);border-bottom-width:2px}
+#stnNoorToggle .stnFabChip{background:#fff;border-radius:10px;padding:3px 5px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px #082c2026}
+#stnNoorToggle .stnFabChip img{display:block;height:26px;width:auto;border-radius:7px}
+#stnNoorPanel{background:#fffdf7;border:1px solid #c6a15b;border-radius:15px;width:min(430px,calc(100vw - 22px));max-height:80vh;overflow:auto;box-shadow:0 12px 38px #123f3770;padding:12px;margin-bottom:6px}
+#stnNoorPanel[hidden],#stnNoorPanel section[hidden]{display:none!important}
+#stnNoorPanel h3{font-size:14px;color:#075b47;margin:9px 0}
+#stnNoorPanel label{display:block;margin-top:9px;font-weight:700;color:#245745}
+#stnNoorPanel select,#stnNoorPanel input[type=file],#stnNoorPanel textarea{display:block;width:100%;border:1px solid #becfc6;background:white;color:#183f31;border-radius:7px;padding:7px;margin-top:3px;font:12px/1.55 Tahoma,Arial,sans-serif}
+#stnNoorPanel textarea{white-space:pre-wrap;resize:vertical;min-height:100px}
+#stnNoorPanel .stnToolButton{cursor:pointer;padding:8px;border:1px solid #05705b;color:#075b47;background:white;border-radius:8px;display:inline-block;margin:4px 3px;font:700 12px Tahoma,Arial,sans-serif}
+#stnNoorPanel .stnToolButton.stnDanger{color:#982f16;border-color:#b36a5a}
+#stnNoorPanel .stnToolHeader{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #d9dfd6;padding-bottom:5px}
+#stnNoorPanel .stnToolTabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #e0e9e2;padding:6px 0;margin:4px 0}
+#stnNoorPanel .stnToolInfo{font-size:12px;color:#4b6d5b;background:#f4faf4;border:1px solid #e0ebdf;border-radius:8px;padding:7px;white-space:pre-line;overflow-wrap:anywhere}

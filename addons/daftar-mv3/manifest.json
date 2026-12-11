@@ -1,0 +1,114 @@
+{
+  "manifest_version": 3,
+  "name": "دفتر نور | المساعد الذكي لدفتر المعلم المدرسي",
+  "version": "2.8.238",
+  "description": "دفتر نور: مساحة عمل متجاوبة للتحضير والأنشطة والدروس التفاعلية ومرفقات المادة والتكامل مع دفتر المعلم المدرسي.",
+  "icons": {
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lms.moe.gov.om/*"
+      ],
+      "js": [
+        "browser-shim.js",
+        "teacher-profile.js",
+        "content.js",
+        "unified-panel.js",
+        "noor-chat-ui.js",
+        "smart/src/noor-context.js",
+        "smart/src/noor-route.js",
+        "smart/src/importer.js",
+        "smart/src/schema.js",
+        "smart/src/noor-library.js",
+        "smart/src/noor-workflow.js",
+        "smart/src/noor-lesson.js",
+        "smart/src/noor-matching.js",
+        "smart/src/noor-blanks.js",
+        "noor-bulk-items.js",
+        "smart/src/noor-automator.js",
+        "smart/src/noor-gemini.js",
+        "smart/src/noor-panel.js",
+        "noor-scorm.js",
+        "noor-course-catalog.js",
+        "noor-class-card.js",
+        "noor-exam.js",
+        "noor-lesson-numbers.js",
+        "noor-lesson-evidence.js",
+        "noor-scorm-evidence.js",
+        "noor-ui-language.js",
+        "noor-curriculum-discovery.js",
+        "noor-generate-all.js",
+        "noor-genall-ui.js",
+        "noor-hub.js",
+        "noor-scorm-publisher.js",
+        "noor-attachment-gen.js",
+        "noor-attachment-publisher.js",
+        "noor-identity.js",
+        "noor-license-ui.js"
+      ],
+      "css": [
+        "panel.css",
+        "unified.css",
+        "noor-hub.css"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://rouhous.github.io/School-Teacher-Notebook-App/school-edition/school-notebook.html*"
+      ],
+      "js": [
+        "browser-shim.js",
+        "notebook-bridge.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "page-helper.js",
+        "book-indexes/*",
+        "pdf.worker.min.js",
+        "icons/noor-icon-prep-128.webp",
+        "icons/noor-icon-activity-128.webp",
+        "icons/noor-icon-scorm-128.webp",
+        "icons/noor-icon-exam-128.webp",
+        "icons/noor-icon-attach-128.webp",
+        "icons/school-mark-128.png",
+        "icons/icon48.png",
+        "icons/icon96.png"
+      ],
+      "matches": [
+        "*://*/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "host_permissions": [
+    "https://czljzhwmtqmtmlsbwgyz.supabase.co/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://ict.moe.gov.om/*",
+    "https://lms.moe.gov.om/*",
+    "https://oman-school.com/*",
+    "https://rouhous.github.io/*",
+    "https://rouhous.github.io/School-Teacher-Notebook-App/*"
+  ],
+  "action": {
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "96": "icons/icon96.png"
+    },
+    "default_title": "أدوات نور | دفتر المعلم المدرسي"
+  }
+}

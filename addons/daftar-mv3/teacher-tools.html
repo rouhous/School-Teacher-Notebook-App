@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدوات إضافية | دفتر نور</title><link rel="stylesheet" href="teacher-tools.css"></head>
+<body>
+<header><h1>🧰 أدوات إضافية</h1>
+<nav><button class="tab on" data-tab="coach">🏅 مدرب النقاط</button><button class="tab" data-tab="data">💾 البيانات</button></nav></header>
+<main>
+<section id="coach" class="pane on">
+ <p class="note"><b>مصدر القيم:</b> صفحة «الأوزان والحدود القصوى» الرسمية في منصة نور (s.moe.gov.om)، ديسمبر 2026. * تتناسب النقاط مع تفاعل الطلبة (حل المفردات، الردود على الموضوع، الحضور في الفصل الذكي). قواعد رسمية إضافية: الملفات المكررة تُحتسب مرة واحدة للمعلم في الفصل الواحد؛ الأسئلة بنفس تاريخ النشر تُحسب لنفس اليوم؛ أكثر من 25 مفردة في اليوم يُسقط الزائد؛ حذف المحتوى يحذف نقاطه؛ مشاركة الملف مع المدرسة +10% ومع المجتمع +30%. هذه قيم معروضة وقد يتأثر الرصيد النهائي بعوامل احتساب أخرى في المنصة. راجع «بطاقتي» الرسمية للتأكد.</p>
+ <div class="note"><b>تنبيه رسمي من صفحة «بطاقتي» في نور (نصه كما ينشره المصدر):</b><br>نشكر لكل معلم الجهود الرائعة في الارتقاء بالطلاب، ولكن جدير بالتنبيه أن كلّ ما يُرفع إلى النظام يُدقَّق بشكل دوري من المدرسة ومن لجنة خاصة، وفي حال اكتشاف أي محاولة تلاعب على النظام مثل رفع محتوى فارغ أو محتوى ليس له علاقة بالتعليم أو رفع نفس المحتوى عدة مرات أو غيرها من الحالات فإنه سيتم استبعاد نقاط هذه المشاركات من حساب المعلّم بشكل فوري، وفي حال وضوح تعمد أو تكرار أي من ذلك سيتم تصفير نقاط المعلّم وتجميدها للفصل أو العام الدراسيّ كاملاً. نعلم أن هذه الحالات قليلة ولكن وجب التنبيه حتى يكون النظام عادلاً للجميع.<br><small>المصدر: https://lms-docs.moe.gov.om/ar/docs/my-score-2/ (دليل منصة نور الرسمي). استخدم المحتوى الحقيقي المفيد فقط.</small></div>
+ <h2>اليوم: <span id="coachDate"></span> — مجموع نقاط اليوم: <b id="coachTotal">0</b></h2>
+ <div id="coachRows"></div>
+ <h2>كم أحتاج للوصول إلى هدفي؟</h2>
+ <div class="row"><label>نقاطي الآن <input id="ptsNow" type="number" min="0" inputmode="numeric"></label><label>هدفي <input id="ptsGoal" type="number" min="0" inputmode="numeric"></label></div>
+ <div id="coachPlan" class="box"></div>
+ <h2>نص «بطاقتي» كما نشرته الوزارة</h2>
+ <p class="note">الصق النص هنا ليبقى أمامك. لا تضيف الأداة أي قاعدة من عندها.</p>
+ <textarea id="myCardText" rows="6" placeholder="الصق النص هنا"></textarea>
+</section>
+<section id="data" class="pane">
+ <p class="note">كل بياناتك محفوظة في متصفحك فقط. إذا مسحت بيانات المتصفح أو حذفت الإضافة ضاعت، فاحتفظ بنسخة.</p>
+ <div class="row"><button id="exp" class="primary">تصدير نسخة احتياطية</button><label class="btn">استيراد نسخة<input id="imp" type="file" accept="application/json" hidden></label></div>
+ <p id="dataMsg" class="msg"></p>
+</section>
+</main>
+<script src="teacher-tools.js"></script></body></html>

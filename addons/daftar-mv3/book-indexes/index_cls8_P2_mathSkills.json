@@ -1,0 +1,236 @@
+{
+ "book": "cls8_P2_mathSkills",
+ "name": "الرياضيات Grade 8 Math Skills Book Part 2",
+ "grade": 8,
+ "subject": "math",
+ "part": 2,
+ "kind": "skills",
+ "pages": 122,
+ "readable": true,
+ "source": "ministry",
+ "note": "Doubled text layer (ratio 0.50): text search unreliable, contents page numbers intact. Contents pdf 11-12. Offset printed->pdf = +1, confirmed at 5 points (9-2@17, 9-3@20, 9-4@23, 10-1@26, source-sheet 9-1@101). 32 lessons across units 9-15. أوراق المصادر printed 100-117 (9-1:100, 9-2:101, 11-2:103, 11-4:105, 11-7:106, 14-1:107, 14-3:108, 14-4:109, 14-5:111, 15-2:113, 15-4أ:115, 15-4ب:117). Imprint pdf 121.",
+ "units": [
+  {
+   "unit": 9,
+   "title": "النسبة والتناسب"
+  },
+  {
+   "unit": 10,
+   "title": "المعادلات والمتباينات"
+  },
+  {
+   "unit": 11,
+   "title": "الرسوم البيانية"
+  },
+  {
+   "unit": 12,
+   "title": "المضلعات والزوايا"
+  },
+  {
+   "unit": 13,
+   "title": "معالجة البيانات وعرضها"
+  },
+  {
+   "unit": 14,
+   "title": "الرسوم البيانية الواقعية والقياسات المركبة"
+  },
+  {
+   "unit": 15,
+   "title": "المخططات والجداول التكرارية"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 9,
+   "lesson": 1,
+   "title": "تبسيط النسب",
+   "pdfpage": 14
+  },
+  {
+   "unit": 9,
+   "lesson": 2,
+   "title": "المشاركة",
+   "pdfpage": 17
+  },
+  {
+   "unit": 9,
+   "lesson": 3,
+   "title": "المقارنة",
+   "pdfpage": 20
+  },
+  {
+   "unit": 9,
+   "lesson": 4,
+   "title": "حل المشكلات",
+   "pdfpage": 23
+  },
+  {
+   "unit": 10,
+   "lesson": 1,
+   "title": "حل المعادلات الخطية",
+   "pdfpage": 26
+  },
+  {
+   "unit": 10,
+   "lesson": 2,
+   "title": "حل المشكلات",
+   "pdfpage": 30
+  },
+  {
+   "unit": 10,
+   "lesson": 3,
+   "title": "حل معادلتين آنيًا بالتعويض",
+   "pdfpage": 33
+  },
+  {
+   "unit": 10,
+   "lesson": 4,
+   "title": "حل معادلتين آنيًا بالحذف",
+   "pdfpage": 35
+  },
+  {
+   "unit": 10,
+   "lesson": 5,
+   "title": "المتباينات",
+   "pdfpage": 37
+  },
+  {
+   "unit": 11,
+   "lesson": 1,
+   "title": "نقطة المنتصف للقطعة المستقيمة",
+   "pdfpage": 39
+  },
+  {
+   "unit": 11,
+   "lesson": 2,
+   "title": "ميل الخط المستقيم",
+   "pdfpage": 41
+  },
+  {
+   "unit": 11,
+   "lesson": 3,
+   "title": "معادلة الخط المستقيم ص = م س + جـ",
+   "pdfpage": 43
+  },
+  {
+   "unit": 11,
+   "lesson": 4,
+   "title": "الرسم البياني للخط المستقيم",
+   "pdfpage": 45
+  },
+  {
+   "unit": 11,
+   "lesson": 5,
+   "title": "حل المعادلات الآنية بالرسم البياني",
+   "pdfpage": 48
+  },
+  {
+   "unit": 11,
+   "lesson": 6,
+   "title": "التناسب الطردي",
+   "pdfpage": 51
+  },
+  {
+   "unit": 11,
+   "lesson": 7,
+   "title": "الرسوم البيانية العملية",
+   "pdfpage": 54
+  },
+  {
+   "unit": 12,
+   "lesson": 1,
+   "title": "المضلعات المنتظمة",
+   "pdfpage": 58
+  },
+  {
+   "unit": 12,
+   "lesson": 2,
+   "title": "المزيد من المضلعات",
+   "pdfpage": 60
+  },
+  {
+   "unit": 12,
+   "lesson": 3,
+   "title": "حل مسائل الزوايا",
+   "pdfpage": 63
+  },
+  {
+   "unit": 12,
+   "lesson": 4,
+   "title": "نظرية فيثاغورس",
+   "pdfpage": 66
+  },
+  {
+   "unit": 13,
+   "lesson": 1,
+   "title": "حساب الإحصاء",
+   "pdfpage": 69
+  },
+  {
+   "unit": 13,
+   "lesson": 2,
+   "title": "استخدام الإحصاء",
+   "pdfpage": 72
+  },
+  {
+   "unit": 14,
+   "lesson": 1,
+   "title": "الرسوم البيانية الواقعية (1)",
+   "pdfpage": 75
+  },
+  {
+   "unit": 14,
+   "lesson": 2,
+   "title": "الرسوم البيانية الواقعية (2)",
+   "pdfpage": 79
+  },
+  {
+   "unit": 14,
+   "lesson": 3,
+   "title": "حل مسائل القياس",
+   "pdfpage": 81
+  },
+  {
+   "unit": 14,
+   "lesson": 4,
+   "title": "توسط السرعة",
+   "pdfpage": 83
+  },
+  {
+   "unit": 14,
+   "lesson": 5,
+   "title": "استخدام القياسات المركبة",
+   "pdfpage": 85
+  },
+  {
+   "unit": 15,
+   "lesson": 1,
+   "title": "استخدام الجداول التكرارية",
+   "pdfpage": 87
+  },
+  {
+   "unit": 15,
+   "lesson": 2,
+   "title": "المخططات التكرارية ورسمها",
+   "pdfpage": 89
+  },
+  {
+   "unit": 15,
+   "lesson": 3,
+   "title": "المضلعات التكرارية ورسمها",
+   "pdfpage": 92
+  },
+  {
+   "unit": 15,
+   "lesson": 4,
+   "title": "تفسير الرسوم البيانية الخطية ورسمها والتوصل إلى استنتاجات",
+   "pdfpage": 95
+  },
+  {
+   "unit": 15,
+   "lesson": 5,
+   "title": "مقارنة التوزيعات",
+   "pdfpage": 98
+  }
+ ]
+}

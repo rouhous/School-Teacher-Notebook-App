@@ -1,0 +1,312 @@
+{
+ "book": "lugati_jamila_g9p2_Classical",
+ "name": "لغتي الجميلة Grade 9 Arabic Student Book Part 2 (Classical, old edition)",
+ "grade": 9,
+ "subject": "arabic",
+ "part": 2,
+ "kind": "student",
+ "pages": 172,
+ "readable": false,
+ "source": "ministry",
+ "note": "Pure scan, NO text layer (3 chars from 3 pages). Image-only recipe: pages rendered and viewed. Contents pdf 6-8 read at 110dpi. تقديم printed 8 (pdf 9), المقدمة printed 9 (pdf 10). Offset printed->pdf = +1, confirmed at 4 anchors: من وحي الخريف pdf13/printed12, اليد لا تجيد وحدها التصفيق pdf67/66, نساء يكتشف أشعة pdf133/132, المصادر والمراجع pdf169/168. 8 units, 40 lessons/extras; اقرأ واستمتع sections numbered at unit end. Unit openers: pdf 12/32/52/74/94/114/132/152. U8 lessons 3 (إملاء اختباري) and 4 (كتابة نص حواري) SHARE printed page 161 (pdf 162, verified visually: both on one page). Title as printed: نساء يكتشف أشعة لن ينساها التاريخ (يكتشف without ن). Uncertain read: والي صحار (U5 النص الأدبي, historical document; scan reads close to الصير). المصادر والمراجع printed 168 -> pdf 169.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "الوحدة الأولى"
+  },
+  {
+   "unit": 2,
+   "title": "الوحدة الثانية"
+  },
+  {
+   "unit": 3,
+   "title": "الوحدة الثالثة"
+  },
+  {
+   "unit": 4,
+   "title": "الوحدة الرابعة"
+  },
+  {
+   "unit": 5,
+   "title": "الوحدة الخامسة"
+  },
+  {
+   "unit": 6,
+   "title": "الوحدة السادسة"
+  },
+  {
+   "unit": 7,
+   "title": "الوحدة السابعة"
+  },
+  {
+   "unit": 8,
+   "title": "الوحدة الثامنة"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "القراءة: من وحي الخريف في صلالة",
+   "pdfpage": 13
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: تطبيقات على ما سبقت دراسته",
+   "pdfpage": 19
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تطبيقات على الهمزة المتوسطة",
+   "pdfpage": 21
+  },
+  {
+   "unit": 1,
+   "lesson": 4,
+   "title": "التعبير: وصف منظر طبيعي",
+   "pdfpage": 22
+  },
+  {
+   "unit": 1,
+   "lesson": 5,
+   "title": "في المعجم: معجم المعاني",
+   "pdfpage": 24
+  },
+  {
+   "unit": 1,
+   "lesson": 6,
+   "title": "النص الأدبي: نزلت تجر إلى الغروب ذيولا",
+   "pdfpage": 27
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "القراءة: عمر وعام الرمادة",
+   "pdfpage": 33
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: جملة لا النافية للجنس",
+   "pdfpage": 37
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: الوصل",
+   "pdfpage": 44
+  },
+  {
+   "unit": 2,
+   "lesson": 4,
+   "title": "التعبير: وصف منظر طبيعي وكتابته",
+   "pdfpage": 49
+  },
+  {
+   "unit": 2,
+   "lesson": 5,
+   "title": "الاستماع: من خطاب صاحب الجلالة بمناسبة العيد الوطني السادس عشر",
+   "pdfpage": 50
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "القراءة: عالمية الحضارة الإنسانية",
+   "pdfpage": 53
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: تذكير الفعل وتأنيثه",
+   "pdfpage": 56
+  },
+  {
+   "unit": 3,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تطبيقات على الهمزة المتطرفة",
+   "pdfpage": 62
+  },
+  {
+   "unit": 3,
+   "lesson": 4,
+   "title": "التعبير: مناقشة قضية",
+   "pdfpage": 65
+  },
+  {
+   "unit": 3,
+   "lesson": 5,
+   "title": "النص الأدبي: اليد لا تجيد وحدها التصفيق",
+   "pdfpage": 67
+  },
+  {
+   "unit": 3,
+   "lesson": 6,
+   "title": "اقرأ واستمتع: في وصف مدينة دمشق للجواهري",
+   "pdfpage": 72
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "القراءة: رسالة إلى ابني",
+   "pdfpage": 75
+  },
+  {
+   "unit": 4,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: اسم الفاعل",
+   "pdfpage": 80
+  },
+  {
+   "unit": 4,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تطبيقات على همزتي الوصل والقطع",
+   "pdfpage": 86
+  },
+  {
+   "unit": 4,
+   "lesson": 4,
+   "title": "التعبير: كيفية كتابة التقرير",
+   "pdfpage": 88
+  },
+  {
+   "unit": 4,
+   "lesson": 5,
+   "title": "الاستماع: من مخاطر التلوث الكيميائي (حرق القمامة في الأحياء السكنية)",
+   "pdfpage": 91
+  },
+  {
+   "unit": 5,
+   "lesson": 1,
+   "title": "القراءة: دور العمانيين في نشر الإسلام في الهند",
+   "pdfpage": 95
+  },
+  {
+   "unit": 5,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: اسم المفعول",
+   "pdfpage": 100
+  },
+  {
+   "unit": 5,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تطبيقات على علامات الترقيم",
+   "pdfpage": 106
+  },
+  {
+   "unit": 5,
+   "lesson": 4,
+   "title": "التعبير: كتابة التقارير",
+   "pdfpage": 108
+  },
+  {
+   "unit": 5,
+   "lesson": 5,
+   "title": "النص الأدبي: عهد الإمام ناصر بن مرشد إلى والي صحار",
+   "pdfpage": 109
+  },
+  {
+   "unit": 6,
+   "lesson": 1,
+   "title": "القراءة: اللغة تلد الحضارة",
+   "pdfpage": 115
+  },
+  {
+   "unit": 6,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: صيغ المبالغة",
+   "pdfpage": 121
+  },
+  {
+   "unit": 6,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تطبيقات على كتابة الألف في أواخر الأسماء والأفعال",
+   "pdfpage": 126
+  },
+  {
+   "unit": 6,
+   "lesson": 4,
+   "title": "التعبير: تعبير حر",
+   "pdfpage": 129
+  },
+  {
+   "unit": 6,
+   "lesson": 5,
+   "title": "الاستماع: عباس بن فرناس رائد الفضاء",
+   "pdfpage": 130
+  },
+  {
+   "unit": 6,
+   "lesson": 6,
+   "title": "اقرأ واستمتع: من روائع حضارتنا",
+   "pdfpage": 131
+  },
+  {
+   "unit": 7,
+   "lesson": 1,
+   "title": "القراءة: نساء يكتشف أشعة لن ينساها التاريخ",
+   "pdfpage": 133
+  },
+  {
+   "unit": 7,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: اسما المكان والزمان واسم الآلة",
+   "pdfpage": 137
+  },
+  {
+   "unit": 7,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تطبيقات",
+   "pdfpage": 143
+  },
+  {
+   "unit": 7,
+   "lesson": 4,
+   "title": "التعبير: نص حواري",
+   "pdfpage": 146
+  },
+  {
+   "unit": 7,
+   "lesson": 5,
+   "title": "النص الأدبي: روضة الحمى",
+   "pdfpage": 148
+  },
+  {
+   "unit": 8,
+   "lesson": 1,
+   "title": "القراءة: محبة الأرض",
+   "pdfpage": 153
+  },
+  {
+   "unit": 8,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: تطبيقات على ما سبقت دراسته",
+   "pdfpage": 158
+  },
+  {
+   "unit": 8,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: إملاء اختباري",
+   "pdfpage": 162
+  },
+  {
+   "unit": 8,
+   "lesson": 4,
+   "title": "التعبير: كتابة نص حواري",
+   "pdfpage": 162
+  },
+  {
+   "unit": 8,
+   "lesson": 5,
+   "title": "الاستماع: القرى عند العرب",
+   "pdfpage": 163
+  },
+  {
+   "unit": 8,
+   "lesson": 6,
+   "title": "النص الأدبي: هل درى ظبي الحمى؟",
+   "pdfpage": 165
+  }
+ ]
+}

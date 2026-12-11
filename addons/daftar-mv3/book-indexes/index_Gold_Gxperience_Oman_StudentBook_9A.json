@@ -1,0 +1,90 @@
+{
+ "book": "Gold_Gxperience_Oman_StudentBook_9A",
+ "name": "Gold Experience Oman 9A Student Book (English, Trial Edition 2026)",
+ "grade": 9,
+ "subject": "english",
+ "part": 1,
+ "kind": "student",
+ "pages": 108,
+ "readable": true,
+ "source": "ministry",
+ "note": "Clean English text layer, readable:true. Two-page contents spread printed 8-9 (pdf 10-11). Structure: Starter unit + 3 teaching units + reference back matter; 9B covers the rest. Offset printed->pdf = +2, confirmed at 5 anchors: Starter pdf12/printed10, Unit 1 pdf15/13, Unit 3 pdf39/37, Irregular verbs pdf51/49, Speaking tasks pdf62/60. Practice guide spans printed 62 to end (pdf 64-108).",
+ "units": [
+  {
+   "unit": 0,
+   "title": "Starter: Fun times!"
+  },
+  {
+   "unit": 1,
+   "title": "Identity"
+  },
+  {
+   "unit": 2,
+   "title": "Connections"
+  },
+  {
+   "unit": 3,
+   "title": "The future is now"
+  },
+  {
+   "unit": 4,
+   "title": "Reference"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 0,
+   "lesson": 1,
+   "title": "Starter: Fun times!",
+   "pdfpage": 12
+  },
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "Unit 1: Identity",
+   "pdfpage": 15
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "Unit 2: Connections",
+   "pdfpage": 27
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "Unit 3: The future is now",
+   "pdfpage": 39
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "Irregular verb table",
+   "pdfpage": 51
+  },
+  {
+   "unit": 4,
+   "lesson": 2,
+   "title": "Grammar file",
+   "pdfpage": 52
+  },
+  {
+   "unit": 4,
+   "lesson": 3,
+   "title": "Activity file",
+   "pdfpage": 60
+  },
+  {
+   "unit": 4,
+   "lesson": 4,
+   "title": "Additional speaking practice tasks",
+   "pdfpage": 62
+  },
+  {
+   "unit": 4,
+   "lesson": 5,
+   "title": "Practice guide",
+   "pdfpage": 64
+  }
+ ]
+}

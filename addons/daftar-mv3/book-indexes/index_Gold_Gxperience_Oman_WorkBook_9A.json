@@ -1,0 +1,56 @@
+{
+ "book": "Gold_Gxperience_Oman_WorkBook_9A",
+ "name": "Gold Experience Oman 9A Workbook (English, Trial Edition 2026)",
+ "grade": 9,
+ "subject": "english",
+ "part": 1,
+ "kind": "workbook",
+ "pages": 42,
+ "readable": false,
+ "source": "ministry",
+ "note": "Fully image-only (no text layer). Contents pdf 9 (single page). Starter + 3 units, matching the 9A Student Book. Offset printed->pdf = +1 (different from the SB's +2), confirmed at 3 anchors: Starter exercises pdf12/printed11, Unit 2 reading pdf22/printed21, Unit 3 reading pdf30/printed29. Front matter: map pdf 4, foreword pdf 5, welcome pdf 6, title pdf 8.",
+ "units": [
+  {
+   "unit": 0,
+   "title": "Starter: Fun times!"
+  },
+  {
+   "unit": 1,
+   "title": "Identity"
+  },
+  {
+   "unit": 2,
+   "title": "Connections"
+  },
+  {
+   "unit": 3,
+   "title": "The future is now"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 0,
+   "lesson": 1,
+   "title": "Starter: Fun times!",
+   "pdfpage": 11
+  },
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "Unit 1: Identity",
+   "pdfpage": 13
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "Unit 2: Connections",
+   "pdfpage": 21
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "Unit 3: The future is now",
+   "pdfpage": 29
+  }
+ ]
+}

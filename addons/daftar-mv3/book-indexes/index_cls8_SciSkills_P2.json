@@ -1,0 +1,408 @@
+{
+ "book": "cls8_SciSkills_P2",
+ "name": "Science Grade 8 Skills (Activity) Book Part 2",
+ "grade": 8,
+ "subject": "science",
+ "part": 2,
+ "kind": "activity",
+ "pages": 114,
+ "readable": true,
+ "source": "ministry",
+ "note": "Readable text layer; entries read from page headings directly (topic numbers exact, from the pages). p45 heading is styled text pdftotext misses; confirmed visually (تمرين ٩-٤(أ) شدّة الصوت). Topics match student book cls8_Sci_SB_P2 topic numbers.",
+ "exercises": [
+  {
+   "unit": 7,
+   "topic": 1,
+   "sub": null,
+   "title": "تدفُّق الدم في الجهاز الدوري للإنسان",
+   "pdfpage": 15
+  },
+  {
+   "unit": 7,
+   "topic": 2,
+   "sub": null,
+   "title": "الطيور الطنّانة",
+   "pdfpage": 17
+  },
+  {
+   "unit": 7,
+   "topic": 3,
+   "sub": null,
+   "title": "التكيُّف مع الارتفاعات العالية – إثرائي",
+   "pdfpage": 19
+  },
+  {
+   "unit": 7,
+   "topic": 5,
+   "sub": null,
+   "title": "نموذج للجهاز التنفسي للإنسان",
+   "pdfpage": 21
+  },
+  {
+   "unit": 7,
+   "topic": 6,
+   "sub": null,
+   "title": "مساحة سطح الرئة وكتلة الجسم",
+   "pdfpage": 23
+  },
+  {
+   "unit": 7,
+   "topic": 7,
+   "sub": null,
+   "title": "استقصاء باستخدام كاشف كربونات الهيدروجين",
+   "pdfpage": 25
+  },
+  {
+   "unit": 7,
+   "topic": 8,
+   "sub": null,
+   "title": "تسجيل معدَّل التنفس وعمقه",
+   "pdfpage": 29
+  },
+  {
+   "unit": 7,
+   "topic": 9,
+   "sub": null,
+   "title": "إحصاءات التدخين",
+   "pdfpage": 31
+  },
+  {
+   "unit": 8,
+   "topic": 2,
+   "sub": null,
+   "title": "الفلزات والأحماض",
+   "pdfpage": 33
+  },
+  {
+   "unit": 8,
+   "topic": 3,
+   "sub": null,
+   "title": "استخدام الكربونات لمعالجة التربة الحمضية",
+   "pdfpage": 35
+  },
+  {
+   "unit": 9,
+   "topic": 1,
+   "sub": null,
+   "title": "عزف الموسيقى",
+   "pdfpage": 40
+  },
+  {
+   "unit": 9,
+   "topic": 3,
+   "sub": null,
+   "title": "سرعة الصوت",
+   "pdfpage": 42
+  },
+  {
+   "unit": 9,
+   "topic": 4,
+   "sub": "أ",
+   "title": "شدّة الصوت",
+   "pdfpage": 45
+  },
+  {
+   "unit": 9,
+   "topic": 4,
+   "sub": "ب",
+   "title": "مدى السمع",
+   "pdfpage": 47
+  },
+  {
+   "unit": 10,
+   "topic": 1,
+   "sub": null,
+   "title": "الإخصاب الخارجي",
+   "pdfpage": 49
+  },
+  {
+   "unit": 10,
+   "topic": 3,
+   "sub": null,
+   "title": "دورة الطمث",
+   "pdfpage": 51
+  },
+  {
+   "unit": 10,
+   "topic": 4,
+   "sub": null,
+   "title": "فترات الحمل",
+   "pdfpage": 53
+  },
+  {
+   "unit": 10,
+   "topic": 5,
+   "sub": null,
+   "title": "نمو الإنسان",
+   "pdfpage": 55
+  },
+  {
+   "unit": 10,
+   "topic": 6,
+   "sub": null,
+   "title": "هل يؤثر الكافيين على وزن الطفل عند الولادة؟",
+   "pdfpage": 57
+  },
+  {
+   "unit": 11,
+   "topic": 1,
+   "sub": null,
+   "title": "المغناطيس والمواد المغناطيسية",
+   "pdfpage": 59
+  },
+  {
+   "unit": 11,
+   "topic": 2,
+   "sub": null,
+   "title": "القوى المغناطيسية، صنع المغناطيس",
+   "pdfpage": 61
+  },
+  {
+   "unit": 11,
+   "topic": 3,
+   "sub": null,
+   "title": "تمثيل المجالات المغناطيسية",
+   "pdfpage": 63
+  },
+  {
+   "unit": 11,
+   "topic": 5,
+   "sub": null,
+   "title": "المغناطيس والمغناطيس الكهربائي",
+   "pdfpage": 66
+  },
+  {
+   "unit": 11,
+   "topic": 6,
+   "sub": null,
+   "title": "استخدام الكهرباء الساكنة في الترفيه",
+   "pdfpage": 67
+  },
+  {
+   "unit": 11,
+   "topic": 8,
+   "sub": null,
+   "title": "حركة الإلكترونات",
+   "pdfpage": 68
+  },
+  {
+   "unit": 11,
+   "topic": 9,
+   "sub": "أ",
+   "title": "التيار الكهربائي في دائرة التوصيل على التوالي",
+   "pdfpage": 69
+  },
+  {
+   "unit": 11,
+   "topic": 9,
+   "sub": "ب",
+   "title": "الإلكترونات والتيار الكهربائي",
+   "pdfpage": 71
+  },
+  {
+   "unit": 11,
+   "topic": 10,
+   "sub": null,
+   "title": "الخلايا والبطاريات",
+   "pdfpage": 73
+  },
+  {
+   "unit": 11,
+   "topic": 12,
+   "sub": null,
+   "title": "التيار في المكونات الموصلة على التوازي",
+   "pdfpage": 75
+  }
+ ],
+ "worksheets": [
+  {
+   "unit": 7,
+   "topic": 1,
+   "sub": null,
+   "title": "اكتشافات حول الجهاز الدوري - إثرائي",
+   "pdfpage": 78
+  },
+  {
+   "unit": 7,
+   "topic": 2,
+   "sub": "أ",
+   "title": "تركيب قلب الخروف",
+   "pdfpage": 80
+  },
+  {
+   "unit": 7,
+   "topic": 2,
+   "sub": "ب",
+   "title": "استقصاء سؤال حول معدل النبض",
+   "pdfpage": 82
+  },
+  {
+   "unit": 7,
+   "topic": 4,
+   "sub": null,
+   "title": "تكوين أسئلة حول الجهاز الدوري",
+   "pdfpage": 84
+  },
+  {
+   "unit": 7,
+   "topic": 5,
+   "sub": null,
+   "title": "فحص رئتين",
+   "pdfpage": 85
+  },
+  {
+   "unit": 7,
+   "topic": 6,
+   "sub": null,
+   "title": "لماذا تكون الحويصلات الهوائية صغيرة جدا؟ - الداعمة",
+   "pdfpage": 86
+  },
+  {
+   "unit": 7,
+   "topic": 7,
+   "sub": null,
+   "title": "توليد الطاقة من سكر الجلوكوز",
+   "pdfpage": 87
+  },
+  {
+   "unit": 7,
+   "topic": 8,
+   "sub": "أ",
+   "title": "استقصاء تأثير ممارسة التمارين الرياضية على معدل التنفس - تقييم ذاتي",
+   "pdfpage": 88
+  },
+  {
+   "unit": 7,
+   "topic": 8,
+   "sub": "ب",
+   "title": "النظام الغذائي واللياقة البدنية",
+   "pdfpage": 89
+  },
+  {
+   "unit": 8,
+   "topic": 1,
+   "sub": null,
+   "title": "هل العبارة صحيحة أم خاطئة؟",
+   "pdfpage": 90
+  },
+  {
+   "unit": 8,
+   "topic": 2,
+   "sub": null,
+   "title": "ما المخاطر؟",
+   "pdfpage": 91
+  },
+  {
+   "unit": 9,
+   "topic": 1,
+   "sub": null,
+   "title": "الصوت القوي والضعيف، والرفيع والغليظ",
+   "pdfpage": 92
+  },
+  {
+   "unit": 9,
+   "topic": 4,
+   "sub": "أ",
+   "title": "الأصوات على الشاشة – تقييم التعلم",
+   "pdfpage": 93
+  },
+  {
+   "unit": 9,
+   "topic": 4,
+   "sub": "ب",
+   "title": "أفكار حول الصوت",
+   "pdfpage": 94
+  },
+  {
+   "unit": 10,
+   "topic": 1,
+   "sub": null,
+   "title": "خصائص الحيوانات المنوية",
+   "pdfpage": 95
+  },
+  {
+   "unit": 10,
+   "topic": 2,
+   "sub": null,
+   "title": "وظائف الجهاز التناسلي",
+   "pdfpage": 97
+  },
+  {
+   "unit": 10,
+   "topic": 3,
+   "sub": null,
+   "title": "الأمشاج والإخصاب",
+   "pdfpage": 98
+  },
+  {
+   "unit": 11,
+   "topic": 1,
+   "sub": null,
+   "title": "مقارنة أنواع المغناطيس",
+   "pdfpage": 99
+  },
+  {
+   "unit": 11,
+   "topic": 2,
+   "sub": null,
+   "title": "اختبار مغناطيسك الجديد",
+   "pdfpage": 101
+  },
+  {
+   "unit": 11,
+   "topic": 3,
+   "sub": "أ",
+   "title": "استخدام برادة الحديد",
+   "pdfpage": 102
+  },
+  {
+   "unit": 11,
+   "topic": 3,
+   "sub": "ب",
+   "title": "استخدام بوصلات رسم المجال المغناطيسي",
+   "pdfpage": 103
+  },
+  {
+   "unit": 11,
+   "topic": 7,
+   "sub": null,
+   "title": "التجاذب والتنافر",
+   "pdfpage": 104
+  },
+  {
+   "unit": 11,
+   "topic": 9,
+   "sub": "أ",
+   "title": "أين أضع المفتاح الكهربائي؟",
+   "pdfpage": 105
+  },
+  {
+   "unit": 11,
+   "topic": 9,
+   "sub": "ب",
+   "title": "صنع نموذج للتيار الكهربائي في الدائرة الكهربائية",
+   "pdfpage": 106
+  },
+  {
+   "unit": 11,
+   "topic": 10,
+   "sub": "أ",
+   "title": "التيارات الكهربائية القوية والضعيفة - تقييم التعلم",
+   "pdfpage": 107
+  },
+  {
+   "unit": 11,
+   "topic": 10,
+   "sub": "ب",
+   "title": "التيارات الكهربائية القوية والضعيفة - تقييم الإجابات",
+   "pdfpage": 109
+  },
+  {
+   "unit": 11,
+   "topic": 12,
+   "sub": null,
+   "title": "المكونات في دائرة التوصيل على التوازي",
+   "pdfpage": 110
+  }
+ ]
+}

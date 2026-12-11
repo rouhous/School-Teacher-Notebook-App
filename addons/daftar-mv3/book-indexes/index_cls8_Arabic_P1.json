@@ -1,0 +1,212 @@
+{
+ "book": "cls8_Arabic_P1",
+ "name": "لغتي الجميلة Grade 8 Arabic Part 1",
+ "grade": 8,
+ "subject": "arabic",
+ "part": 1,
+ "kind": "student",
+ "pages": 166,
+ "readable": true,
+ "source": "ministry",
+ "note": "Text layer doubled/diacritic-garbled; ALL entries mapped by OCR page-header scan (100dpi tesseract ara) and 2 visual spot checks (p53 وجبة خفيفة, p101 إلى أمي). Structure: 3 reading units (مهاراتي في القراءة) + 3 writing units (مهاراتي في الكتابة). Unit openers at pdf 14/46/76 (reading) and 110/132/154 (writing). Contents page numbers unreadable (OCR), so pages come from the scan, not contents.",
+ "reading": [
+  {
+   "unit": 1,
+   "lesson": "استماع",
+   "sub": null,
+   "title": "الأساس الخالد",
+   "pdfpage": 16
+  },
+  {
+   "unit": 1,
+   "lesson": 1,
+   "sub": null,
+   "title": "(وَتِلْكَ حُجَّتُنَا آتَيْنَاهَا إِبْرَاهِيمَ)",
+   "pdfpage": 17
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "sub": null,
+   "title": "من أين يبدأ الفضاء؟",
+   "pdfpage": 23
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "sub": null,
+   "title": "أردت أن أبصر",
+   "pdfpage": 31
+  },
+  {
+   "unit": 1,
+   "lesson": 4,
+   "sub": null,
+   "title": "تداخل في الحديث... لا تقاطعه!",
+   "pdfpage": 39
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "sub": null,
+   "title": "كيف أصبحت كاتبة؟",
+   "pdfpage": 47
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "sub": null,
+   "title": "وجبة خفيفة",
+   "pdfpage": 53
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "sub": null,
+   "title": "الطب يتغير والإنسان هو الإنسان",
+   "pdfpage": 61
+  },
+  {
+   "unit": 2,
+   "lesson": 4,
+   "sub": null,
+   "title": "هجرة في سبيل الله",
+   "pdfpage": 69
+  },
+  {
+   "unit": 3,
+   "lesson": "استماع",
+   "sub": null,
+   "title": "مروءة الصحراء",
+   "pdfpage": 77
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "sub": null,
+   "title": "ملكة الكتابة",
+   "pdfpage": 79
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "sub": null,
+   "title": "ما في الخزائن",
+   "pdfpage": 85
+  },
+  {
+   "unit": 3,
+   "lesson": 3,
+   "sub": null,
+   "title": "المحفظة",
+   "pdfpage": 92
+  },
+  {
+   "unit": 3,
+   "lesson": 4,
+   "sub": null,
+   "title": "إلى أمي",
+   "pdfpage": 101
+  }
+ ],
+ "writing": [
+  {
+   "unit": 1,
+   "section": "نحو",
+   "lesson": 1,
+   "title": "النعت",
+   "pdfpage": 111
+  },
+  {
+   "unit": 1,
+   "section": "نحو",
+   "lesson": 2,
+   "title": "العطف",
+   "pdfpage": 120
+  },
+  {
+   "unit": 1,
+   "section": "إملاء",
+   "lesson": null,
+   "title": "التاء المربوطة والتاء المفتوحة والهاء",
+   "pdfpage": 127
+  },
+  {
+   "unit": 1,
+   "section": "تعبير",
+   "lesson": 1,
+   "title": "كتابة النص العلمي",
+   "pdfpage": 128
+  },
+  {
+   "unit": 1,
+   "section": "تعبير",
+   "lesson": 2,
+   "title": "التعبير الشفوي",
+   "pdfpage": 131
+  },
+  {
+   "unit": 2,
+   "section": "نحو",
+   "lesson": 1,
+   "title": "الممنوع من الصرف (1)",
+   "pdfpage": 133
+  },
+  {
+   "unit": 2,
+   "section": "نحو",
+   "lesson": 2,
+   "title": "الممنوع من الصرف (2)",
+   "pdfpage": 141
+  },
+  {
+   "unit": 2,
+   "section": "إملاء",
+   "lesson": null,
+   "title": "الحروف التي تكتب ولا تنطق",
+   "pdfpage": 147
+  },
+  {
+   "unit": 2,
+   "section": "تعبير",
+   "lesson": 1,
+   "title": "كتابة التعليمات والإرشادات",
+   "pdfpage": 148
+  },
+  {
+   "unit": 2,
+   "section": "تعبير",
+   "lesson": 2,
+   "title": "عرض شفوي",
+   "pdfpage": 150
+  },
+  {
+   "unit": 3,
+   "section": "نحو",
+   "lesson": null,
+   "title": "تطبيقات على ما سبق دراسته (النعت، العطف، الممنوع من الصرف)",
+   "pdfpage": 155
+  },
+  {
+   "unit": 3,
+   "section": "إملاء",
+   "lesson": null,
+   "title": "الحروف التي تنطق ولا تكتب",
+   "pdfpage": 158
+  },
+  {
+   "unit": 3,
+   "section": "تعبير",
+   "lesson": 1,
+   "title": "كتابة الرسالة الشخصية",
+   "pdfpage": 159
+  },
+  {
+   "unit": 3,
+   "section": "تعبير",
+   "lesson": 2,
+   "title": "عرض كتاب",
+   "pdfpage": 162
+  }
+ ]
+}

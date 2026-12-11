@@ -1,0 +1,238 @@
+#noor-prep-panel {
+  position: fixed;
+  top: 80px;
+  right: 12px;
+  width: min(320px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  z-index: 2147483646;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  color: #222;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-tap-highlight-color: transparent;
+}
+#noor-prep-panel .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #6c5ce7;
+  color: #fff;
+  padding: 12px 14px;
+  font-size: 15px;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+  flex-shrink: 0;
+}
+#noor-prep-panel .header strong { pointer-events: none; }
+#noor-prep-panel .header .hdr-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#noor-prep-panel .header button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+#noor-prep-panel .header button:hover,
+#noor-prep-panel .header button:active {
+  background: rgba(255,255,255,0.25);
+}
+#noor-prep-panel .body {
+  padding: 14px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+}
+#noor-prep-panel.minimized .body { display: none; }
+#noor-prep-panel .hint {
+  margin: 0 0 10px;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#noor-prep-panel label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 4px;
+}
+#noor-prep-panel select,
+#noor-prep-panel input[type="date"],
+#noor-prep-panel input[type="number"],
+#noor-prep-panel input[type="file"] {
+  width: 100%;
+  padding: 12px 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 16px; /* prevents iOS zoom */
+  background: #fafafa;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+#noor-prep-panel #noor-fill-btn,
+#noor-prep-panel #noor-batch-btn {
+  width: 100%;
+  padding: 14px 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  min-height: 48px;
+  margin-bottom: 8px;
+}
+#noor-prep-panel #noor-fill-btn {
+  background: #6c5ce7;
+  color: #fff;
+}
+#noor-prep-panel #noor-fill-btn:active { background: #5a4bd1; }
+#noor-prep-panel #noor-batch-btn {
+  background: #e17055;
+  color: #fff;
+}
+#noor-prep-panel #noor-batch-btn:active { background: #d35400; }
+#noor-prep-panel .sep {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 12px 0;
+}
+#noor-prep-panel .note {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #888;
+  line-height: 1.35;
+}
+#noor-prep-panel .status {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #0a7;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Android / small screens: dock near bottom, full usable width */
+@media (max-width: 640px) {
+  #noor-prep-panel {
+    top: auto;
+    bottom: 12px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-height: min(70vh, calc(100vh - 24px));
+    border-radius: 14px;
+  }
+  #noor-prep-panel .body {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  #noor-prep-panel {
+    font-size: 13px;
+  }
+}
+
+/* Compact mobile-first panel. All lesson choices remain available via the collapsible picker. */
+#noor-prep-panel { top: max(8px, env(safe-area-inset-top)); right: 8px; width: min(320px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); }
+#noor-prep-panel .body { padding: 9px 11px; }
+#noor-prep-panel .header { padding: 6px 9px; cursor: default; }
+#noor-prep-panel .header button { width: 30px; height: 30px; }
+#noor-prep-panel .hint { margin-bottom: 5px; }
+#noor-prep-panel label { margin-bottom: 2px; }
+#noor-prep-panel select { min-height: 35px; padding: 5px 8px; margin-bottom: 5px; font-size: 13px; }
+#noor-prep-panel .sep { margin: 7px 0; }
+#noor-prep-panel details { border: 1px solid #ddd; border-radius: 8px; margin: 6px 0; padding: 7px; }
+#noor-prep-panel details summary { cursor: pointer; font-weight: 700; color: #5144bf; }
+#noor-prep-panel details button { width: 100%; margin: 5px 0; padding: 10px; border: 0; border-radius: 8px; background: #6255d9; color: white; font-weight: 700; }
+#noor-prep-panel .note { font-size: 11px; margin: 5px 0; }
+@media (max-width: 600px) {
+ #noor-prep-panel { left: auto !important; right: 6px !important; top: max(5px, env(safe-area-inset-top)) !important; width: min(290px, calc(100vw - 12px)); max-height: calc(100dvh - 12px); font-size: 12px; }
+ #noor-prep-panel .body { padding: 7px; }
+ #noor-prep-panel #noor-fill-btn, #noor-prep-panel #noor-batch-btn { min-height: 38px; padding: 7px; font-size: 12px; }
+}
+
+#noor-prep-panel #noor-lesson-library,#noor-prep-panel #noor-lesson-context{border:1px solid #ddd;border-radius:8px;padding:6px;margin:7px 0;}
+#noor-prep-panel #noor-lesson-library summary,#noor-prep-panel #noor-lesson-context summary{cursor:pointer;font-weight:600;padding:5px;}
+#noor-prep-panel #noor-subject,#noor-prep-panel #noor-lesson-context input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px;margin:3px 0 7px;}
+
+/* v2.7.6 mobile-first compact single-row accordion */
+#noor-prep-panel{top:8px!important;right:6px!important;left:auto!important;width:min(280px,calc(100vw - 12px))!important;max-height:min(75vh,560px)!important;font-size:12px!important;border-radius:10px!important}
+#noor-prep-panel .header{padding:5px 8px!important;font-size:12px!important;min-height:27px!important;touch-action:pan-y}
+#noor-prep-panel .header button{width:25px!important;height:25px!important;font-size:17px!important}
+#noor-prep-panel .body{padding:5px 7px!important}
+#noor-prep-panel .noor-context-bar{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 3px;color:#245;direction:rtl}
+#noor-prep-panel details{border:1px solid #dce5ef;border-radius:7px;margin:3px 0!important;padding:0!important}
+#noor-prep-panel details>summary{padding:7px 8px;cursor:pointer;font-size:12px;font-weight:650;list-style-position:inside}
+#noor-prep-panel details> :not(summary){margin-left:7px!important;margin-right:7px!important;max-width:calc(100% - 14px);box-sizing:border-box}
+#noor-prep-panel input,#noor-prep-panel select,#noor-prep-panel button{font-size:12px;max-width:100%;box-sizing:border-box}
+#noor-prep-panel .hint{display:none}
+@media(max-width:600px){#noor-prep-panel{width:min(250px,calc(100vw - 12px))!important;max-height:62vh!important;box-shadow:0 3px 12px #0002!important}#noor-prep-panel.minimized{width:180px!important}}
+
+/* v2.8.25 — focused teacher interface. Advanced legacy controls remain in DOM
+   to keep existing handlers safe but are not shown in the everyday preparation flow. */
+#noor-prep-panel{width:min(370px,calc(100vw - 18px));max-height:min(73dvh,680px);font-size:13px}
+#noor-prep-panel .noor-ai-section,
+#noor-prep-panel .noor-att-section,
+#noor-prep-panel .noor-file-section,
+#noor-prep-panel .body > .status,
+#noor-prep-panel .noor-ai-prep > summary,
+#noor-prep-panel #noor-migrate-teacher-key,
+#noor-prep-panel #noor-remove-teacher-key,
+#noor-prep-panel .noor-ai-prep > p.note:not(#noor-key-status):not(#noor-prep-ai-status):not(#noor-teacher-profile-status){display:none!important}
+#noor-prep-panel .noor-ai-prep{border:0;padding:0;margin:0}
+#noor-prep-panel .noor-ai-prep > p.note{margin:4px 0;color:#516f62}
+#noor-prep-panel #noor-key-setup[hidden],#noor-prep-panel #noor-prep-primary-actions[hidden],#noor-prep-panel #noor-generated-output[hidden]{display:none!important}
+#noor-prep-panel #noor-key-setup p.note{display:none!important}
+#noor-prep-panel #noor-key-setup label{margin-top:10px}
+#noor-prep-panel #noor-key-setup input{width:100%;box-sizing:border-box;min-height:42px;font-size:15px;padding:8px;border:1px solid #b6cfc5;border-radius:9px}
+#noor-prep-panel #noor-key-setup button,#noor-prep-panel #noor-prep-primary-actions button{
+ width:100%;border:0;border-radius:11px;background:#0f766e;color:white;padding:12px 8px;
+ font-size:15px;font-weight:700;cursor:pointer;margin:6px 0;min-height:46px;
+}
+#noor-prep-panel #noor-key-setup #noor-open-gemini-setup{background:#6c5ce7}
+#noor-prep-panel #noor-prep-primary-actions #noor-apply-prep{background:#366b85}
+#noor-prep-panel #noor-prep-primary-actions button:disabled{opacity:.45;cursor:not-allowed}
+#noor-prep-panel #noor-context-semester{width:100%;margin:5px 0 9px;padding:10px;border:1px solid #bccdc7;border-radius:9px;font-size:15px}
+#noor-prep-panel #noor-selected-current{border:1px solid #b8ded1;border-radius:10px;padding:9px 11px;background:#f2faf6;line-height:1.5;overflow-wrap:anywhere}
+#noor-prep-panel #noor-selected-current strong{display:block;font-size:14px;color:#165845}
+#noor-prep-panel #noor-selected-current small{display:block;color:#547669;font-size:12px;margin-top:4px}
+#noor-prep-panel .noor-term-label{margin-top:10px}
+#noor-prep-panel #noor-generated-output{border:1px solid #d2ddd8;border-radius:9px;padding:8px;margin:5px 0}
+#noor-prep-panel #noor-generated-output summary{font-weight:600;color:#155a47}
+#noor-prep-panel #noor-generated-preview{font-size:13px;line-height:1.5;resize:vertical;min-height:150px}
+@media (max-width:640px){#noor-prep-panel{top:74px;bottom:auto;right:8px;left:auto;width:min(370px,calc(100vw - 16px));max-height:65dvh}}
+
+#noor-prep-panel #noor-prep-controls[hidden]{display:none!important}
+#noor-prep-panel #noor-prep-controls > :not(summary):not(label):not(#noor-subject):not(#noor-lesson-context){display:none!important}
+#noor-prep-panel #noor-prep-controls > label:not(:first-of-type){display:none!important}
+#noor-prep-panel #noor-lesson-library{display:none!important}
+#noor-prep-panel #noor-lesson-context{display:block!important}
+#noor-prep-panel #noor-lesson-context summary,#noor-prep-panel #noor-lesson-context p.note{display:none!important}
+#noor-prep-panel #noor-prep-controls #noor-lesson-context input{display:block;width:100%;min-height:42px}
+#noor-prep-panel #noor-prep-controls:not([hidden]){margin:9px 0;border:1px dashed #cedfda;padding:6px!important}
+#noor-prep-panel #noor-prep-controls:not([hidden]) summary{color:#566c66}
+#noor-prep-panel{width:min(370px,calc(100vw - 18px))!important;max-height:min(75dvh,680px)!important;font-size:13px!important}
+#noor-prep-panel #noor-key-setup button,#noor-prep-panel #noor-prep-primary-actions button{font-size:15px!important}
+#noor-prep-panel #noor-selected-current{min-width:0}
+@media(max-width:640px){#noor-prep-panel{top:72px!important;bottom:auto!important;right:8px!important;left:auto!important;width:min(370px,calc(100vw - 16px))!important;max-height:65dvh!important}}

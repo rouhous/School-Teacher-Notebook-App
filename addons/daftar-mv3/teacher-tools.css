@@ -1,0 +1,48 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f4f6f8;color:#1b2a33;line-height:1.6}
+header{background:#14532d;color:#fff;padding:10px 14px;position:sticky;top:0;z-index:2}h1{margin:0 0 6px;font-size:20px}
+nav{display:flex;gap:6px;flex-wrap:wrap}.tab{background:#ffffff22;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:15px}.tab.on{background:#fff;color:#14532d;font-weight:700}
+main{max-width:820px;margin:0 auto;padding:12px}.pane{display:none}.pane.on{display:block}
+h2{font-size:17px;margin:18px 0 8px}.note{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:8px 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.box{background:#fff;border:1px solid #d5dde3;border-radius:10px;padding:10px;margin:8px 0}
+label{display:block;font-size:14px;margin:6px 0}input,select,textarea,button,.btn{font:inherit;padding:8px;border:1px solid #b9c4cc;border-radius:8px;background:#fff}
+textarea,input[type=text]{width:100%}button,.btn{cursor:pointer}button.primary{background:#14532d;color:#fff;border-color:#14532d}button.danger{color:#a11}
+.cr{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #d5dde3;border-radius:10px;padding:8px 10px;margin:6px 0}
+.cr small{color:#566873;display:block}.cnt{display:flex;align-items:center;gap:8px}.cnt button{width:40px;height:40px;font-size:20px}.cnt b{min-width:28px;text-align:center}
+.stu{background:#fff;border:1px solid #d5dde3;border-radius:10px;padding:10px;margin:8px 0}.stu.ok{border-color:#2e9d57;background:#f1fbf4}
+.msg{min-height:22px;color:#14532d}.msg.err{color:#a11}.tag{font-size:12px;border-radius:6px;padding:2px 6px;background:#eee}.mark{width:90px}
+/* 2.8.197: generate-all planner pane */
+.gaTasks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.gaTask{flex:1 1 140px;min-width:140px;background:#fff;border:1px solid #d5dde3;border-radius:10px;padding:8px}
+.gaTick{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;margin:0 0 4px}
+.gaTick input{width:18px;height:18px;accent-color:#14532d}
+.gaMore summary{cursor:pointer;color:#14532d;font-size:13px}
+.gaMore label{font-size:13px}
+.gaMore input[type=number],.gaMore select{width:100%;padding:4px}
+.gaOne{margin-top:6px;width:100%;background:#fff;color:#14532d;border:1px solid #14532d;border-radius:8px;padding:6px;font-size:13px}
+.gaPoints{background:#eef6f1;border:1px solid #bcd9c8;border-radius:8px;padding:8px 10px;font-size:14px}
+.gaPoints.over{background:#fdeceb;border-color:#e5a39e;color:#a11}
+.gaGo{width:100%;font-size:17px;padding:12px}
+.gaChips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.gaChip{display:inline-flex;align-items:center;gap:6px;background:#e6f2ea;border:1px solid #9cc7ad;border-radius:999px;padding:4px 10px;font-size:13px;color:#14532d}
+.gaChip button{border:0;background:none;color:#a11;font-size:15px;cursor:pointer;padding:0 2px}
+.gaTree{background:#fff;border:1px solid #d5dde3;border-radius:10px;padding:6px 8px;max-height:420px;overflow:auto}
+.gaTree details{margin:2px 0}
+.gaTree details details{margin-inline-start:14px}
+.gaTree summary{cursor:pointer;padding:5px 2px;font-size:14px}
+.gaTree>details>summary{font-weight:700;color:#14532d}
+.gaLesson{display:flex;align-items:center;gap:8px;margin-inline-start:14px;padding:4px 2px;border-bottom:1px dashed #e5ebe8;font-size:13px}
+.gaLesson label{flex:1;display:flex;align-items:center;gap:6px;margin:0}
+.gaLesson input[type=checkbox]{width:18px;height:18px;accent-color:#14532d}
+.gaLesson select{width:auto;padding:2px}
+.gaHead{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.gaPts{font-size:12px;color:#14532d;background:#eef6f1;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.gaExtra{border-style:dashed}
+.gaDefault{background:#f4f8f6;border:1px solid #cfe2d6;border-radius:8px;padding:6px 8px;font-size:13px;font-weight:600}
+.gaConfirm{font-size:13px;line-height:1.7}
+.gaConfirm.pending{background:#fff7e0;border-color:#e6c36a}
+.gaChips,.gaChip{max-width:100%}
+.gaHead{flex-wrap:wrap}
+.gaTask{min-width:0}
+#genall .row{flex-wrap:wrap}
+#gaTreeMsg:empty{display:none}
+.gaPts{white-space:normal}

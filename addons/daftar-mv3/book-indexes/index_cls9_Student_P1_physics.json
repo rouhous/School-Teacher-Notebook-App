@@ -1,0 +1,222 @@
+{
+ "book": "cls9_Student_P1_physics",
+ "name": "الفيزياء Grade 9 Physics Student Book Part 1 (Cambridge)",
+ "grade": 9,
+ "subject": "science_phys",
+ "part": 1,
+ "kind": "student",
+ "pages": 126,
+ "readable": true,
+ "source": "ministry",
+ "note": "READABLE text layer (real Arabic, diacritics intact) unlike bio/chem; some pages have a doubled header/text layer (dedupe at runtime). Cambridge integrated science series (سلسلة كامبريدج), وزارة التربية والتعليم. Contents pdf 12 (text-extractable, RTL-interleaved two-column: read carefully). Front matter: تقديم pdf 11, المقدمة xi pdf 13, كيف تستخدم هذا الكتاب xii pdf 14. Offset printed->pdf = +2, confirmed at 3 text points: 1-1 pdf17/printed15, unit6 opener pdf72/printed70, مصطلحات علمية pdf119/printed117. 26 lessons, 10 units. Book contents typo: 3-8 حفظ الطاقة and 4-8 حسابات الطاقة both listed at printed 90 (kept as printed). Glossary printed 117 -> pdf 119, ملحق printed 119 -> pdf 121.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "الطول والزمن"
+  },
+  {
+   "unit": 2,
+   "title": "الحركة"
+  },
+  {
+   "unit": 3,
+   "title": "الكتلة والوزن"
+  },
+  {
+   "unit": 4,
+   "title": "الكثافة"
+  },
+  {
+   "unit": 5,
+   "title": "نموذج الحركة الجزيئية البسيطة للمادة"
+  },
+  {
+   "unit": 6,
+   "title": "المادة والخصائص الحرارية"
+  },
+  {
+   "unit": 7,
+   "title": "قياس درجة الحرارة"
+  },
+  {
+   "unit": 8,
+   "title": "الطاقة"
+  },
+  {
+   "unit": 9,
+   "title": "انتقال الطاقة: التوصيل والحمل الحراري والإشعاع"
+  },
+  {
+   "unit": 10,
+   "title": "التطبيقات والآثار المترتبة على نقل الطاقة الحرارية"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "أهمية القياس",
+   "pdfpage": 17
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "قياس الطول والحجم",
+   "pdfpage": 18
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "قياس الزمن",
+   "pdfpage": 21
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "فهم السرعة",
+   "pdfpage": 27
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "التمثيل البياني (المسافة/الزمن)",
+   "pdfpage": 32
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "فهم التسارع",
+   "pdfpage": 33
+  },
+  {
+   "unit": 2,
+   "lesson": 4,
+   "title": "حساب السرعة والتسارع",
+   "pdfpage": 37
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "الكتلة والوزن والجاذبية",
+   "pdfpage": 44
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "الكثافة",
+   "pdfpage": 51
+  },
+  {
+   "unit": 5,
+   "lesson": 1,
+   "title": "حالات المادة",
+   "pdfpage": 57
+  },
+  {
+   "unit": 5,
+   "lesson": 2,
+   "title": "نموذج الحركة الجزيئية البسيطة للمادة",
+   "pdfpage": 60
+  },
+  {
+   "unit": 5,
+   "lesson": 3,
+   "title": "القوى والنظرية الحركية الجزيئية البسيطة للمادة",
+   "pdfpage": 65
+  },
+  {
+   "unit": 5,
+   "lesson": 4,
+   "title": "المواد الغازية ونموذج الحركة الجزيئية البسيطة للمادة",
+   "pdfpage": 67
+  },
+  {
+   "unit": 6,
+   "lesson": 1,
+   "title": "التمدد الحراري",
+   "pdfpage": 72
+  },
+  {
+   "unit": 7,
+   "lesson": 1,
+   "title": "درجة الحرارة وموازين الحرارة",
+   "pdfpage": 79
+  },
+  {
+   "unit": 7,
+   "lesson": 2,
+   "title": "تصميم ميزان حرارة",
+   "pdfpage": 83
+  },
+  {
+   "unit": 8,
+   "lesson": 1,
+   "title": "التغيرات في الطاقة",
+   "pdfpage": 87
+  },
+  {
+   "unit": 8,
+   "lesson": 2,
+   "title": "تطبيقات على تغيرات الطاقة",
+   "pdfpage": 90
+  },
+  {
+   "unit": 8,
+   "lesson": 3,
+   "title": "حفظ الطاقة",
+   "pdfpage": 92
+  },
+  {
+   "unit": 8,
+   "lesson": 4,
+   "title": "حسابات الطاقة",
+   "pdfpage": 92
+  },
+  {
+   "unit": 8,
+   "lesson": 5,
+   "title": "القدرة",
+   "pdfpage": 96
+  },
+  {
+   "unit": 8,
+   "lesson": 6,
+   "title": "حساب القدرة",
+   "pdfpage": 97
+  },
+  {
+   "unit": 9,
+   "lesson": 1,
+   "title": "التوصيل",
+   "pdfpage": 101
+  },
+  {
+   "unit": 9,
+   "lesson": 2,
+   "title": "الحمل الحراري",
+   "pdfpage": 104
+  },
+  {
+   "unit": 9,
+   "lesson": 3,
+   "title": "الإشعاع",
+   "pdfpage": 108
+  },
+  {
+   "unit": 10,
+   "lesson": 1,
+   "title": "بعض التطبيقات والآثار المترتبة على نقل الطاقة الحرارية",
+   "pdfpage": 114
+  }
+ ],
+ "extras": [
+  {
+   "title": "مصطلحات علمية",
+   "pdfpage": 119
+  },
+  {
+   "title": "ملحق",
+   "pdfpage": 121
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "book": "cls8_Sci_SB_P2",
+ "name": "Science Grade 8 Student Book Part 2",
+ "grade": 8,
+ "subject": "science",
+ "part": 2,
+ "pages": 115,
+ "readable": true,
+ "source": "ministry",
+ "note": "Readable text layer. pdfpage = printed + 2 (verified: every lesson page carries its topic-unit number; visual checks pdf 16 and 92). Printed pages from the contents.",
+ "lessons": [
+  {
+   "ord": 1,
+   "unit": "الجهاز الدوري وتبادل الغازات",
+   "unum": 7,
+   "topic": 1,
+   "title": "الجهاز الدوري للإنسان",
+   "printed": 14,
+   "pdfpage": 16
+  },
+  {
+   "ord": 2,
+   "unit": "الجهاز الدوري وتبادل الغازات",
+   "unum": 7,
+   "topic": 2,
+   "title": "القلب",
+   "printed": 16,
+   "pdfpage": 18
+  },
+  {
+   "ord": 3,
+   "unit": "الجهاز الدوري وتبادل الغازات",
+   "unum": 7,
+   "topic": 3,
+   "title": "الدم",
+   "printed": 18,
+   "pdfpage": 20
+  },
+  {
+   "ord": 4,
+   "unit": "الجهاز الدوري وتبادل الغازات",
+   "unum": 7,
+   "topic": 4,
+   "title": "الأوعية الدموية",
+   "printed": 20,
+   "pdfpage": 22
+  },
+  {
+   "ord": 5,
+   "unit": "الجهاز الدوري وتبادل الغازات",
+   "unum": 7,
+   "topic": 5,
+   "title": "الجهاز التنفسي للإنسان",
+   "printed": 22,
+   "pdfpage": 24
+  },
+  {
+   "ord": 6,
+   "unit": "الجهاز الدوري وتبادل الغازات",
+   "unum": 7,
+   "topic": 6,
+   "title": "تبادل الغازات",
+   "printed": 24,
+   "pdfpage": 26
+  },
+  {
+   "ord": 7,
+   "unit": "الجهاز الدوري وتبادل الغازات",
+   "unum": 7,
+   "topic": 7,
+   "title": "التنفس الهوائي",
+   "printed": 26,
+   "pdfpage": 28
+  },
+  {
+   "ord": 8,
+   "unit": "الجهاز الدوري وتبادل الغازات",
+   "unum": 7,
+   "topic": 8,
+   "title": "الحفاظ على اللياقة البدنية",
+   "printed": 28,
+   "pdfpage": 30
+  },
+  {
+   "ord": 9,
+   "unit": "الجهاز الدوري وتبادل الغازات",
+   "unum": 7,
+   "topic": 9,
+   "title": "السجائر والصحة",
+   "printed": 30,
+   "pdfpage": 32
+  },
+  {
+   "ord": 10,
+   "unit": "الأملاح",
+   "unum": 8,
+   "topic": 1,
+   "title": "ما الملح؟",
+   "printed": 34,
+   "pdfpage": 36
+  },
+  {
+   "ord": 11,
+   "unit": "الأملاح",
+   "unum": 8,
+   "topic": 2,
+   "title": "تحضير ملح باستخدام فلز وحمض",
+   "printed": 36,
+   "pdfpage": 38
+  },
+  {
+   "ord": 12,
+   "unit": "الأملاح",
+   "unum": 8,
+   "topic": 3,
+   "title": "كربونات الفلزات والأحماض",
+   "printed": 38,
+   "pdfpage": 40
+  },
+  {
+   "ord": 13,
+   "unit": "الصوت",
+   "unum": 9,
+   "topic": 1,
+   "title": "تغيّر الأصوات",
+   "printed": 42,
+   "pdfpage": 44
+  },
+  {
+   "ord": 14,
+   "unit": "الصوت",
+   "unum": 9,
+   "topic": 2,
+   "title": "الاهتزازات",
+   "printed": 44,
+   "pdfpage": 46
+  },
+  {
+   "ord": 15,
+   "unit": "الصوت",
+   "unum": 9,
+   "topic": 3,
+   "title": "كيف ينتقل الصوت؟",
+   "printed": 46,
+   "pdfpage": 48
+  },
+  {
+   "ord": 16,
+   "unit": "الصوت",
+   "unum": 9,
+   "topic": 4,
+   "title": "تمثيل الأصوات على شاشة جهاز رسم الذبذبات",
+   "printed": 48,
+   "pdfpage": 50
+  },
+  {
+   "ord": 17,
+   "unit": "التكاثر والتطور",
+   "unum": 10,
+   "topic": 1,
+   "title": "الأمشاج",
+   "printed": 52,
+   "pdfpage": 54
+  },
+  {
+   "ord": 18,
+   "unit": "التكاثر والتطور",
+   "unum": 10,
+   "topic": 2,
+   "title": "الجهاز التناسلي للإنسان",
+   "printed": 54,
+   "pdfpage": 56
+  },
+  {
+   "ord": 19,
+   "unit": "التكاثر والتطور",
+   "unum": 10,
+   "topic": 3,
+   "title": "ماذا يحدث للبويضة؟",
+   "printed": 56,
+   "pdfpage": 58
+  },
+  {
+   "ord": 20,
+   "unit": "التكاثر والتطور",
+   "unum": 10,
+   "topic": 4,
+   "title": "من جنين في مراحله الأولى إلى طفل وليد",
+   "printed": 58,
+   "pdfpage": 60
+  },
+  {
+   "ord": 21,
+   "unit": "التكاثر والتطور",
+   "unum": 10,
+   "topic": 5,
+   "title": "النمو والتطور",
+   "printed": 60,
+   "pdfpage": 62
+  },
+  {
+   "ord": 22,
+   "unit": "التكاثر والتطور",
+   "unum": 10,
+   "topic": 6,
+   "title": "نمط الحياة والصحة",
+   "printed": 62,
+   "pdfpage": 64
+  },
+  {
+   "ord": 23,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 1,
+   "title": "المغناطيس والمواد المغناطيسية",
+   "printed": 66,
+   "pdfpage": 68
+  },
+  {
+   "ord": 24,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 2,
+   "title": "قطبا المغناطيس",
+   "printed": 68,
+   "pdfpage": 70
+  },
+  {
+   "ord": 25,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 3,
+   "title": "أنماط المجال المغناطيسي",
+   "printed": 70,
+   "pdfpage": 72
+  },
+  {
+   "ord": 26,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 4,
+   "title": "صُنع مغناطيس كهربائي",
+   "printed": 72,
+   "pdfpage": 74
+  },
+  {
+   "ord": 27,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 5,
+   "title": "طرق أخرى لجعل المغناطيس الكهربائي أقوى",
+   "printed": 74,
+   "pdfpage": 76
+  },
+  {
+   "ord": 28,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 6,
+   "title": "الكهرباء الساكنة",
+   "printed": 76,
+   "pdfpage": 78
+  },
+  {
+   "ord": 29,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 7,
+   "title": "الشحنة الموجبة والسالبة",
+   "printed": 78,
+   "pdfpage": 80
+  },
+  {
+   "ord": 30,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 8,
+   "title": "حركة الإلكترونات",
+   "printed": 80,
+   "pdfpage": 82
+  },
+  {
+   "ord": 31,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 9,
+   "title": "التيار الكهربائي في الدائرة الكهربائية",
+   "printed": 82,
+   "pdfpage": 84
+  },
+  {
+   "ord": 32,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 10,
+   "title": "توصيل الخلايا في الدوائر الكهربائية",
+   "printed": 86,
+   "pdfpage": 88
+  },
+  {
+   "ord": 33,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 11,
+   "title": "المقاومة الكهربائية",
+   "printed": 88,
+   "pdfpage": 90
+  },
+  {
+   "ord": 34,
+   "unit": "المغناطيسية والكهرباء",
+   "unum": 11,
+   "topic": 12,
+   "title": "التوصيل على التوازي",
+   "printed": 90,
+   "pdfpage": 92
+  }
+ ]
+}

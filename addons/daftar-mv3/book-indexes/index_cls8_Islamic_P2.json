@@ -1,0 +1,180 @@
+{
+ "book": "cls8_Islamic_P2",
+ "name": "التربية الإسلامية Grade 8 Islamic Part 2",
+ "grade": 8,
+ "subject": "islamic",
+ "part": 2,
+ "kind": "student",
+ "pages": 158,
+ "readable": true,
+ "source": "ministry",
+ "note": "Clean text layer. Contents pdf 12-13, printed numbers reliable, offset printed+1, ALL 27 lesson body pages verified on-topic. التلاوة والحفظ starts printed 15 (pdf 16). Unit 4 has no تجويد (tafsir replaces it).",
+ "quran_memorization": {
+  "start_pdfpage": 16,
+  "note": "التلاوة والحفظ"
+ },
+ "lessons": [
+  {
+   "unit": 1,
+   "branch": "علوم القرآن",
+   "title": "جمع القرآن الكريم وتدوينه",
+   "pdfpage": 21
+  },
+  {
+   "unit": 1,
+   "branch": "تفسير",
+   "title": "سورة مريم (16-35)",
+   "pdfpage": 27
+  },
+  {
+   "unit": 1,
+   "branch": "حديث شريف",
+   "title": "المسكن المتعفف",
+   "pdfpage": 33
+  },
+  {
+   "unit": 1,
+   "branch": "عقيدة",
+   "title": "تعظيم الله تعالى",
+   "pdfpage": 38
+  },
+  {
+   "unit": 1,
+   "branch": "فقه",
+   "title": "الحج (منافعه وأنواعه)",
+   "pdfpage": 43
+  },
+  {
+   "unit": 1,
+   "branch": "سيرة",
+   "title": "الرسول وأصحابه",
+   "pdfpage": 47
+  },
+  {
+   "unit": 1,
+   "branch": "قيم وأخلاق",
+   "title": "الصبر الجميل",
+   "pdfpage": 51
+  },
+  {
+   "unit": 2,
+   "branch": "تجويد",
+   "title": "المد اللازم الكلمي",
+   "pdfpage": 57
+  },
+  {
+   "unit": 2,
+   "branch": "تفسير",
+   "title": "سورة إبراهيم (35-41)",
+   "pdfpage": 61
+  },
+  {
+   "unit": 2,
+   "branch": "حديث شريف",
+   "title": "إيجابية المسلم",
+   "pdfpage": 66
+  },
+  {
+   "unit": 2,
+   "branch": "عقيدة",
+   "title": "الله الحكيم",
+   "pdfpage": 71
+  },
+  {
+   "unit": 2,
+   "branch": "فقه",
+   "title": "الحج (شروطه وأركانه وواجباته)",
+   "pdfpage": 76
+  },
+  {
+   "unit": 2,
+   "branch": "سيرة",
+   "title": "التعليم النبوي",
+   "pdfpage": 81
+  },
+  {
+   "unit": 2,
+   "branch": "قيم وأخلاق",
+   "title": "عزة المؤمن",
+   "pdfpage": 86
+  },
+  {
+   "unit": 3,
+   "branch": "تجويد",
+   "title": "المد اللازم الحرفي",
+   "pdfpage": 91
+  },
+  {
+   "unit": 3,
+   "branch": "تفسير",
+   "title": "سورة طه (9-36)",
+   "pdfpage": 95
+  },
+  {
+   "unit": 3,
+   "branch": "حديث شريف",
+   "title": "إصلاح ذات البين",
+   "pdfpage": 101
+  },
+  {
+   "unit": 3,
+   "branch": "عقيدة",
+   "title": "اليقين بالله تعالى",
+   "pdfpage": 106
+  },
+  {
+   "unit": 3,
+   "branch": "فقه",
+   "title": "رحلة الحج (1)",
+   "pdfpage": 111
+  },
+  {
+   "unit": 3,
+   "branch": "سيرة",
+   "title": "أبو هريرة",
+   "pdfpage": 116
+  },
+  {
+   "unit": 3,
+   "branch": "قيم وأخلاق",
+   "title": "ضبط الانفعالات",
+   "pdfpage": 120
+  },
+  {
+   "unit": 4,
+   "branch": "تفسير",
+   "title": "سورة الحج (8-14)",
+   "pdfpage": 127
+  },
+  {
+   "unit": 4,
+   "branch": "حديث شريف",
+   "title": "حق الطريق",
+   "pdfpage": 133
+  },
+  {
+   "unit": 4,
+   "branch": "عقيدة",
+   "title": "الرضا",
+   "pdfpage": 138
+  },
+  {
+   "unit": 4,
+   "branch": "فقه",
+   "title": "رحلة الحج (2)",
+   "pdfpage": 142
+  },
+  {
+   "unit": 4,
+   "branch": "سيرة",
+   "title": "عبد الرحمن بن عوف",
+   "pdfpage": 148
+  },
+  {
+   "unit": 4,
+   "branch": "قيم وأخلاق",
+   "title": "الاستشارة",
+   "pdfpage": 153
+  }
+ ]
+}

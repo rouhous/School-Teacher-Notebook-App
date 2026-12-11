@@ -1,0 +1,154 @@
+{
+ "book": "cls9_Student_P1_bio",
+ "name": "العلوم Grade 9 Biology Student Book Part 1 (Cambridge)",
+ "grade": 9,
+ "subject": "science_bio",
+ "part": 1,
+ "kind": "student",
+ "pages": 114,
+ "readable": false,
+ "source": "ministry",
+ "note": "Legacy font + doubled text layer: OCR recipe (200dpi ara psm 4; header strips 150dpi psm 6). Cambridge integrated science series (سلسلة كامبريدج), وزارة التربية والتعليم. Contents pdf 12 read visually; front matter roman-numbered (المقدمة xi pdf 11, كيف تستخدم هذا الكتاب xii pdf 13). Offset printed->pdf = +3, confirmed at 4 OCR points: 1-1 pdf18/printed15, 2-1 pdf31/28, 6-1 pdf85/82, مصطلحات علمية pdf107/104. 19 lessons, 6 units. Glossary printed 104 -> pdf 107.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "الخلايا"
+  },
+  {
+   "unit": 2,
+   "title": "انتقال المواد من الخلايا وإليها"
+  },
+  {
+   "unit": 3,
+   "title": "الجزيئات الحيوية"
+  },
+  {
+   "unit": 4,
+   "title": "التغذية في الإنسان"
+  },
+  {
+   "unit": 5,
+   "title": "التنفس"
+  },
+  {
+   "unit": 6,
+   "title": "التنظيم والاتزان الداخلي في الإنسان"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "خصائص الكائنات الحية",
+   "pdfpage": 18
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "الخلايا",
+   "pdfpage": 20
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "الخلايا والكائنات الحية",
+   "pdfpage": 26
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "الانتشار",
+   "pdfpage": 31
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "الأسموزية",
+   "pdfpage": 35
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "مم يتكون جسمك؟",
+   "pdfpage": 45
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "الكربوهيدرات",
+   "pdfpage": 46
+  },
+  {
+   "unit": 3,
+   "lesson": 3,
+   "title": "الدهون",
+   "pdfpage": 49
+  },
+  {
+   "unit": 3,
+   "lesson": 4,
+   "title": "البروتينات",
+   "pdfpage": 51
+  },
+  {
+   "unit": 3,
+   "lesson": 5,
+   "title": "الأنزيمات",
+   "pdfpage": 53
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "النظام الغذائي",
+   "pdfpage": 64
+  },
+  {
+   "unit": 4,
+   "lesson": 2,
+   "title": "السمنة وسوء التغذية",
+   "pdfpage": 70
+  },
+  {
+   "unit": 5,
+   "lesson": 1,
+   "title": "التنفس",
+   "pdfpage": 76
+  },
+  {
+   "unit": 5,
+   "lesson": 2,
+   "title": "التمارين الرياضية ومعدل التنفس",
+   "pdfpage": 79
+  },
+  {
+   "unit": 6,
+   "lesson": 1,
+   "title": "التنظيم في الإنسان",
+   "pdfpage": 85
+  },
+  {
+   "unit": 6,
+   "lesson": 2,
+   "title": "الجهاز العصبي في الإنسان",
+   "pdfpage": 86
+  },
+  {
+   "unit": 6,
+   "lesson": 3,
+   "title": "العين",
+   "pdfpage": 90
+  },
+  {
+   "unit": 6,
+   "lesson": 4,
+   "title": "الهرمونات",
+   "pdfpage": 95
+  },
+  {
+   "unit": 6,
+   "lesson": 5,
+   "title": "الاتزان الداخلي",
+   "pdfpage": 96
+  }
+ ]
+}

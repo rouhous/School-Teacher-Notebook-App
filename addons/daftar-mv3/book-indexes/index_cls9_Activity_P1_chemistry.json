@@ -1,0 +1,332 @@
+{
+ "book": "cls9_Activity_P1_chemistry",
+ "name": "الكيمياء Grade 9 Chemistry Activity Book Part 1 (Cambridge)",
+ "grade": 9,
+ "subject": "science_chem",
+ "part": 1,
+ "kind": "activity",
+ "pages": 98,
+ "readable": false,
+ "source": "ministry",
+ "note": "Image-only (InDesign, no usable text layer): OCR/visual recipe. Cambridge series, mirrors cls9_Student_P1_chemistry's 5 units. Contents spans pdf 12-13 (two-column RTL), read visually at 110dpi. Front matter: المقدمة xiii, الجدول الدوري xiv. Offset printed->pdf = +1, confirmed at 2 visual points (pdf17/printed16, pdf90/printed89). Labels printed as (n)-(unit) for both exercises and worksheets; unit 1 and 3 worksheet labels are internally inconsistent in the book, so unit is taken from the section header and the label kept verbatim. 21 exercises, 21 worksheets. Last content printed 94 -> pdf 95.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "طبيعة المادة"
+  },
+  {
+   "unit": 2,
+   "title": "التركيب الذري"
+  },
+  {
+   "unit": 3,
+   "title": "الجدول الدوري"
+  },
+  {
+   "unit": 4,
+   "title": "الروابط الكيميائية"
+  },
+  {
+   "unit": 5,
+   "title": "مُعدَّل سرعة التفاعُل وتغيُّرات الطاقة"
+  }
+ ],
+ "exercises": [
+  {
+   "unit": 1,
+   "topic": 1,
+   "label": "١-١",
+   "title": "تغيُّر الحالة الفيزيائية",
+   "pdfpage": 16
+  },
+  {
+   "unit": 1,
+   "topic": 2,
+   "label": "٢-١",
+   "title": "أنواع الجُسيمات",
+   "pdfpage": 18
+  },
+  {
+   "unit": 1,
+   "topic": 3,
+   "label": "٣-١",
+   "title": "الانتشار والذوبانية والفصل",
+   "pdfpage": 19
+  },
+  {
+   "unit": 1,
+   "topic": 4,
+   "label": "٤-١",
+   "title": "رسم منحنى تبريد",
+   "pdfpage": 23
+  },
+  {
+   "unit": 1,
+   "topic": 5,
+   "label": "٥-١",
+   "title": "كروماتوجرافيا الورق في السياقات",
+   "pdfpage": 25
+  },
+  {
+   "unit": 1,
+   "topic": 6,
+   "label": "٦-١",
+   "title": "أهمية توفير المياه النظيفة",
+   "pdfpage": 26
+  },
+  {
+   "unit": 2,
+   "topic": 1,
+   "label": "١-٢",
+   "title": "أنواع الجُسيمات والمواد",
+   "pdfpage": 38
+  },
+  {
+   "unit": 2,
+   "topic": 2,
+   "label": "٢-٢",
+   "title": "التركيب الذري",
+   "pdfpage": 39
+  },
+  {
+   "unit": 2,
+   "topic": 3,
+   "label": "٣-٢",
+   "title": "الترتيب المؤقت",
+   "pdfpage": 40
+  },
+  {
+   "unit": 3,
+   "topic": 1,
+   "label": "١-٣",
+   "title": "الدورات الأربع الأولى",
+   "pdfpage": 44
+  },
+  {
+   "unit": 3,
+   "topic": 2,
+   "label": "٢-٣",
+   "title": "أنماط دورية في خصائص العناصر",
+   "pdfpage": 45
+  },
+  {
+   "unit": 4,
+   "topic": 1,
+   "label": "١-٤",
+   "title": "الترابط الكيميائي في الجزيئات البسيطة",
+   "pdfpage": 59
+  },
+  {
+   "unit": 4,
+   "topic": 2,
+   "label": "٢-٤",
+   "title": "صيَغ المُركَّبات الأيونية",
+   "pdfpage": 61
+  },
+  {
+   "unit": 4,
+   "topic": 3,
+   "label": "٣-٤",
+   "title": "الترابط في الجزيئات التساهمية",
+   "pdfpage": 63
+  },
+  {
+   "unit": 4,
+   "topic": 4,
+   "label": "٤-٤",
+   "title": "طبيعة الشبكات الأيونية",
+   "pdfpage": 64
+  },
+  {
+   "unit": 4,
+   "topic": 5,
+   "label": "٥-٤",
+   "title": "الشبكات الجزيئية الضخمة",
+   "pdfpage": 65
+  },
+  {
+   "unit": 5,
+   "topic": 1,
+   "label": "١-٥",
+   "title": "تأثير المساحة السطحية على مُعدَّل سرعة التفاعُل",
+   "pdfpage": 75
+  },
+  {
+   "unit": 5,
+   "topic": 2,
+   "label": "٢-٥",
+   "title": "تحديد مُعدَّل سرعة تفاعُل ينتج غازًا",
+   "pdfpage": 78
+  },
+  {
+   "unit": 5,
+   "topic": 3,
+   "label": "٣-٥",
+   "title": "نظرية التصادُم ومُعدَّل سرعة التفاعُل الكيميائي",
+   "pdfpage": 81
+  },
+  {
+   "unit": 5,
+   "topic": 4,
+   "label": "٤-٥",
+   "title": "تفاعُلات الانفلات",
+   "pdfpage": 82
+  },
+  {
+   "unit": 5,
+   "topic": 5,
+   "label": "٥-٥",
+   "title": "العُلُب ذاتية التسخين وأكياس تدفئة اليدين وكمادات التبريد",
+   "pdfpage": 86
+  }
+ ],
+ "worksheets": [
+  {
+   "unit": 1,
+   "label": "١-١",
+   "sub": 1,
+   "title": "حالات المادة",
+   "pdfpage": 28
+  },
+  {
+   "unit": 1,
+   "label": "٢-١",
+   "sub": 2,
+   "title": "حالات المادة والنموذج الجُسيمي الحركي",
+   "pdfpage": 30
+  },
+  {
+   "unit": 1,
+   "label": "٣-١",
+   "sub": 3,
+   "title": "حركة الجُسيمات",
+   "pdfpage": 33
+  },
+  {
+   "unit": 1,
+   "label": "٤-١",
+   "sub": 4,
+   "title": "فصل المخاليط",
+   "pdfpage": 35
+  },
+  {
+   "unit": 2,
+   "label": "٢-١",
+   "sub": 1,
+   "title": "التركيب الذري",
+   "pdfpage": 42
+  },
+  {
+   "unit": 3,
+   "label": "٣-١",
+   "sub": 1,
+   "title": "رسم خرائط ذهنية للجدول الدوري",
+   "pdfpage": 47
+  },
+  {
+   "unit": 3,
+   "label": "٣-٢",
+   "sub": 2,
+   "title": "الأنماط في الجدول الدوري",
+   "pdfpage": 49
+  },
+  {
+   "unit": 3,
+   "label": "٣-٣",
+   "sub": 3,
+   "title": "جدول دوري بكلمات مُتقاطعة",
+   "pdfpage": 51
+  },
+  {
+   "unit": 3,
+   "label": "٣-٤",
+   "sub": 4,
+   "title": "الجدول الدوري للعناصر",
+   "pdfpage": 53
+  },
+  {
+   "unit": 3,
+   "label": "٣-٥",
+   "sub": 5,
+   "title": "أنماط التدرُّج في الجدول الدوري",
+   "pdfpage": 55
+  },
+  {
+   "unit": 3,
+   "label": "٣-٦",
+   "sub": 6,
+   "title": "الدورة الثالثة",
+   "pdfpage": 56
+  },
+  {
+   "unit": 3,
+   "label": "٣-٧",
+   "sub": 7,
+   "title": "عناصر وسط الجدول الدوري",
+   "pdfpage": 57
+  },
+  {
+   "unit": 4,
+   "label": "٤-١",
+   "sub": 1,
+   "title": "الترابط الكيميائي",
+   "pdfpage": 66
+  },
+  {
+   "unit": 4,
+   "label": "٤-٢",
+   "sub": 2,
+   "title": "البلورات الأيونية",
+   "pdfpage": 68
+  },
+  {
+   "unit": 4,
+   "label": "٤-٣",
+   "sub": 3,
+   "title": "كتابة الصيغ الكيميائية",
+   "pdfpage": 69
+  },
+  {
+   "unit": 4,
+   "label": "٤-٤",
+   "sub": 4,
+   "title": "صيغ المُركَّبات الأيونية",
+   "pdfpage": 70
+  },
+  {
+   "unit": 4,
+   "label": "٤-٥",
+   "sub": 5,
+   "title": "الترابط والتركيب البلوري",
+   "pdfpage": 71
+  },
+  {
+   "unit": 5,
+   "label": "٥-١",
+   "sub": 1,
+   "title": "مُعدَّلات سرعة التفاعُل",
+   "pdfpage": 88
+  },
+  {
+   "unit": 5,
+   "label": "٥-٢",
+   "sub": 2,
+   "title": "تفاعُل حمض الهيدروكلوريك وثيوكبريتات الصوديوم",
+   "pdfpage": 92
+  },
+  {
+   "unit": 5,
+   "label": "٥-٣",
+   "sub": 3,
+   "title": "تغيُّرات الطاقة في التفاعُلات الكيميائية",
+   "pdfpage": 94
+  },
+  {
+   "unit": 5,
+   "label": "٥-٤",
+   "sub": 4,
+   "title": "حرارة التفاعُل",
+   "pdfpage": 95
+  }
+ ]
+}

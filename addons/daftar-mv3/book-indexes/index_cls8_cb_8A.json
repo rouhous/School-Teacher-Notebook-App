@@ -1,0 +1,226 @@
+{
+ "book": "cls8_cb_8A",
+ "name": "English Class Book 8A (Team Together Oman, Pearson/York Press)",
+ "grade": 8,
+ "subject": "english",
+ "part": 1,
+ "kind": "student",
+ "pages": 116,
+ "readable": true,
+ "source": "ministry",
+ "note": "Semester 1 (8A). Body text layer clean on lesson pages; front matter (cover, dedication, map, foreword, letter, contents pdf 9) is image-only. Offset printed->pdf = +2, confirmed at 6 text points (Welcome@12, U2@42, U3@68, Grammar ref@101, Word list@106) + 2 visual checks (U1 opener pdf16 printed 14, L1 pdf17 printed 15). Each unit: opener + 11 lessons (L1 Vocabulary, L2 dialogue/Team Talk, L3 Book Club, L4 Vocabulary and Grammar, L6 WOW!, English in action page inside L6 span, L8 Literacy, L10 Over to you!, L11 Get ready for). Sections: Welcome pdf 12; per-unit graded readers pdf 34/60/86; WOW! Learning Club 1 pdf 94; Science CLIL pdf 96; Fun corners pdf 98; Grammar reference pdf 101; How to write + English in action reference pdf 102; Get ready for pdf 103; Progress path pdf 104; Word list pdf 106-107; Graded readers activities pdf 108-113; credits ~114-116.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "Our planet"
+  },
+  {
+   "unit": 2,
+   "title": "Adventure sports"
+  },
+  {
+   "unit": 3,
+   "title": "Spend or save?"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "Vocabulary",
+   "pdfpage": 17
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "",
+   "pdfpage": 19
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "",
+   "pdfpage": 21
+  },
+  {
+   "unit": 1,
+   "lesson": 4,
+   "title": "Vocabulary and Grammar",
+   "pdfpage": 23
+  },
+  {
+   "unit": 1,
+   "lesson": 5,
+   "title": "",
+   "pdfpage": 25
+  },
+  {
+   "unit": 1,
+   "lesson": 6,
+   "title": "WOW!",
+   "pdfpage": 26
+  },
+  {
+   "unit": 1,
+   "lesson": 7,
+   "title": "",
+   "pdfpage": 29
+  },
+  {
+   "unit": 1,
+   "lesson": 8,
+   "title": "Literacy",
+   "pdfpage": 30
+  },
+  {
+   "unit": 1,
+   "lesson": 9,
+   "title": "",
+   "pdfpage": 31
+  },
+  {
+   "unit": 1,
+   "lesson": 10,
+   "title": "Over to you!",
+   "pdfpage": 32
+  },
+  {
+   "unit": 1,
+   "lesson": 11,
+   "title": "Get ready for",
+   "pdfpage": 33
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "Vocabulary",
+   "pdfpage": 43
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "",
+   "pdfpage": 45
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "",
+   "pdfpage": 47
+  },
+  {
+   "unit": 2,
+   "lesson": 4,
+   "title": "Vocabulary and Grammar",
+   "pdfpage": 49
+  },
+  {
+   "unit": 2,
+   "lesson": 5,
+   "title": "",
+   "pdfpage": 51
+  },
+  {
+   "unit": 2,
+   "lesson": 6,
+   "title": "WOW!",
+   "pdfpage": 52
+  },
+  {
+   "unit": 2,
+   "lesson": 7,
+   "title": "",
+   "pdfpage": 55
+  },
+  {
+   "unit": 2,
+   "lesson": 8,
+   "title": "Literacy",
+   "pdfpage": 56
+  },
+  {
+   "unit": 2,
+   "lesson": 9,
+   "title": "",
+   "pdfpage": 57
+  },
+  {
+   "unit": 2,
+   "lesson": 10,
+   "title": "Over to you!",
+   "pdfpage": 58
+  },
+  {
+   "unit": 2,
+   "lesson": 11,
+   "title": "Get ready for",
+   "pdfpage": 59
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "Vocabulary",
+   "pdfpage": 69
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "",
+   "pdfpage": 71
+  },
+  {
+   "unit": 3,
+   "lesson": 3,
+   "title": "",
+   "pdfpage": 73
+  },
+  {
+   "unit": 3,
+   "lesson": 4,
+   "title": "Vocabulary and Grammar",
+   "pdfpage": 75
+  },
+  {
+   "unit": 3,
+   "lesson": 5,
+   "title": "",
+   "pdfpage": 77
+  },
+  {
+   "unit": 3,
+   "lesson": 6,
+   "title": "WOW!",
+   "pdfpage": 78
+  },
+  {
+   "unit": 3,
+   "lesson": 7,
+   "title": "",
+   "pdfpage": 81
+  },
+  {
+   "unit": 3,
+   "lesson": 8,
+   "title": "Literacy",
+   "pdfpage": 82
+  },
+  {
+   "unit": 3,
+   "lesson": 9,
+   "title": "",
+   "pdfpage": 83
+  },
+  {
+   "unit": 3,
+   "lesson": 10,
+   "title": "Over to you!",
+   "pdfpage": 84
+  },
+  {
+   "unit": 3,
+   "lesson": 11,
+   "title": "Get ready for",
+   "pdfpage": 85
+  }
+ ]
+}

@@ -1,0 +1,962 @@
+/* Exactly one teacher-facing entry point; legacy engines remain headless. */
+#noor-prep-panel,#stnNoorWidget,#noor-smart-activities-root{display:none!important}
+#stnNoorHub{font:13px/1.6 Tahoma,Arial,sans-serif;direction:rtl;color:#1a3f31;position:fixed;inset:auto auto 14px 12px;z-index:2147483600;box-sizing:border-box}
+#stnNoorHub *{box-sizing:border-box}
+#stnNoorHub button,#stnNoorHub select,#stnNoorHub input,#stnNoorHub textarea{font:inherit}
+#stnNoorHub #stnHubOpen{border:none;color:white;background:#086747;border-radius:26px;padding:12px 17px;box-shadow:0 5px 20px #142f2866;cursor:pointer;font-weight:700}
+#stnNoorHub .stnHubPanel{position:fixed;top:10px;left:10px;bottom:auto;width:min(405px,calc(100vw - 24px));max-height:80dvh;overflow:auto;background:#fff;border:1px solid #c6daca;border-radius:16px;box-shadow:0 8px 30px #061e1744;padding:14px}
+#stnNoorHub .stnHubPanel[hidden],#stnNoorHub#stnNoorHub [hidden],#stnNoorHub#stnNoorHub button[hidden]{display:none!important}
+#stnNoorHub .stnHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:800;color:#095d42;margin-bottom:10px;cursor:grab;touch-action:none;user-select:none;padding:7px 4px;border-bottom:1px solid #e0eee4}#stnNoorHub .stnHead:active{cursor:grabbing}#stnNoorHub .stnHeadButtons{display:flex;gap:5px;align-items:center}#stnNoorHub .stnHeadButtons button{min-width:30px;min-height:30px}
+#stnNoorHub .stnRow{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#stnNoorHub label{display:block;font-size:12px;font-weight:700;margin:9px 0 4px}
+#stnNoorHub select,#stnNoorHub input:not([type=file]),#stnNoorHub textarea{width:100%;min-height:36px;border:1px solid #c1d6c8;background:white;border-radius:9px;padding:7px 9px}
+#stnNoorHub .stnActions{display:flex;gap:8px;margin-top:11px}
+#stnNoorHub .stnActions>*{flex:1}
+#stnNoorHub .stnBtn{border:0;border-radius:9px;padding:10px 7px;font-weight:700;background:#087354;color:white;cursor:pointer}
+#stnNoorHub .stnBtn.outline{background:#eef7f1;color:#087354;border:1px solid #a9cbbc}
+#stnNoorHub .stnBtn:disabled{opacity:.48;cursor:not-allowed}
+#stnNoorHub .stnNote{font-size:11px;color:#5e6e64;margin:6px 0}
+#stnNoorHub .stnStatus{white-space:pre-wrap;background:#f4f7f0;border-right:3px solid #b5a054;padding:8px;margin-top:12px;border-radius:8px;font-size:12px;line-height:1.7}
+#stnNoorHub .stnHead button{background:transparent;color:#315947;border:0;font-size:24px;cursor:pointer}
+#stnNoorHub .stnKeyInput{direction:ltr}
+#stnNoorHub .stnPreview{margin-top:8px;font-size:12px;white-space:pre-wrap;max-height:130px;overflow:auto}
+@media(max-width:520px){#stnNoorHub{left:7px;bottom:7px}#stnNoorHub .stnHubPanel{max-height:82dvh}}
+
+/* Grades CSV controls only appear when Grades service is selected. */
+
+/* Independent service controls: compact mobile-first choices. */
+#stnNoorHub .stnTypeCols{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin:4px 0 10px}
+#stnNoorHub .stnTypeCol{background:#f7faf8;border:1px solid #dce9df;border-radius:10px;padding:7px 9px}
+#stnNoorHub .stnTypeCol strong{display:block;font-size:12px;color:#075b49;margin-bottom:1px}
+#stnNoorHub .stnTypeCol .stnNote{margin:0 0 4px;font-size:10px}
+#stnNoorHub .stnTypeCol label{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.7;font-weight:500;margin:2px 0}
+#stnNoorHub .stnTypeCol input[type=checkbox]{width:auto;min-height:unset;accent-color:#087354;flex:none}
+#stnNoorHub .stnTypeOr{align-self:center;font-size:12px;font-weight:800;color:#8a6d1f}
+#stnNoorHub .stnHubChecks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin:4px 0 10px;padding:8px 10px;background:#f7faf8;border:1px solid #dce9df;border-radius:10px}
+#stnNoorHub .stnHubChecks label,#stnNoorHub .stnHubImported label{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.7;font-weight:500;margin:2px 0}
+#stnNoorHub .stnHubChecks input[type=checkbox],#stnNoorHub .stnHubImported input[type=checkbox]{width:auto;min-height:unset;accent-color:#087354;flex:none}
+#stnNoorHub .stnHubImported{max-height:190px;overflow:auto;padding:8px;border:1px solid #dce9df;border-radius:9px;margin:6px 0}
+#stnNoorHub #stnHubImportPublish{width:100%}
+#stnNoorHub input[readonly]{background:#edf4ef;color:#276046;font-weight:700}
+@media(max-width:370px){#stnNoorHub .stnHubChecks{grid-template-columns:1fr}}
+
+/* Dual lesson selection: keep automatic detection as the default; manual official tree is opt-in. */
+#stnNoorHub .stnTeacherTree{background:#f7faf8;border:1px solid #dce9df;padding:8px 10px;margin:9px 0;border-radius:10px}
+#stnNoorHub .stnTeacherTree .stnBtn{display:block;width:100%;margin-top:8px}
+#stnNoorHub .stnTeacherTree select{font-size:12px}
+
+/* 2.8.46: compact responsive teacher panel: class/content and job/settings tabs. */
+#stnNoorHub .stnHubPanel {width:min(378px,calc(100vw - 28px));max-height:min(70dvh,610px);overflow-y:auto;overscroll-behavior:contain;padding:11px;}
+#stnNoorHub .stnHubTabs {display:flex;gap:6px;margin:3px 0 10px;position:sticky;top:-11px;background:white;padding:8px 0 6px;z-index:2;}
+#stnNoorHub .stnHubTabs button {flex:1;min-width:0;min-height:36px;border:1px solid #b9cfc1;border-radius:9px;color:#28634b;background:#f4faf6;font-size:12px;font-weight:700;cursor:pointer;}
+#stnNoorHub .stnHubTabs button.active {color:white;background:#087354;border-color:#087354;}
+#stnNoorHub .stnHubTabPane {min-width:0;}
+#stnNoorHub .stnGenerateMini {flex:0 1 auto!important;min-width:100px;max-width:150px;padding:7px 10px;font-size:12px;line-height:1.55;}
+#stnNoorHub #stnHubLegacyActions {justify-content:flex-start;align-items:center;}
+#stnNoorHub #stnHubLegacyActions #stnHubImport {flex:0 1 auto;min-width:112px;max-width:155px;font-size:12px;padding:7px 8px;}
+#stnNoorHub .stnBatchCheck {display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;line-height:1.6;}
+#stnNoorHub .stnBatchCheck input {width:auto;min-height:auto;flex:none;accent-color:#087354;}
+#stnNoorHub .stnHubMinimized {width:min(310px,calc(100vw - 28px));max-height:155px;}
+#stnNoorHub .stnHubMinimized .stnHubTabs,#stnNoorHub .stnHubMinimized .stnHubTabPane,#stnNoorHub .stnHubMinimized .stnPreview {display:none!important;}
+#stnNoorHub .stnHubMinimized .stnHead {margin-bottom:3px;}
+#stnNoorHub .stnHubMinimized .stnStatus {max-height:52px;overflow:hidden;font-size:11px;line-height:1.4;margin:3px 0;padding:5px;}
+@media (max-width:520px) {
+ #stnNoorHub .stnHubPanel {width:min(342px,calc(100vw - 30px));max-height:66dvh;border-radius:14px;padding:10px;}
+ #stnNoorHub .stnHead {font-size:13px;padding:4px 3px;}
+ #stnNoorHub .stnHubTabs {top:-10px;}
+ #stnNoorHub label {margin-top:6px;}
+ #stnNoorHub select,#stnNoorHub input:not([type=file]) {min-height:34px;}
+ #stnNoorHub .stnHubChecks {grid-template-columns:1fr;}
+}
+
+#stnNoorHub #stnHubScormImport {margin-top:8px;}
+#stnNoorHub #stnHubScormFill {width:100%;margin-top:6px;}
+
+#stnNoorHub .stnHubLanguage {display:flex;align-items:center;gap:.5rem;justify-content:space-between;padding-block:4px}
+#stnNoorHub .stnHubLanguage select {width:auto;min-width:8rem}
+#stnNoorHub[dir="ltr"] .stnHubPanel {text-align:left}
+#stnNoorHub .stnHubMinimized .stnHubLanguage {display:none}
+#stnNoorHub .stnHubTaskPicker {display:flex;align-items:center;gap:10px;margin:8px 0;}
+#stnNoorHub .stnHubTaskPicker label {margin:0;white-space:nowrap;}
+#stnNoorHub .stnHubTaskPicker select {flex:1;min-width:0;}
+#stnNoorHub .stnHubMinimized .stnHubTaskPicker,#stnNoorHub .stnHubMinimized #stnHubDetails {display:none!important;}
+
+#stnNoorHub .stnFilePicker {position:relative;margin:0;text-align:center;cursor:pointer;}
+#stnNoorHub .stnFilePicker input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
+#stnNoorHub .stnFilePicker:focus-within {outline:2px solid #087354;outline-offset:2px;}
+
+#stnNoorHub .stnHubVersion {font-size:10px;font-weight:600;white-space:nowrap;}
+
+/* 2.8.93 compact teacher panel */
+#stnNoorHub .stnHubPanel{
+ width:min(318px,calc(100vw - 16px));
+ max-height:min(58dvh,520px);
+ padding:8px;
+ border-radius:12px;
+ box-shadow:0 5px 18px #061e1733;
+}
+#stnNoorHub .stnHead{font-size:13px;margin-bottom:5px;padding:3px 2px}
+#stnNoorHub .stnHeadButtons{gap:3px}
+#stnNoorHub .stnHeadButtons button{min-width:27px;min-height:27px;font-size:20px}
+#stnNoorHub .stnHubTaskPicker{gap:6px;margin:2px 0 5px}
+#stnNoorHub .stnHubTaskPicker label{margin:0;font-size:11px;white-space:nowrap}
+#stnNoorHub .stnHubTaskPicker select{min-height:31px;padding:4px 7px}
+#stnNoorHub #stnHubDetails{padding-top:2px}
+#stnNoorHub #stnHubOtherTab,
+#stnNoorHub #stnHubScormDiagnose,
+#stnNoorHub #stnHubScormTestModal{display:none!important}
+#stnNoorHub label{font-size:11px;margin:5px 0 2px}
+#stnNoorHub select,
+#stnNoorHub input:not([type=file]),
+#stnNoorHub textarea{min-height:31px;padding:5px 7px;border-radius:7px}
+#stnNoorHub .stnTeacherTree{padding:6px;margin:5px 0;border-radius:8px}
+#stnNoorHub .stnTeacherTree .stnBtn{margin-top:5px}
+#stnNoorHub .stnHubChecks{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;margin:3px 0 6px;padding:5px 7px;border-radius:8px}
+#stnNoorHub .stnHubChecks label{font-size:10px;line-height:1.45;margin:0;gap:4px}
+#stnNoorHub .stnActions{gap:5px;margin-top:6px}
+#stnNoorHub .stnBtn{padding:7px 6px;border-radius:7px;font-size:11px}
+#stnNoorHub .stnNote{display:none!important}
+#stnNoorHub .stnStatus{font-size:11px;line-height:1.45;padding:5px 7px;margin-top:6px;border-radius:7px}
+#stnNoorHub .stnStatus:empty{display:none}
+#stnNoorHub .stnPreview{max-height:100px;margin-top:5px;font-size:11px}
+#stnNoorHub .stnHubTabs{gap:4px;margin:2px 0 5px;padding:4px 0}
+#stnNoorHub .stnHubTabs button{min-height:30px;font-size:11px;border-radius:7px}
+#stnNoorHub .stnHubLanguage{padding:2px 0;font-size:10px}
+#stnNoorHub .stnHubLanguage select{min-height:27px;min-width:5.5rem;padding:3px 5px}
+#stnNoorHub .stnHubMinimized{width:min(250px,calc(100vw - 16px));max-height:72px}
+@media(max-width:520px){
+ #stnNoorHub .stnHubPanel{width:min(310px,calc(100vw - 16px));max-height:56dvh;padding:7px}
+ #stnNoorHub .stnHubChecks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stnNoorHub .stnHead{font-size:12px}
+}
+
+
+/* 2.8.102 compact teacher controls and language switch */
+#stnNoorHub .stnLangToggle{min-width:34px!important;height:30px!important;min-height:30px!important;padding:3px 7px!important;border:1px solid #ffffff55!important;border-radius:9px!important;background:#ffffff18!important;color:#fff!important;font-size:11px!important;font-weight:800!important;line-height:1!important}
+#stnNoorHub .stnHubLanguage[hidden]{display:none!important}
+#stnNoorHub .stnHubChecks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px 10px!important;padding:7px!important;margin:5px 0 7px!important}
+#stnNoorHub .stnHubChecks label{display:flex!important;align-items:center!important;gap:6px!important;min-height:28px!important;margin:0!important;padding:2px 4px!important;font-size:11px!important;line-height:1.3!important}
+#stnNoorHub .stnHubChecks input[type=checkbox],#stnNoorHub .stnHubChecks input[type=radio]{appearance:auto!important;-webkit-appearance:auto!important;width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;margin:0 2px!important;padding:0!important;accent-color:#08745a!important;transform:none!important}
+#stnNoorHub .stnActions{gap:6px!important;margin-top:8px!important}
+#stnNoorHub .stnActions .stnBtn{min-height:34px!important;height:auto!important;padding:6px 8px!important;border-radius:9px!important;font-size:11px!important;line-height:1.35!important}
+#stnNoorHub #stnHubDetails label{font-size:11px!important;margin:5px 0 3px!important}
+#stnNoorHub #stnHubDetails select,#stnNoorHub #stnHubDetails input:not([type=file]),#stnNoorHub #stnHubDetails textarea{min-height:36px!important;padding:6px 9px!important;border-radius:9px!important;font-size:12px!important}
+#stnNoorHub #stnHubDetails .stnTeacherTree .stnBtn,#stnNoorHub #stnHubDetails button{min-height:34px!important;padding:6px 9px!important;font-size:11px!important}
+@media(max-width:520px){#stnNoorHub .stnHubPanel{max-height:78dvh!important;padding:9px!important}#stnNoorHub .stnHubChecks{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}#stnNoorHub .stnHubChecks label{font-size:10px!important}}
+
+/* 2.8.102 responsive panel and readable task form */
+#stnNoorHub .stnHubPanel{
+ width:min(520px,calc(100vw - 24px))!important;
+ max-width:calc(100vw - 24px)!important;
+ max-height:82dvh!important;
+ padding:12px!important;
+}
+#stnNoorHub .stnHubPanel #stnHubDetails{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+}
+#stnNoorHub #stnHubDetails > *{
+ box-sizing:border-box!important;
+ min-width:0!important;
+ max-width:100%!important;
+}
+#stnNoorHub #stnHubDetails > div,
+#stnNoorHub #stnHubClassFields,
+#stnNoorHub #stnHubLessonChoiceBox,
+#stnNoorHub #stnHubScormOptions,
+#stnNoorHub #stnHubActivityOptions,
+#stnNoorHub #stnHubExamOptions{
+ width:100%!important;
+ min-width:0!important;
+}
+#stnNoorHub #stnHubDetails label{
+ display:block!important;
+ max-width:100%!important;
+ margin:8px 0 4px!important;
+ font-size:12px!important;
+ line-height:1.45!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+}
+#stnNoorHub #stnHubDetails input:not([type=hidden]):not([type=checkbox]):not([type=radio]),
+#stnNoorHub #stnHubDetails select,
+#stnNoorHub #stnHubDetails textarea{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ min-height:38px!important;
+ height:auto!important;
+ padding:7px 9px!important;
+ font-size:13px!important;
+}
+#stnNoorHub #stnHubDetails .stnRow{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;
+ width:100%!important;
+}
+#stnNoorHub .stnActions{
+ display:flex!important;
+ flex-flow:row wrap!important;
+ align-items:stretch!important;
+ gap:7px!important;
+}
+#stnNoorHub .stnActions > *,
+#stnNoorHub .stnActions .stnBtn{
+ flex:1 1 125px!important;
+ min-width:0!important;
+ max-width:100%!important;
+}
+#stnNoorHub .stnBtn{
+ box-sizing:border-box!important;
+ min-height:38px!important;
+ height:auto!important;
+ max-height:none!important;
+ padding:7px 9px!important;
+ font-size:12px!important;
+ line-height:1.35!important;
+ white-space:normal!important;
+ overflow:visible!important;
+ overflow-wrap:anywhere!important;
+}
+#stnNoorHub button{font-size:12px!important}
+#stnNoorHub input[type=checkbox],
+#stnNoorHub input[type=radio]{
+ width:17px!important;
+ height:17px!important;
+ min-height:17px!important;
+ flex:0 0 auto!important;
+}
+@media(max-width:520px){
+ #stnNoorHub .stnHubPanel{
+  width:calc(100vw - 24px)!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:82dvh!important;
+  padding:10px!important;
+ }
+ #stnNoorHub #stnHubDetails .stnRow{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ #stnNoorHub #stnHubDetails label{font-size:11px!important}
+ #stnNoorHub .stnBtn{font-size:11px!important}
+}
+
+/* 2.8.102 hide manual semester selector; term is calendar-driven */
+#stnNoorHub label[for="stnHubSemester"],
+#stnNoorHub #stnHubSemester{display:none!important}
+
+/* 2.8.102 Daftar Noor approved task-card workspace */
+#stnNoorHub{font-family:Tahoma,Arial,sans-serif;color:#214b3e}
+#stnNoorHub #stnHubOpen{background:linear-gradient(135deg,#08745a,#075744)!important;border:1px solid #d5c28a!important;border-radius:28px!important;padding:12px 18px!important;font-size:14px!important;font-weight:800!important}
+#stnNoorHub .stnHubPanel{width:min(440px,calc(100vw - 18px))!important;max-height:min(84dvh,780px)!important;overflow:auto!important;background:#fffefa!important;border:1px solid #d8c89c!important;border-radius:18px!important;padding:12px!important;box-shadow:0 14px 40px #082c2055!important}
+#stnNoorHub .stnHead{background:linear-gradient(115deg,#075b49,#0a765d)!important;color:#fff!important;border-radius:13px!important;padding:13px 12px!important;margin:-12px -12px 10px!important;min-height:64px!important}
+#stnNoorHub .stnHeadButtons button{color:#fff!important;background:#ffffff1b!important;border-radius:9px!important}
+#stnNoorHub .stnHubTaskPicker{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:10px 0 12px!important}
+#stnNoorHub .stnHubTaskPicker label{display:none!important}
+#stnNoorHub .stnHubTaskPicker select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+#stnNoorHub .stnTaskCard{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;min-height:68px!important;border:1px solid #dce6df!important;border-radius:12px!important;background:#fff!important;color:#526e62!important;font-size:12px!important;font-weight:800!important;padding:8px 4px!important;cursor:pointer!important}
+#stnNoorHub .stnTaskCard span{font-size:20px!important;line-height:1.1!important}
+#stnNoorHub .stnTaskCard.active{background:#eaf5ef!important;border:2px solid #168267!important;color:#075b49!important}
+#stnNoorHub #stnHubDetails{display:block!important;min-width:0!important;padding-top:3px!important}
+#stnNoorHub .stnRow{display:grid!important;grid-template-columns:1.35fr .75fr!important;gap:8px!important}
+#stnNoorHub label{font-size:12px!important;margin:8px 0 4px!important}
+#stnNoorHub select,#stnNoorHub input:not([type=file]),#stnNoorHub textarea{width:100%!important;min-width:0!important;min-height:42px!important;border:1px solid #d4dfd8!important;border-radius:10px!important;background:#fff!important;padding:8px 10px!important;font-size:13px!important}
+#stnNoorHub .stnHubChecks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:10px!important;border:1px solid #e0e8e2!important;border-radius:12px!important;background:#f7faf7!important}
+#stnNoorHub .stnActions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:12px!important}
+#stnNoorHub .stnBtn{min-height:42px!important;max-height:none!important;height:auto!important;border-radius:10px!important;padding:9px 10px!important;font-size:12px!important;line-height:1.45!important;white-space:normal!important;overflow:visible!important}
+#stnNoorHub .stnNote{display:block!important;font-size:11px!important;line-height:1.55!important}
+#stnNoorHub .stnStatus{font-size:12px!important;line-height:1.6!important;padding:9px!important}
+@media(max-width:520px){#stnNoorHub{left:8px!important;bottom:8px!important}#stnNoorHub .stnHubPanel{width:calc(100vw - 16px)!important;max-height:82dvh!important}#stnNoorHub .stnTaskCard{min-height:62px!important;font-size:11px!important}}
+
+
+
+/* 2.8.105 class + numeric lesson coordinates, shown before task selection */
+#stnNoorHub .stnSelectionDock{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;margin:8px 0 10px!important;padding:9px!important;border:1px solid #d9e5dc!important;border-radius:11px!important;background:#f5faf6!important}
+#stnNoorHub .stnSelectionCaption{font-size:12px!important;font-weight:800!important;color:#075b49!important}
+#stnNoorHub .stnSelectionClass{display:grid!important;grid-template-columns:58px minmax(0,1fr)!important;align-items:center!important;gap:7px!important}
+#stnNoorHub .stnSelectionClass label{margin:0!important}
+#stnNoorHub .stnSelectionDock .stnRow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:0!important}
+#stnNoorHub .stnSelectionDock .stnRow>div{min-width:0!important}
+#stnNoorHub .stnSelectionDock input[type=number]{width:100%!important;min-height:38px!important;text-align:center!important;font-size:14px!important;font-weight:700!important}
+#stnNoorHub .stnHubTaskPicker{margin:7px 0 9px!important;gap:6px!important}
+#stnNoorHub .stnTaskCard{min-height:54px!important;padding:6px 3px!important;font-size:11px!important;gap:3px!important}
+#stnNoorHub .stnTaskCard span{font-size:17px!important}
+#stnNoorHub .stnTaskCard:disabled{opacity:.4!important;cursor:not-allowed!important}
+#stnNoorHub #stnHubLessonChoiceBox[hidden],#stnNoorHub #stnHubLessonPreview[hidden],#stnNoorHub #stnHubSelectedPath[hidden]{display:none!important}
+@media(max-width:520px){#stnNoorHub .stnSelectionDock{padding:7px!important;gap:6px!important}#stnNoorHub .stnSelectionDock .stnRow{gap:6px!important}}
+
+
+/* 2.8.108: keep grade, unit and lesson in one horizontal row */
+#stnNoorHub .stnSelectionDock{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:end!important;
+ gap:8px!important;
+}
+#stnNoorHub .stnSelectionCaption{grid-column:1/-1!important}
+#stnNoorHub .stnSelectionClass{display:contents!important}
+#stnNoorHub .stnSelectionField{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;gap:4px!important}
+#stnNoorHub .stnSelectionDock .stnRow{display:contents!important}
+#stnNoorHub .stnSelectionDock .stnRow>div{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;gap:4px!important}
+#stnNoorHub .stnSelectionDock label{font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin:0!important}
+#stnNoorHub .stnSelectionDock select,#stnNoorHub .stnSelectionDock input{min-width:0!important;width:100%!important;min-height:40px!important;padding:6px 5px!important;font-size:12px!important;text-align:center!important}
+@media(max-width:520px){
+ #stnNoorHub .stnSelectionDock{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;padding:7px!important}
+ #stnNoorHub .stnSelectionDock label{font-size:10px!important}
+ #stnNoorHub .stnSelectionDock select,#stnNoorHub .stnSelectionDock input{font-size:11px!important;min-height:38px!important}
+}
+
+/* 2.8.104 selection-first layout */
+#stnNoorHub .stnSelectionDock{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;margin:8px 0 10px!important;padding:10px!important;border:1px solid #d9e5dc!important;border-radius:12px!important;background:#f5faf6!important}
+#stnNoorHub .stnSelectionCaption{font-size:12px!important;font-weight:800!important;color:#075b49!important}
+#stnNoorHub .stnSelectionClass{display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;align-items:center!important;gap:8px!important}
+#stnNoorHub .stnSelectionClass label{margin:0!important}
+#stnNoorHub .stnSelectionDock .stnRow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0!important}
+#stnNoorHub .stnSelectionDock .stnRow>div{min-width:0!important}
+#stnNoorHub .stnSelectionDock .stnRow input{width:100%!important;text-align:center!important;font-size:15px!important;font-weight:700!important}
+#stnNoorHub .stnHubTaskPicker{margin-top:8px!important}
+#stnNoorHub .stnTaskCard:disabled{opacity:.42!important;filter:grayscale(1)!important;cursor:not-allowed!important}
+#stnNoorHub #stnHubOpenCurriculumTree[hidden],#stnNoorHub #stnHubRefreshTree[hidden],#stnNoorHub #stnHubLessonPreview[hidden]{display:none!important}
+@media(max-width:520px){#stnNoorHub .stnSelectionDock{padding:8px!important;gap:6px!important}#stnNoorHub .stnSelectionClass{grid-template-columns:62px minmax(0,1fr)!important}#stnNoorHub .stnSelectionDock .stnRow{gap:6px!important}}
+/* 2.8.112: tasks are always available; manual coordinates are fallback only */
+#stnNoorHub .stnTaskCard:disabled{opacity:1!important;filter:none!important;cursor:pointer!important}
+#stnNoorHub .stnSelectionCaption{line-height:1.55!important}
+/* 2.8.102: minimize the complete workspace, not only its task tabs */
+#stnNoorHub .stnHubPanel.stnHubMinimized{display:none!important}
+#stnNoorHub #stnHubRefreshTree[hidden]{display:none!important}
+
+/* 2.8.110 compact Gemini header and single-line task actions */
+#stnNoorHub .stnHeadButtons{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:nowrap!important}
+#stnNoorHub .stnHeadGemini{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:76px!important;height:34px!important;padding:0 8px!important;border:1px solid #ffffff55!important;border-radius:10px!important;background:#ffffff18!important;color:#fff!important;font-size:11px!important;font-weight:800!important}
+#stnNoorHub #stnHubKeyDialog[hidden]{display:none!important}
+#stnNoorHub #stnHubKeyDialog{position:absolute!important;z-index:100000!important;inset:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:12px!important;padding:18px!important;background:#102b25d9!important;border-radius:18px!important}
+#stnNoorHub .stnKeyDialogHead{display:flex!important;align-items:center!important;justify-content:space-between!important;color:#fff!important;font-size:15px!important}
+#stnNoorHub .stnKeyDialogHead button{width:34px!important;height:34px!important;border:0!important;border-radius:9px!important;background:#ffffff22!important;color:#fff!important;font-size:23px!important}
+#stnNoorHub #stnHubKeyBox{display:block!important;padding:14px!important;border:1px solid #d9e5dc!important;border-radius:13px!important;background:#fffefa!important}
+#stnNoorHub #stnHubKeyBox[hidden]{display:block!important}
+#stnNoorHub #stnHubKeyBox .stnActions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+#stnNoorHub #stnHubLegacyActions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important;margin-top:10px!important}
+#stnNoorHub #stnHubLegacyActions .stnBtn,#stnNoorHub #stnHubLegacyActions .stnFilePicker{min-width:0!important;min-height:38px!important;padding:6px 5px!important;font-size:10px!important;line-height:1.25!important;white-space:normal!important;text-align:center!important}
+#stnNoorHub #stnHubLegacyActions #stnHubBatchCancel{margin:0!important}
+@media(max-width:520px){
+ #stnNoorHub .stnHeadButtons{gap:3px!important}
+ #stnNoorHub .stnHeadGemini{min-width:67px!important;padding:0 5px!important;font-size:10px!important}
+ #stnNoorHub #stnHubLegacyActions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ #stnNoorHub #stnHubLegacyActions .stnBtn,#stnNoorHub #stnHubLegacyActions .stnFilePicker{font-size:9px!important;padding:5px 3px!important}
+}
+
+/* 2.8.112 official Noor curriculum tree selectors */
+#stnNoorHub .stnSelectionDock{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)!important;align-items:end!important}
+#stnNoorHub .stnSelectionCaption{grid-column:1/-1!important}
+#stnNoorHub .stnSelectionClass{display:contents!important}
+#stnNoorHub .stnSelectionField{min-width:0!important}
+#stnNoorHub .stnSelectionField select{min-height:42px!important}
+#stnNoorHub .stnOfficialTreePicker{grid-column:2/4!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;min-width:0!important}
+#stnNoorHub .stnOfficialTreePicker>div{display:grid!important;gap:4px!important;min-width:0!important}
+#stnNoorHub .stnOfficialTreePicker label{font-size:11px!important;white-space:nowrap!important}
+#stnNoorHub .stnOfficialTreePicker select{width:100%!important;min-width:0!important;min-height:42px!important;font-size:12px!important;padding:5px!important}
+#stnNoorHub .stnOfficialTreePicker select:disabled{opacity:.72!important;background:#f1f4f1!important}
+#stnNoorHub .stnSelectionDock .stnRow{display:contents!important}
+#stnNoorHub .stnSelectionDock .stnRow>div{min-width:0!important}
+#stnNoorHub #stnHubLessonChoiceBox:not([hidden]){display:none!important}
+@media(max-width:520px){#stnNoorHub .stnSelectionDock{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important}#stnNoorHub .stnOfficialTreePicker{grid-column:2/4!important;gap:5px!important}#stnNoorHub .stnOfficialTreePicker select{font-size:10px!important;min-height:39px!important}}
+
+/* 2.8.115: align all task actions and keep the native attachment picker invisible */
+#stnNoorHub #stnHubLegacyActions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}
+#stnNoorHub #stnHubLegacyActions #stnHubAttachmentFiles{display:none!important;visibility:hidden!important;width:0!important;height:0!important;position:absolute!important;pointer-events:none!important}
+#stnNoorHub #stnHubLegacyActions .stnBtn,#stnNoorHub #stnHubLegacyActions .stnFilePicker{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:42px!important;max-width:none!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:normal!important;line-height:1.35!important;padding:8px 9px!important;font-size:11px!important}
+#stnNoorHub #stnHubAttachmentCancel{background:#fff5e9!important;color:#87551c!important;border:1px solid #dfc49c!important}
+@media(max-width:520px){#stnNoorHub #stnHubLegacyActions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}#stnNoorHub #stnHubLegacyActions .stnBtn,#stnNoorHub #stnHubLegacyActions .stnFilePicker{font-size:10px!important;padding:7px 6px!important}}
+
+/* 2.8.116: attachment workflow beside primary task cards. */
+#stnNoorHub .stnHubTaskPicker{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+#stnNoorHub .stnHubTaskPicker .stnTaskCard{min-width:0!important;min-height:54px!important;padding:7px 4px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;font-size:10px!important;line-height:1.25!important;white-space:normal!important}
+#stnNoorHub .stnHubTaskPicker .stnTaskCard span{font-size:18px!important;line-height:1.1!important}
+#stnNoorHub .stnHubTaskPicker .stnTaskAttachment{background:#eef7f1!important;color:#087354!important;border:1px solid #a9cbbc!important}
+#stnNoorHub .stnHubTaskPicker .stnTaskResume{background:#fff5e9!important;color:#87551c!important;border:1px solid #dfc49c!important}
+#stnNoorHub #stnHubLegacyActions #stnHubAttachmentCancel{display:none!important}
+@media(max-width:520px){#stnNoorHub .stnHubTaskPicker{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}#stnNoorHub .stnHubTaskPicker .stnTaskCard{font-size:9px!important;padding:6px 2px!important;min-height:52px!important}}
+
+/* 2.8.136 compact mode: small, bottom-docked, never covers the page. */
+#stnNoorHub#stnNoorHub [hidden],#stnNoorHub#stnNoorHub button[hidden]{display:none!important}
+#stnNoorHub .stnHubPanel{bottom:auto;right:auto;width:min(318px,calc(100vw - 16px))!important;max-height:min(54dvh,430px)!important;padding:7px!important;border-radius:12px!important;font-size:11px!important;line-height:1.45!important}
+#stnNoorHub .stnHead{padding:5px 7px!important;min-height:0!important;border-radius:9px!important;gap:4px!important}
+#stnNoorHub .stnHead>span:first-child{font-size:12px!important;line-height:1.3!important}
+#stnNoorHub .stnHead small{display:none!important}
+#stnNoorHub .stnHubCrumb{display:block;font-size:10px;font-weight:400;opacity:.92;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stnNoorHub .stnHeadButtons{gap:3px!important}
+#stnNoorHub .stnHeadButtons button{min-height:26px!important;height:26px!important;padding:0 7px!important;font-size:11px!important;border-radius:8px!important}
+#stnNoorHub #stnHubResetPosition,#stnNoorHub #stnHubOtherTab,#stnNoorHub .stnSelectionCaption,#stnNoorHub .stnSelectionDock .stnRow,#stnNoorHub #stnHubCountHint,#stnNoorHub #stnHubPrepModeNote,#stnNoorHub #stnHubDetails .stnNote:not(#stnHubCurriculumStatus){display:none!important}
+#stnNoorHub .stnSelectionDock{padding:5px!important;gap:4px!important;margin:5px 0!important;display:grid!important;grid-template-columns:1fr!important}
+#stnNoorHub .stnSelectionClass{display:block!important}
+#stnNoorHub .stnOfficialTreePicker{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;grid-column:auto!important}
+#stnNoorHub label{font-size:10px!important;margin:3px 0 1px!important}
+#stnNoorHub select,#stnNoorHub input[type=text],#stnNoorHub input[type=number],#stnNoorHub input[type=date]{min-height:30px!important;height:30px!important;padding:2px 6px!important;font-size:11px!important;border-radius:8px!important;margin:0!important}
+#stnNoorHub .stnHubTaskPicker{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin:4px 0!important}
+#stnNoorHub .stnHubTaskPicker .stnTaskCard{min-height:40px!important;height:auto!important;padding:3px 1px!important;font-size:10px!important;line-height:1.2!important;border-radius:9px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important}
+#stnNoorHub .stnHubTaskPicker .stnTaskCard span{font-size:13px!important}
+#stnNoorHub .stnBtn{min-height:32px!important;padding:4px 8px!important;font-size:11px!important;border-radius:8px!important}
+#stnNoorHub #stnHubLegacyActions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;margin-top:4px!important}
+#stnNoorHub #stnHubLegacyActions .stnGenerateMini{grid-column:1/-1}
+#stnNoorHub .stnHubChecks{grid-template-columns:1fr 1fr!important;gap:3px!important;padding:4px!important}
+#stnNoorHub .stnHubChecks label{font-size:10px!important;margin:0!important}
+#stnNoorHub .stnStatus{font-size:10.5px!important;line-height:1.35!important;margin:4px 0 0!important;padding:4px 6px!important;max-height:64px!important;overflow:auto!important}
+#stnNoorHub .stnPreview{max-height:90px!important}
+#stnNoorHub #stnHubOpen{padding:6px 11px!important;font-size:12px!important;min-height:0!important}
+#stnNoorHub #stnHubCountArea{display:grid;grid-template-columns:1fr 70px;align-items:center;gap:6px}
+#stnNoorHub #stnHubCountArea label{margin:0!important}
+#stnNoorHub .stnHubPanel{overflow-x:hidden!important;box-sizing:border-box!important}
+#stnNoorHub .stnHubPanel *{max-width:100%;box-sizing:border-box}
+#stnNoorHub .stnHubPanel #stnHubPrepOptions .stnRow{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel select,#stnNoorHub#stnNoorHub .stnHubPanel input[type=text],#stnNoorHub#stnNoorHub .stnHubPanel input[type=number],#stnNoorHub#stnNoorHub .stnHubPanel input[type=date]{min-height:30px!important;height:30px!important;padding:2px 6px!important;font-size:11px!important;line-height:1.2!important}
+#stnNoorHub#stnNoorHub .stnHubChecks{padding:3px 5px!important;min-height:0!important;height:auto!important;border-radius:8px!important}
+#stnNoorHub#stnNoorHub .stnHubChecks label{display:flex!important;align-items:center;gap:4px;min-height:0!important;padding:0!important;font-size:10px!important;white-space:normal}
+#stnNoorHub#stnNoorHub .stnHubChecks input{margin:0!important;width:14px!important;height:14px!important;min-height:0!important}
+#stnNoorHub#stnNoorHub .stnSelectionDock .stnRow{display:none!important}
+#stnNoorHub#stnNoorHub #stnHubCurriculumStatus{display:none!important}
+#stnNoorHub .stnHubUpdate{display:inline-block;margin-top:1px;font-size:10px;font-weight:700;color:#fff!important;background:#b8860b;border-radius:8px;padding:0 6px;text-decoration:none}
+#stnNoorHub .stnHubUpdate[hidden]{display:none!important}
+
+/* 2.8.137 accordion: collapsed = header + the four task buttons only */
+#stnNoorHub#stnNoorHub .stnHubPanel.stnCollapsed #stnHubDetails{display:none!important}
+/* 2.9.1: the class selector stays visible above the task buttons, even when no task is selected */
+#stnNoorHub#stnNoorHub .stnHubPanel.stnCollapsed .stnSelectionDock{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+#stnNoorHub#stnNoorHub .stnHubPanel.stnCollapsed .stnSelectionDock>:not(.stnSelectionClass){display:none!important}
+#stnNoorHub#stnNoorHub .stnHubPanel:not(.stnCollapsed) .stnSelectionDock{position:sticky!important;top:0!important;z-index:6!important}
+#stnNoorHub#stnNoorHub .stnHubPanel.stnCollapsed{max-height:none!important;overflow:visible!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHead{cursor:grab;touch-action:none}
+#stnNoorHub .stnHubPanel{width:min(300px,calc(100vw - 16px))!important}
+#stnNoorHub .stnHubTaskPicker .stnTaskCard.active{outline:2px solid #0a7a5c;background:#e8f6ef}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHead{margin:0 0 4px!important;position:static!important;width:auto!important;transform:none!important}
+
+/* 2.8.138: minimal per-task fields, recovery controls collapsed */
+#stnNoorHub#stnNoorHub #stnHubAdvanced{margin-top:6px;font-size:10px;opacity:.85}
+#stnNoorHub#stnNoorHub #stnHubAdvanced summary{cursor:pointer;padding:3px 0}
+#stnNoorHub#stnNoorHub #stnHubAdvanced .stnBtn,#stnNoorHub#stnNoorHub #stnHubAdvanced .stnTaskCard{display:block;width:100%;margin:3px 0}
+#stnNoorHub#stnNoorHub #stnHubAdvanced #stnHubResetPosition{display:block;margin:3px 0}
+#stnNoorHub#stnNoorHub .stnHeadButtons #stnHubResetPosition{display:none!important}
+#stnNoorHub#stnNoorHub #stnHubPrepSaveMode,#stnNoorHub#stnNoorHub #stnHubPrepModeLabel,#stnNoorHub#stnNoorHub #stnHubPrepModeNote{display:none!important}
+#stnNoorHub#stnNoorHub[data-task=activities] #stnHubItemMode,#stnNoorHub#stnNoorHub[data-task=activities] label[for=stnHubItemMode],#stnNoorHub#stnNoorHub[data-task=activities] #stnHubTopicRow{display:none!important}
+#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubScormScope,#stnNoorHub#stnNoorHub[data-task=scorm] label[for=stnHubScormScope],#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubScormQuantity,#stnNoorHub#stnNoorHub[data-task=scorm] label[for=stnHubScormQuantity],#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubScormUnitOptions,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubScormOptions .stnNote,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubTopicRow{display:none!important}
+#stnNoorHub#stnNoorHub[data-task=activities] #stnHubActivityOptions .stnNote,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubActivityOptions{display:none!important}
+
+/* 2.8.138: header never overflows; language button stays inside the panel with a solid background */
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHead{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;overflow:hidden!important;max-width:100%!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHead>span:first-child{flex:1 1 120px!important;min-width:0!important;overflow:hidden!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHeadButtons{display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;gap:3px!important;margin-inline-start:auto}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHeadButtons button{min-width:30px!important;width:auto!important;height:30px!important;padding:2px 6px!important;position:static!important;transform:none!important;opacity:1!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnLangToggle{background:#2f8f6f!important;color:#fff!important;border:1px solid #ffffffaa!important;opacity:1!important;visibility:visible!important}
+#stnNoorHub#stnNoorHub .stnHubCrumb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 2.8.139: scale text and controls down with the compact panel */
+#stnNoorHub#stnNoorHub .stnHubPanel{width:min(250px,calc(100vw - 16px))!important;font-size:11px!important;padding:6px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel,#stnNoorHub#stnNoorHub .stnHubPanel label,#stnNoorHub#stnNoorHub .stnHubPanel p,#stnNoorHub#stnNoorHub .stnHubPanel span,#stnNoorHub#stnNoorHub .stnHubPanel summary{font-size:11px!important;line-height:1.3!important}
+#stnNoorHub#stnNoorHub .stnHubPanel label{margin:3px 0 1px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHead{padding:4px 6px!important;font-size:11px!important;border-radius:10px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHead>span:first-child{font-size:12px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHead small,#stnNoorHub#stnNoorHub .stnHubPanel .stnHubCrumb,#stnNoorHub#stnNoorHub .stnHubUpdate{font-size:9px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHeadButtons button{min-width:24px!important;height:24px!important;padding:1px 5px!important;font-size:11px!important;border-radius:8px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnHubTaskPicker{gap:4px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnTaskCard{min-height:34px!important;padding:3px 2px!important;font-size:10px!important;border-radius:8px!important;gap:1px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnTaskCard span{font-size:12px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnBtn{min-height:28px!important;padding:3px 6px!important;font-size:11px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel select,#stnNoorHub#stnNoorHub .stnHubPanel input[type=text],#stnNoorHub#stnNoorHub .stnHubPanel input[type=number],#stnNoorHub#stnNoorHub .stnHubPanel input[type=date],#stnNoorHub#stnNoorHub .stnHubPanel input[type=password]{height:28px!important;min-height:28px!important;padding:2px 6px!important;font-size:11px!important;border-radius:8px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnStatus{font-size:10px!important}
+#stnNoorHub#stnNoorHub #stnHubOpen{font-size:11px!important;padding:4px 9px!important}
+
+/* 2.8.140: auto-save checkbox visible for preparation; question count visible for activities */
+#stnNoorHub#stnNoorHub .stnAutoChk{display:none!important}
+#stnNoorHub#stnNoorHub[data-task=preparation] .stnAutoChk{display:flex!important;align-items:center;gap:5px;margin:4px 0!important;font-size:11px!important}
+#stnNoorHub#stnNoorHub .stnAutoChk input{width:15px!important;height:15px!important;min-height:0!important;margin:0!important}
+#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubPrepPreview:not([hidden]){display:block}
+
+#stnNoorHub#stnNoorHub .stnHubAttachGenRow{display:flex!important;gap:6px!important;align-items:center!important;margin:6px 0!important;flex-wrap:wrap!important}
+#stnNoorHub#stnNoorHub .stnHubAttachGenRow select{flex:0 0 auto!important;max-width:42%!important;font-size:12px!important}
+#stnNoorHub#stnNoorHub .stnHubAttachGenRow .stnBtn{flex:1 1 auto!important;font-size:12px!important}
+
+/* 2.8.152: desktop layout. phones and tablets keep the compact layout above. */
+/* data-device is set by noor-hub.js: desktop = wide window, no touch screen as the main pointer, not a mobile browser. */
+ #stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel{width:min(640px,calc(100vw - 32px))!important;max-height:calc(100dvh - 90px)!important;padding:14px!important;font-size:14px!important;line-height:1.55!important;border-radius:16px!important;overflow-y:auto!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel,#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel label,#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel p,#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel span,#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel summary{font-size:14px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel label{margin:6px 0 3px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnHead{padding:8px 12px!important;font-size:14px!important;border-radius:12px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnHead>span:first-child{font-size:16px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnHead small,#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnHubCrumb,#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubUpdate{font-size:12px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnHeadButtons button{min-width:32px!important;height:32px!important;font-size:14px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnHubTaskPicker{gap:8px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnTaskCard{min-height:56px!important;font-size:14px!important;padding:6px 4px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnTaskCard span{font-size:18px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnBtn{min-height:38px!important;font-size:14px!important;padding:6px 12px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel select,#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel input[type=text],#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel input[type=number],#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel input[type=date],#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel textarea{font-size:14px!important;min-height:36px!important;padding:5px 9px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel input[type=checkbox],#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel input[type=radio]{width:18px!important;height:18px!important;min-height:0!important;flex:0 0 auto!important;margin:0 0 0 6px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnStatus{font-size:13px!important;max-height:120px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnPreview{font-size:13px!important;max-height:160px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] #stnHubOpen{font-size:15px!important;padding:8px 16px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnHubAttachGenRow select,#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel .stnHubAttachGenRow .stnBtn{font-size:14px!important}
+
+
+/* 2.8.152: attachments is a normal task button. Its two choices (Gemini / upload) show only when it is the open task. */
+#stnNoorHub#stnNoorHub #stnHubAttachGenRow[hidden]{display:none!important}
+#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAttachGenRow{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;align-items:stretch!important}
+#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAttachGenRow select{grid-column:1/-1;max-width:100%!important}
+#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubGenerate,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubImport,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubCountArea,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubTopicRow{display:none!important}
+#stnNoorHub#stnNoorHub[data-device=mobile] .stnHubPanel input[type=checkbox]{width:16px!important;height:16px!important;min-height:0!important;flex:0 0 auto!important}
+
+
+/* 2.8.155 approved mock6 redesign: pinned class dock, 3D raised buttons, illustration task cards */
+#stnNoorHub#stnNoorHub .stnHeadTitle{display:flex!important;align-items:center;gap:7px;min-width:0}
+#stnNoorHub#stnNoorHub .stnHeadFort{width:24px;height:24px;flex:none}
+#stnNoorHub#stnNoorHub .stnHeadButtons button{background:#ffffff1f!important;border:1px solid #ffffff30!important;border-bottom:3px solid #0000002a!important;box-shadow:0 2px 2px #0000001f!important;border-radius:8px!important;font-size:15px!important;font-weight:800!important;color:#fff!important;min-width:28px!important;min-height:28px!important;padding:0 6px!important}
+#stnNoorHub#stnNoorHub #stnHubClassDock{margin:2px 2px 6px}
+#stnNoorHub#stnNoorHub #stnHubClassDock[hidden]{display:none!important}
+#stnNoorHub#stnNoorHub #stnHubClassDock label{font-size:11px!important;font-weight:700!important;margin:0 0 3px!important;color:#214b3e}
+#stnNoorHub#stnNoorHub #stnHubClassDock select{min-height:38px!important}
+#stnNoorHub#stnNoorHub .stnHubMinimized .stnHubTaskPicker{display:grid!important}
+#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard{background:linear-gradient(#ffffff,#eef4f0)!important;border:1px solid #c9d8cd!important;border-bottom:4px solid #b9ccbf!important;box-shadow:0 3px 5px #082c2024,inset 0 1px 0 #ffffff!important;color:#4a6355!important}
+#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard:active{transform:translateY(2px);border-bottom-width:2px!important}
+#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard.active{background:linear-gradient(#0f8f6b,#076047)!important;border:1px solid #05503c!important;border-bottom:4px solid #033a2a!important;color:#ffffff!important;box-shadow:0 4px 7px #082c2038,inset 0 1px 0 #ffffff30!important;outline:none!important}
+#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard img{width:34px;height:34px;border-radius:8px;box-shadow:0 1px 2px #082c2026;background:#fff;pointer-events:none}
+#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskAttachment{background:linear-gradient(#ffffff,#eef4f0)!important;color:#4a6355!important}
+#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskResume{background:#fff5e9!important;color:#87551c!important}
+#stnNoorHub#stnNoorHub .stnBtn{background:linear-gradient(#0f8f6b,#076047)!important;border:1px solid #05503c!important;border-bottom:4px solid #033a2a!important;box-shadow:0 4px 7px #082c2038,inset 0 1px 0 #ffffff30!important;color:#ffffff!important}
+#stnNoorHub#stnNoorHub .stnBtn:active{transform:translateY(2px);border-bottom-width:2px!important}
+#stnNoorHub#stnNoorHub .stnBtn.outline{background:linear-gradient(#ffffff,#eef4f0)!important;border:1px solid #b9ccbf!important;border-bottom:4px solid #9dbfa9!important;box-shadow:0 3px 5px #082c2024,inset 0 1px 0 #ffffff!important;color:#075b49!important}
+#stnNoorHub#stnNoorHub .stnBtn:disabled{opacity:.48!important;transform:none!important}
+@media(max-width:520px){#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard img{width:28px;height:28px}}
+
+/* 2.8.156: floating button — bigger raised 3D pill with the school mark (approved design), gold glow while working. */
+#stnNoorHub#stnNoorHub #stnHubOpen{display:flex!important;align-items:center!important;gap:9px!important;padding:9px 20px 9px 12px!important;font-size:16.5px!important;font-weight:800!important;color:#fff!important;background:linear-gradient(#10956f,#076047)!important;border:1px solid #05503c!important;border-bottom:5px solid #033a2a!important;border-radius:30px!important;box-shadow:0 6px 10px #082c2040,inset 0 1px 0 #ffffff35!important;min-height:0!important}
+#stnNoorHub#stnNoorHub #stnHubOpen:active{transform:translateY(2px)!important;border-bottom-width:2px!important}
+#stnNoorHub#stnNoorHub #stnHubOpen .stnFabChip{background:#fff!important;border-radius:12px!important;padding:4px 6px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 1px 2px #082c2026!important}
+#stnNoorHub#stnNoorHub #stnHubOpen .stnFabChip img{display:block!important;height:30px!important;width:auto!important;border-radius:8px!important}
+#stnNoorHub#stnNoorHub #stnHubOpen .stnFabLabel{line-height:1.15!important}
+#stnNoorHub#stnNoorHub #stnHubOpen .stnFabSub{display:block!important;font-size:10px!important;font-weight:400!important;opacity:.92!important}
+#stnNoorHub#stnNoorHub #stnHubOpen .stnFabSub[hidden]{display:none!important}
+#stnNoorHub#stnNoorHub #stnHubOpen.stnFabWork{box-shadow:0 6px 10px #082c2040,inset 0 1px 0 #ffffff35,0 0 0 3px #ffd98a77,0 0 16px #ffd98aaa!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] #stnHubOpen{font-size:17px!important;padding:10px 22px 10px 13px!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] #stnHubOpen .stnFabChip img{height:32px!important}
+
+/* 2.9.1: recovery buttons belong to one task and show only while that task is selected */
+#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubAttachmentCancel,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubAttachmentResume,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubActivityResumeQuestions,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubActivityResumeDate,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubBatchRetry,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubActivityPause,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubExamResume,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubPrepPostActions,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubStopCurriculum{display:none!important}
+#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubScormResume,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubScormCancel,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubScormDiagnose,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubScormTestModal,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubActivityResumeQuestions,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubActivityResumeDate,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubBatchRetry,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubActivityPause,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubExamResume,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubPrepPostActions,#stnNoorHub#stnNoorHub[data-task=attachments] #stnHubAdvanced #stnHubStopCurriculum{display:none!important}
+#stnNoorHub#stnNoorHub[data-task=activities] #stnHubAdvanced #stnHubScormResume,#stnNoorHub#stnNoorHub[data-task=activities] #stnHubAdvanced #stnHubScormCancel,#stnNoorHub#stnNoorHub[data-task=activities] #stnHubAdvanced #stnHubScormDiagnose,#stnNoorHub#stnNoorHub[data-task=activities] #stnHubAdvanced #stnHubScormTestModal,#stnNoorHub#stnNoorHub[data-task=activities] #stnHubAdvanced #stnHubAttachmentCancel,#stnNoorHub#stnNoorHub[data-task=activities] #stnHubAdvanced #stnHubAttachmentResume,#stnNoorHub#stnNoorHub[data-task=activities] #stnHubAdvanced #stnHubExamResume,#stnNoorHub#stnNoorHub[data-task=activities] #stnHubAdvanced #stnHubPrepPostActions,#stnNoorHub#stnNoorHub[data-task=activities] #stnHubAdvanced #stnHubStopCurriculum{display:none!important}
+#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubScormResume,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubScormCancel,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubScormDiagnose,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubScormTestModal,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubAttachmentCancel,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubAttachmentResume,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubActivityResumeQuestions,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubActivityResumeDate,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubBatchRetry,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubActivityPause,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubPrepPostActions,#stnNoorHub#stnNoorHub[data-task=exam] #stnHubAdvanced #stnHubStopCurriculum{display:none!important}
+#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubScormResume,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubScormCancel,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubScormDiagnose,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubScormTestModal,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubAttachmentCancel,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubAttachmentResume,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubActivityResumeQuestions,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubActivityResumeDate,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubBatchRetry,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubActivityPause,#stnNoorHub#stnNoorHub[data-task=preparation] #stnHubAdvanced #stnHubExamResume{display:none!important}
+
+/* 2.9.2: lesson (scorm) view keeps only Stop and Import in the advanced list */
+#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubScormResume,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubScormCancel,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubScormDiagnose,#stnNoorHub#stnNoorHub[data-task=scorm] #stnHubAdvanced #stnHubScormTestModal{display:none!important}
+
+/* 2.9.2: attachment subject picker */
+#stnNoorHub#stnNoorHub .stnHubAttachTopics{display:grid;gap:5px;margin:6px 0;padding:8px;border:1px solid #d9e5dc;border-radius:11px;background:#f5faf6}
+#stnNoorHub#stnNoorHub .stnHubAttachTopics[hidden]{display:none!important}
+#stnNoorHub#stnNoorHub .stnHubAttachTopics label{display:flex;align-items:center;gap:7px;font-size:12px;margin:0}
+#stnNoorHub#stnNoorHub .stnHubAttachTopics input[type=checkbox]{width:18px;height:18px;min-height:0;margin:0}
+#stnNoorHub#stnNoorHub .stnHubAttachTopics input[type=text]{width:100%;min-height:38px;font-size:12px;box-sizing:border-box}
+
+/* 2.8.161 compact panel: expanded task = full content height, no inner scroll; scroll only if taller than 90% of the screen */
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubPanel:not(.stnCollapsed){max-height:none!important;overflow:visible!important;width:min(380px,calc(100vw - 12px))!important}
+#stnNoorHub#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel:not(.stnCollapsed){width:min(480px,calc(100vw - 32px))!important;max-height:none!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubPanel.stnTall:not(.stnCollapsed){max-height:90dvh!important;overflow-y:auto!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubPanel:not(.stnCollapsed) .stnStatus{max-height:none!important;overflow:visible!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubPanel.stnCollapsed{width:min(340px,calc(100vw - 12px))!important}
+
+/* 2.8.162: English mode flips the whole panel to left-to-right (the fixed direction:rtl on the root ignored the dir attribute) */
+#stnNoorHub#stnNoorHub[dir="ltr"],#stnNoorHub#stnNoorHub[dir="ltr"] .stnHubPanel{direction:ltr!important}
+#stnNoorHub#stnNoorHub[dir="ltr"] .stnHubPanel label,#stnNoorHub#stnNoorHub[dir="ltr"] .stnHubPanel p,#stnNoorHub#stnNoorHub[dir="ltr"] .stnHubPanel summary{text-align:left}
+/* 2.8.162: interactive lesson picker */
+#stnNoorHub#stnNoorHub .stnScormPick select,#stnNoorHub#stnNoorHub .stnScormPick input[type=text]{width:100%;min-height:38px;font-size:12px;box-sizing:border-box}
+#stnNoorHub#stnNoorHub .stnScormPick [data-g]{display:grid;gap:5px}
+#stnNoorHub#stnNoorHub .stnScormPick [data-g] label{display:flex!important;align-items:center!important;gap:7px!important;font-size:12px!important;margin:0!important;padding:2px 0!important;min-height:26px!important;white-space:normal!important;width:auto!important}
+#stnNoorHub#stnNoorHub .stnScormPick [data-g] input[type=checkbox]{appearance:auto!important;-webkit-appearance:auto!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;margin:0!important;padding:0!important;flex:0 0 auto!important;accent-color:#087354!important}
+
+/* 2.8.165: compact two-column picker, class selector always above the content */
+#stnNoorHub#stnNoorHub .stnScormPick{gap:4px!important;padding:6px!important}
+#stnNoorHub#stnNoorHub .stnScormPick .stnNote{font-size:10.5px!important;margin:2px 0 0!important;line-height:1.3!important}
+#stnNoorHub#stnNoorHub .stnScormPick [data-g]{grid-template-columns:1fr 1fr!important;gap:1px 8px!important}
+#stnNoorHub#stnNoorHub .stnScormPick [data-g] label{font-size:11px!important;min-height:24px!important;gap:5px!important;padding:1px 0!important}
+#stnNoorHub#stnNoorHub .stnScormPick [data-g] input[type=checkbox]{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important}
+#stnNoorHub#stnNoorHub .stnScormPick select,#stnNoorHub#stnNoorHub .stnScormPick input[type=text]{min-height:32px!important;font-size:11px!important;padding:2px 8px!important}
+#stnNoorHub#stnNoorHub .stnScormPick input[type=text][hidden]{display:none!important}
+#stnNoorHub#stnNoorHub .stnScormPick,#stnNoorHub#stnNoorHub .stnScormPick *{position:relative;z-index:0}
+#stnNoorHub#stnNoorHub .stnHubPanel:not(.stnCollapsed) .stnSelectionDock{z-index:60!important;isolation:isolate!important;background:#fff!important;transform:translateZ(0)!important;box-shadow:0 3px 6px -4px rgba(0,0,0,.25)!important}
+
+/* 2.8.166: three-column SCORM picker, exam card, modern buttons (same palette), phone fit */
+#stnNoorHub#stnNoorHub#stnNoorHub .stnPickCols{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;align-items:start!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnPickCol{min-width:0!important;background:#f6faf7;border:1px solid #d3e3d9;border-radius:12px;padding:6px 7px!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnPickCol .stnNote{font-weight:700!important;color:#075b49!important;font-size:11px!important;margin:0 0 3px!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnPickCol [data-g]{grid-template-columns:1fr!important;gap:2px!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnPickCol [data-g] label{font-size:11px!important;line-height:1.25!important;min-height:26px!important;overflow-wrap:anywhere}
+@media(max-width:520px){#stnNoorHub#stnNoorHub#stnNoorHub .stnPickCols{gap:4px!important}#stnNoorHub#stnNoorHub#stnNoorHub .stnPickCol{padding:4px!important}#stnNoorHub#stnNoorHub#stnNoorHub .stnPickCol [data-g] label{font-size:10px!important;gap:3px!important}}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubTaskPicker{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:520px){#stnNoorHub#stnNoorHub#stnNoorHub .stnHubTaskPicker{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard{min-height:48px!important;padding:4px 1px!important;font-size:9px!important;gap:2px!important;border-radius:10px!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard img{width:24px!important;height:24px!important}}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnBtn{border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#12987246 -40%,#0f8f6b 0,#076047 100%)!important;background:linear-gradient(135deg,#119a74,#076047)!important;box-shadow:0 3px 10px #08604733,inset 0 1px 0 #ffffff40!important;transition:transform .12s,box-shadow .12s,filter .12s!important;letter-spacing:.1px}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnBtn:hover{filter:brightness(1.06);box-shadow:0 5px 14px #08604747,inset 0 1px 0 #ffffff40!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnBtn:active{transform:scale(.97)!important;box-shadow:0 1px 4px #08604744!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnBtn.outline{background:#fff!important;color:#075b49!important;border:1.5px solid #9fc7b6!important;box-shadow:0 2px 6px #08604718!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard{border:1px solid #d0e0d6!important;border-radius:14px!important;background:#fff!important;box-shadow:0 2px 8px #0860471f!important;transition:transform .12s,box-shadow .12s!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard:active{transform:scale(.96)!important}
+#stnNoorHub#stnNoorHub#stnNoorHub .stnHubTaskPicker .stnTaskCard.active{background:linear-gradient(135deg,#119a74,#076047)!important;border:1px solid #05503c!important;color:#fff!important;box-shadow:0 4px 12px #08604755!important}
+/* phone: whole panel scrolls inside the viewport instead of overflowing */
+@media(max-width:520px){#stnNoorHub#stnNoorHub#stnNoorHub .stnHubPanel{max-height:calc(100dvh - 16px)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ #stnNoorHub#stnNoorHub#stnNoorHub{max-width:calc(100vw - 12px)!important}
+ #stnNoorHub#stnNoorHub#stnNoorHub input,#stnNoorHub#stnNoorHub#stnNoorHub select{max-width:100%!important;box-sizing:border-box}}
+#stnNoorHub .stnExamRandom{display:flex;align-items:center;gap:6px;margin-top:22px}
+
+#stnNoorHub .stnHubAllMore{margin:4px 0;border:1px solid #dce9df;border-radius:8px;padding:4px 8px;background:#fbfdfc}
+#stnNoorHub .stnHubAllMore summary{cursor:pointer;font-size:11px;font-weight:600;color:#087354}
+#stnNoorHub .stnHubAllMore[open] summary{margin-bottom:4px}
+#stnNoorHub #stnHubAllGo{width:100%;margin:6px 0}
+#stnNoorHub #stnHubAllState{font-weight:600}
+/* 2.8.197: minimal all-tasks card on the page */
+#stnNoorHub .stnAllGoBtn{width:100%;font-size:14px;padding:10px;margin:4px 0}
+#stnNoorHub .stnAllMoreLine{margin:2px 0 6px;text-align:center}
+#stnNoorHub .stnLinkBtn{background:none;border:0;color:#087354;text-decoration:underline;cursor:pointer;font-size:11px;padding:2px}
+
+/* 2.8.200: generate-all flow lives in the panel. Taller view, phone-safe width. */
+#stnNoorHub .stnHubPanel{max-height:92dvh!important;width:min(460px,calc(100vw - 14px))!important}
+#stnNoorHub .gaFlow{display:block}
+#stnNoorHub .gaSec{margin:12px 0 4px;color:#14532d;font-size:14px}
+#stnNoorHub .gaChips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+#stnNoorHub .gaChip{display:inline-flex;align-items:center;gap:5px;background:#e6f2ea;border:1px solid #9cc7ad;border-radius:999px;padding:3px 9px;font-size:12px;color:#14532d;max-width:100%}
+#stnNoorHub .gaChip button{border:0;background:none;color:#a11;font-size:15px;cursor:pointer;padding:0 2px;line-height:1}
+#stnNoorHub .gaTree{background:#fff;border:1px solid #d5dde3;border-radius:10px;padding:4px 6px;max-height:min(280px,38dvh);overflow:auto}
+#stnNoorHub .gaTree details{margin:1px 0}
+#stnNoorHub .gaTree details details{margin-inline-start:12px}
+#stnNoorHub .gaTree summary{cursor:pointer;padding:6px 2px;font-size:13px}
+#stnNoorHub .gaTree>details>summary{font-weight:700;color:#14532d}
+#stnNoorHub .gaLesson{display:flex;align-items:center;gap:6px;margin-inline-start:10px;padding:3px 2px;border-bottom:1px dashed #e5ebe8;font-size:12px}
+#stnNoorHub .gaLesson label{flex:1;display:flex;align-items:center;gap:6px;margin:0;min-width:0}
+#stnNoorHub .gaLesson input[type=checkbox]{width:18px;height:18px;accent-color:#14532d;flex:none}
+#stnNoorHub .gaLesson select{width:auto;padding:2px;font-size:12px;flex:none}
+#stnNoorHub .gaBtns{display:flex;gap:6px;margin:6px 0}
+#stnNoorHub .gaBtns .stnBtn{flex:1;padding:7px 4px}
+#stnNoorHub .gaDates{display:flex;gap:8px;flex-wrap:wrap}
+#stnNoorHub .gaDates label{flex:1 1 130px;font-size:12px}
+#stnNoorHub .gaDates input{width:100%}
+#stnNoorHub .gaDefault{display:flex;gap:6px;align-items:flex-start;background:#f4f8f6;border:1px solid #cfe2d6;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:600;margin:4px 0}
+#stnNoorHub .gaTask{background:#fff;border:1px solid #d5dde3;border-radius:10px;padding:6px 8px;margin:5px 0}
+#stnNoorHub .gaExtra{border-style:dashed}
+#stnNoorHub .gaHead{display:flex;align-items:center;gap:6px}
+#stnNoorHub .gaTick{flex:1;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin:0}
+#stnNoorHub .gaTick input{width:18px;height:18px;accent-color:#14532d}
+#stnNoorHub .gaPts{font-size:11px;color:#14532d;background:#eef6f1;border-radius:6px;padding:2px 6px}
+#stnNoorHub .gaPts:empty{display:none}
+#stnNoorHub .gaGear{border:1px solid #c6daca;background:#fff;border-radius:8px;width:34px;height:30px;font-size:15px;cursor:pointer}
+#stnNoorHub .gaGear.on{background:#14532d;color:#fff}
+#stnNoorHub .gaOpts{margin-top:6px;border-top:1px dashed #dde6e0;padding-top:6px;font-size:12px}
+#stnNoorHub .gaOpts[hidden]{display:none}
+#stnNoorHub .gaOpts label{display:block;margin:3px 0}
+#stnNoorHub .gaOpts input[type=number],#stnNoorHub .gaOpts select{width:100%;padding:4px}
+#stnNoorHub .gaConfirm{font-size:12px;line-height:1.7;background:#fff;border:1px solid #d5dde3;border-radius:8px;padding:7px;margin:6px 0}
+#stnNoorHub .gaConfirm.pending{background:#fff7e0;border-color:#e6c36a}
+#stnNoorHub .gaPoints{background:#eef6f1;border:1px solid #bcd9c8;border-radius:8px;padding:7px 9px;font-size:13px;margin:6px 0}
+#stnNoorHub .gaPoints.over{background:#fdeceb;border-color:#e5a39e;color:#a11}
+#stnNoorHub .gaErr{color:#a11}
+#stnNoorHub .gaGoBar{position:sticky;bottom:-14px;background:linear-gradient(#fff0,#fff 30%);padding:8px 0 4px;margin-top:6px}
+#stnNoorHub .gaGoBar .stnAllGoBtn{width:100%;font-size:17px;padding:12px}
+#stnNoorHub .stnSingle{margin:10px 0;border-top:1px solid #dde6e0;padding-top:6px}
+#stnNoorHub .stnSingle>summary{cursor:pointer;color:#14532d;font-size:13px;padding:6px 0}
+#stnNoorHub .gaLesson{display:flex!important;flex-wrap:nowrap!important;align-items:center}
+#stnNoorHub .gaLesson label{display:flex!important;flex:1 1 auto!important;min-width:0;width:auto!important;align-items:center;gap:6px}
+#stnNoorHub .gaLesson label span{flex:1 1 auto;min-width:0;white-space:normal;line-height:1.4}
+#stnNoorHub .gaLesson input[type=checkbox]{width:20px!important;height:20px!important;min-width:20px;flex:none;margin:0}
+#stnNoorHub .gaLesson select{width:84px!important;max-width:84px;flex:none;padding:2px!important;margin:0}
+#stnNoorHub .gaTick input[type=checkbox],#stnNoorHub .gaDefault input[type=checkbox]{width:20px!important;height:20px!important;min-width:20px;flex:none;margin:0}
+#stnNoorHub .gaOpts input[type=checkbox],#stnNoorHub .gaOpts input[type=radio]{width:auto!important;margin-inline-end:6px}
+/* 2.8.201 tree look */
+#stnNoorHub .gaTree{max-height:46dvh}
+#stnNoorHub .gaTree summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 6px;font-weight:700}
+#stnNoorHub .gaTree summary::-webkit-details-marker{display:none}
+#stnNoorHub .gaTree summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border:solid #444;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;flex:none}
+#stnNoorHub .gaTree details[open]>summary::after{transform:rotate(-135deg)}
+#stnNoorHub .gaTree .gaCls>summary{font-size:1.05em}
+#stnNoorHub .gaTree .gaUnit{margin-inline-start:14px}
+#stnNoorHub .gaTree .gaLesson{margin-inline-start:14px;display:block!important}
+#stnNoorHub .gaTree .gaLesson>summary{font-weight:600}
+#stnNoorHub .gaLsT{flex:1;min-width:0}
+#stnNoorHub .gaLsChip,#stnNoorHub .gaSel{background:#d9f2e0;color:#0a7a2f;border-radius:999px;padding:2px 10px;font-size:.85em;font-weight:700}
+#stnNoorHub .gaLesson.gaOn>summary .gaLsT{color:#0a7a2f}
+#stnNoorHub .gaLsBody{padding:2px 8px 10px}
+#stnNoorHub .gaLsLbl{color:#666;font-size:.9em;margin-bottom:6px}
+#stnNoorHub .gaRadios{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:8px}
+#stnNoorHub .gaRad{display:inline-flex!important;align-items:center;gap:6px;min-height:40px;width:auto!important;cursor:pointer}
+#stnNoorHub .gaRad input{width:24px!important;height:24px!important;margin:0;flex:none;accent-color:#111}
+#stnNoorHub .gaLsChip[hidden],#stnNoorHub .gaSel[hidden]{display:none}
+/* 2.8.202 tabs per class, old tile look */
+#stnNoorHub .gaChips,#stnNoorHub #gaChipsEmpty{display:none!important}
+#stnNoorHub .gaTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
+#stnNoorHub .gaTab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border:2px solid color-mix(in srgb,var(--gc) 35%,#fff);background:#fff;color:#1f2d27;border-radius:12px;padding:8px 10px;min-height:54px;cursor:pointer;font:inherit}
+#stnNoorHub .gaTab.on{background:var(--gc);border-color:var(--gc);color:#fff}
+#stnNoorHub .gaTabName{font-weight:800;font-size:14px;line-height:1.3}
+#stnNoorHub .gaTabSel{font-size:11px;opacity:.85}
+#stnNoorHub .gaTab.has:not(.on) .gaTabSel{color:var(--gc);font-weight:700;opacity:1}
+#stnNoorHub .gaTree{max-height:none;border:0;padding:0;overflow:visible;background:transparent}
+#stnNoorHub .gaPane{border:2px solid var(--gc);border-radius:12px;padding:6px;background:color-mix(in srgb,var(--gc) 5%,#fff);max-height:44dvh;overflow:auto}
+#stnNoorHub .gaPane[hidden]{display:none}
+#stnNoorHub .gaTree .gaUnit{margin:6px 0;background:color-mix(in srgb,var(--gc) 16%,#fff);border-radius:10px;padding:0 4px}
+#stnNoorHub .gaTree .gaUnit>summary{color:color-mix(in srgb,var(--gc) 80%,#000)}
+#stnNoorHub .gaTree .gaLesson{margin:4px 2px 6px;background:#fff8e6;border:1px solid #f1d9a0;border-radius:10px;padding:0 4px}
+#stnNoorHub .gaTree .gaLesson>summary{min-height:42px}
+#stnNoorHub .gaTree .gaLesson.gaOn{background:#e7f6ec;border-color:#9fd5b0}
+#stnNoorHub .gaTiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0}
+#stnNoorHub .gaTile{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:3px}
+#stnNoorHub .gaTileBtn{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;width:100%;min-height:78px;padding:16px 2px 6px;border:1px solid #dce6df;border-radius:12px;background:#fff;color:#526e62;font:inherit;font-size:11px;font-weight:800;line-height:1.2;cursor:pointer}
+#stnNoorHub .gaTileBtn img{width:32px;height:32px;object-fit:contain;border-radius:8px}
+#stnNoorHub .gaTileBtn.active{background:#eaf5ef;border:2px solid #168267;color:#075b49}
+#stnNoorHub .gaTileOn{position:absolute;top:3px;inset-inline-start:3px;z-index:2;margin:0;display:block}
+#stnNoorHub .gaTileOn input{width:18px!important;height:18px!important;margin:0;accent-color:#14532d}
+#stnNoorHub .gaTile .gaPts{display:block;text-align:center;white-space:pre-line;font-size:10px;line-height:1.3;min-height:26px;background:#eef6f1;color:#14532d;border-radius:6px;padding:2px}
+#stnNoorHub .gaTile .gaPts:empty{display:block;visibility:hidden}
+#stnNoorHub .gaOptsBox{margin:0 0 8px}
+#stnNoorHub .gaOptsBox .gaOpts{border:1px solid #dce6df;background:#f4faf6;border-radius:12px;padding:10px;margin:0;font-size:13px}
+/* 2.8.203 one compact tree starting from the class */
+#stnNoorHub .gaTree{display:block}
+#stnNoorHub .gaTree summary{min-height:36px;padding:4px 6px;font-size:13px}
+#stnNoorHub .gaTree .gaCls{margin:5px 0;border:1px solid color-mix(in srgb,var(--gc) 45%,#fff);border-radius:10px;background:#fff;padding:0 2px}
+#stnNoorHub .gaTree .gaCls>summary{font-size:14px;font-weight:800;color:var(--gc);min-height:42px}
+#stnNoorHub .gaCls.has{border-color:var(--gc)}
+#stnNoorHub .gaClsT{flex:1;min-width:0}
+#stnNoorHub .gaClsSel{background:color-mix(in srgb,var(--gc) 14%,#fff);color:var(--gc);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+#stnNoorHub .gaClsSel[hidden]{display:none}
+#stnNoorHub .gaTree .gaUnit{margin:3px 4px;padding:0;background:color-mix(in srgb,var(--gc) 9%,#fff);border-radius:8px}
+#stnNoorHub .gaTree .gaUnit>summary{font-size:12.5px;min-height:34px}
+#stnNoorHub .gaTree .gaLesson{margin:3px 4px;padding:0;background:#fffaf0;border:1px solid #f1e2bd;border-radius:8px}
+#stnNoorHub .gaTree .gaLesson>summary{min-height:34px;font-size:12.5px;font-weight:600}
+#stnNoorHub .gaTree .gaLesson.gaOn{background:#eaf7ee;border-color:#a7d8b6}
+#stnNoorHub .gaLsBody{padding:0 8px 6px}
+#stnNoorHub .gaLsLbl{display:none}
+#stnNoorHub .gaRadios{gap:2px 6px;margin-bottom:4px}
+#stnNoorHub .gaRad{min-height:32px;gap:3px;font-size:12px}
+#stnNoorHub .gaRad input{width:20px!important;height:20px!important}
+/* 2.8.204 two views, compact options */
+#stnNoorHub #stnHubFlow[hidden],#stnNoorHub #stnHubSingle[hidden],#stnNoorHub .stnViewBanner[hidden]{display:none!important}
+#stnNoorHub .stnViewSwitch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px;position:sticky;top:0;z-index:5;background:#fffef8;padding:2px 0}
+#stnNoorHub .stnViewSwitch button{min-height:44px;border:2px solid #168267;border-radius:12px;background:#fff;color:#075b49;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+#stnNoorHub .stnViewSwitch button.on{background:#168267;color:#fff}
+#stnNoorHub .stnViewBanner{background:#fff4d6;border:1px solid #e6c36a;border-radius:10px;padding:8px;margin:0 0 8px;font-size:13px}
+#stnNoorHub .stnOldPts{background:#eef6f1;border:1px solid #cfe3d6;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13px;color:#14532d}
+#stnNoorHub .stnOldPts small{font-size:11px;opacity:.85}
+#stnNoorHub .stnSingle{display:block}
+/* class list: two per row, open class takes the full row */
+#stnNoorHub .gaTree{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;align-items:start}
+#stnNoorHub .gaTree .gaCls{margin:0}
+#stnNoorHub .gaTree .gaCls[open]{grid-column:1/-1}
+#stnNoorHub .gaTree .gaCls>summary{flex-wrap:wrap;align-items:flex-start;min-height:48px;gap:2px 6px}
+#stnNoorHub .gaTree .gaCls>summary::after{margin-inline-start:auto}
+#stnNoorHub .gaClsT{flex:1 1 60%}
+#stnNoorHub .gaClsSel{flex:1 1 100%;order:3;background:none;padding:0;border-radius:0;display:flex;flex-direction:column;gap:1px;font-size:10.5px;font-weight:600;color:var(--gc)}
+#stnNoorHub .gaClsSel[hidden]{display:none}
+#stnNoorHub .gaSelLine{display:block;line-height:1.3}
+#stnNoorHub .gaTree #gaTreeMsg,#stnNoorHub .gaTree>p{grid-column:1/-1}
+/* compact option boxes */
+#stnNoorHub .gaOptsBox .gaOpts{padding:8px;font-size:12.5px}
+#stnNoorHub .gaOpts>label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:3px 0}
+#stnNoorHub .gaOpts>label input[type=number],#stnNoorHub .gaOpts>label select{width:auto!important;min-width:90px;max-width:55%;flex:0 0 auto}
+#stnNoorHub .gaOpts>label input[type=number]{width:84px!important;min-width:0}
+#stnNoorHub .gaOpts>label:not(:has(input,select)){display:block;font-weight:700;margin:4px 0 2px}
+#stnNoorHub .gaOpts>div[id]{display:flex;flex-wrap:wrap;gap:5px}
+#stnNoorHub .gaOpts>div[id] label,#stnNoorHub .gaChipOpt{display:inline-flex!important;align-items:center;gap:5px;margin:0!important;padding:5px 9px;border:1px solid #cfe0d6;border-radius:999px;background:#fff;font-size:12px;cursor:pointer}
+#stnNoorHub .gaOpts>div[id] label:has(input:checked),#stnNoorHub .gaChipOpt:has(input:checked){background:#e1f3e8;border-color:#168267;color:#075b49;font-weight:700}
+#stnNoorHub .gaOpts>div[id] input,#stnNoorHub .gaChipOpt input{width:16px!important;height:16px!important;margin:0}
+#stnNoorHub .gaOpts .stnNote{margin:4px 0 0;font-size:11px}
+/* 2.8.206 */
+#stnNoorHub .gaTree{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#stnNoorHub .gaTree .gaCls[open]{grid-column:1/-1}
+#stnNoorHub .gaCls>label{display:block;font-size:12px;margin:6px 6px 2px;color:#444}
+#stnNoorHub .gaCls>select,#stnNoorHub .gaUnitBox select,#stnNoorHub .gaUnitBox input{display:block;width:calc(100% - 12px);margin:0 6px 4px;min-height:38px;font-size:13px;box-sizing:border-box}
+#stnNoorHub .gaCls>button{margin:6px 6px 2px;width:calc(100% - 12px)}
+#stnNoorHub .gaUnitBox{margin:4px 6px;padding:6px;border:1px dashed #9cc7ad;border-radius:8px;background:#f4faf6}
+#stnNoorHub .gaUnitBox[hidden],#stnNoorHub .gaCls>button[hidden]{display:none}
+#stnNoorHub .gaUnitBox button{margin:4px 0}
+#stnNoorHub .gaRow{display:flex;align-items:center;justify-content:space-between;margin:6px;font-size:13px}
+#stnNoorHub .gaStep,#stnNoorHub .stnStep{display:inline-flex;align-items:center;gap:4px}
+#stnNoorHub .gaStep button,#stnNoorHub .stnStep button{width:36px;height:36px;border:1px solid #9cc7ad;background:#fff;border-radius:8px;font-size:20px;line-height:1;cursor:pointer}
+#stnNoorHub .gaStep b,#stnNoorHub .stnStep b{min-width:26px;text-align:center;font-size:16px}
+#stnNoorHub .gaGoBar{z-index:30;background:#fff;border-top:1px solid #dce6df;bottom:0}
+#stnNoorHub #stnHubAllControls{position:sticky;bottom:0;z-index:31;background:#fff;padding:6px 0;margin:0;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #dce6df}
+#stnNoorHub #stnHubAllControls[hidden]{display:none}
+#stnNoorHub #stnHubAllControls .stnBtn{flex:1 1 45%;min-width:0;font-size:13px;padding:10px 6px;white-space:normal}
+#stnNoorHub .gaNote{margin:4px 6px}
+#stnNoorHub .gaChips{display:flex!important}
+#stnNoorHub #gaChipsEmpty{display:none!important}
+#stnNoorHub .gaChips[hidden]{display:none!important}
+#stnNoorHub #stnHubPeriods,#stnNoorHub input[data-step="1"]{display:none!important}
+/* 2.8.206 style G: cascading menus */
+#stnNoorHub .gaTree{display:block!important}
+#stnNoorHub .gaMenu{background:#fff;border:1px solid #9cc7ad;border-radius:8px;padding:3px;margin:3px 0}
+#stnNoorHub .gaR{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 8px;border-radius:6px;cursor:pointer;font-size:13px;box-sizing:border-box}
+#stnNoorHub .gaR.on{background:#eaf7ee}#stnNoorHub .gaR.hi{background:#d6ebdd;font-weight:700}
+#stnNoorHub .gaC{color:var(--gc,#0f766e);font-weight:700;border:1px solid #cfe0d5;margin:3px 0}
+#stnNoorHub .gaT{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stnNoorHub .gaBadge{font-size:11px;color:#0f766e;font-weight:700}
+#stnNoorHub .gaNest{margin:2px 10px;box-shadow:none}
+#stnNoorHub .gaCascade{display:flex;gap:4px;align-items:flex-start}
+#stnNoorHub .gaCascade>.gaMenu{flex:1;min-width:0}
+#stnNoorHub .gaCascade>.gaCs{flex:0 0 28%}
+#stnNoorHub .gaCascade .gaC{border:0;margin:0}
+#stnNoorHub .gaMenu>button{display:block;width:calc(100% - 8px);margin:4px;min-height:34px;border:1px solid #0f766e;color:#0f766e;background:#fff;border-radius:8px;cursor:pointer;font-size:13px}
+#stnNoorHub .gaMenu .gaUnitBox{margin:4px}
+#stnNoorHub .gaMenu .gaUnitBox input,#stnNoorHub .gaMenu .gaUnitBox select{width:100%;margin:2px 0}
+#stnNoorHub .gaR input[type=checkbox]{width:16px;height:16px;margin:0}
+#stnNoorHub .gaStep{margin-inline-start:auto}
+#stnNoorHub .gaR .gaStep button{width:26px;height:26px;font-size:16px;border-radius:6px}
+#stnNoorHub .gaR .gaStep b{min-width:18px;font-size:13px}
+
+/* 2.8.207: plain stairs tree (no colors), neutral chips */
+#stnNoorHub .gaTree{background:#f3f3f3;border:0;border-radius:10px;padding:6px 8px;max-height:min(340px,46dvh);overflow:auto}
+#stnNoorHub .gaPair{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}
+#stnNoorHub .gaN{display:flex;align-items:center;gap:6px;min-height:34px;padding:2px 2px;cursor:pointer;color:#222;font-size:13px;border-radius:6px;min-width:0}
+#stnNoorHub .gaN:hover,#stnNoorHub .gaN:focus-visible{background:#e8e8e8;outline:0}
+#stnNoorHub .gaL1{font-weight:700}
+#stnNoorHub .gaL2{margin-inline-start:18px;font-weight:700}
+#stnNoorHub .gaL3{margin-inline-start:36px}
+#stnNoorHub .gaA{width:14px;flex:none;color:#444;font-size:11px;text-align:center}
+#stnNoorHub .gaI{flex:none;color:#555;filter:grayscale(1)}
+#stnNoorHub .gaN .gaT{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stnNoorHub .gaBadge{font-size:11px;color:#333;background:#e0e0e0;border-radius:8px;padding:0 6px;font-weight:700}
+#stnNoorHub .gaSess{margin-inline-start:54px;padding:2px 0 6px;color:#444;font-size:12px}
+#stnNoorHub .gaRad{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0}
+#stnNoorHub .gaRad label{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:13px;cursor:pointer}
+#stnNoorHub .gaRad input{width:18px;height:18px;margin:0;accent-color:#222}
+#stnNoorHub .gaSel{display:inline-block;background:#e0e0e0;color:#222;border-radius:10px;padding:1px 8px;font-size:12px}
+#stnNoorHub .gaChip{background:#eee;border-color:#ccc;color:#222}
+#stnNoorHub .gaSec{color:#222}
+
+/* 2.8.209: 3D class boxes (two per row), semester level, hover cascade cards, bigger numbers. Daftar green look. */
+#stnNoorHub .gaTree{background:transparent;padding:2px 0}
+#stnNoorHub .gaPair{gap:8px;margin-bottom:8px}
+#stnNoorHub .gaN.gaL1{justify-content:center;min-height:54px;padding:8px 6px;font-size:15px;border-radius:12px;color:#3d584a;
+ background:linear-gradient(#fff,#eef4f0);border:1px solid #c9d8cd;border-bottom:4px solid #b9ccbf;box-shadow:0 3px 5px #082c2024,inset 0 1px 0 #fff}
+#stnNoorHub .gaN.gaL1:hover{background:linear-gradient(#fff,#e4efe9)}
+#stnNoorHub .gaN.gaL1:active{transform:translateY(2px);border-bottom-width:2px}
+#stnNoorHub .gaN.gaL1[aria-expanded=true],#stnNoorHub .gaN.gaL1.gaHot{color:#fff;background:linear-gradient(#0f8f6b,#076047);border-color:#05503c;border-bottom-color:#033a2a;box-shadow:0 4px 7px #082c2038,inset 0 1px 0 #ffffff30}
+#stnNoorHub .gaN.gaL1 .gaA,#stnNoorHub .gaN.gaL1 .gaI{color:inherit}
+#stnNoorHub .gaN.gaL1 .gaT{flex:none;max-width:100%}
+#stnNoorHub .gaN.gaL1 .gaBadge{background:#ffffffcc;color:#075b49}
+#stnNoorHub .gaDesk .gaN.gaL1 .gaA{display:none}
+#stnNoorHub .gaNum{display:inline-flex;align-items:center;justify-content:center;position:relative;width:38px;height:38px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;
+ color:#3d584a;background:linear-gradient(#fff,#eef4f0);border:1px solid #c9d8cd;border-bottom:4px solid #b9ccbf;box-shadow:0 3px 5px #082c2024,inset 0 1px 0 #fff;margin:0}
+#stnNoorHub .gaNum:hover{background:linear-gradient(#0f8f6b,#076047);color:#fff;border-color:#05503c;border-bottom-color:#033a2a}
+#stnNoorHub .gaNum:active{transform:translateY(2px);border-bottom-width:2px}
+#stnNoorHub .gaNum input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#stnNoorHub .gaRad{gap:8px}
+#stnNoorHub .gaFly .gaCard{position:fixed;box-sizing:border-box;overflow:auto;background:#fffefa;border:1px solid #d8c89c;border-radius:14px;padding:8px;box-shadow:0 10px 30px #082c2050;direction:rtl;font:13px/1.5 Tahoma,Arial,sans-serif;color:#1a3f31}
+#stnNoorHub .gaFly .gaCt{font-weight:800;padding:2px 8px 6px;color:#14352b;font-size:13px}
+#stnNoorHub .gaFly .gaSL{padding:0 8px 4px;color:#555;font-size:12px}
+#stnNoorHub .gaFly .gaFr{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:8px;cursor:pointer;color:#222;font-size:13px;min-height:20px}
+#stnNoorHub .gaFly .gaFr:hover,#stnNoorHub .gaFly .gaFr:focus-visible,#stnNoorHub .gaFly .gaFr.hot{background:#e4efe9;outline:0}
+#stnNoorHub .gaFly .gaFr.hot{font-weight:700}
+#stnNoorHub .gaFly .gaFt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stnNoorHub .gaFly .gaFa{flex:none;color:#444;font-size:11px}
+#stnNoorHub .gaFly .gaCardN .gaRad{padding:4px 6px;flex-wrap:wrap}
+#stnNoorHub .gaFly .gaCardN .gaSel{margin:6px 8px}
+#stnNoorHub .gaL4{margin-inline-start:54px}
+#stnNoorHub .gaSess{margin-inline-start:72px}
+#stnNoorHub .gaFly .gaCardN .gaRad{gap:5px}
+#stnNoorHub .gaFly .gaCardN .gaNum{width:34px;height:34px}
+
+/* 2.8.213 */
+#stnNoorHub .gaFly .gaFt{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.45}
+#stnNoorHub .gaFly .gaFr{align-items:flex-start}
+#stnNoorHub .gaFly .gaCt{white-space:normal;overflow-wrap:anywhere}
+#stnNoorHub .gaFly .gaCardN .gaRad{justify-content:center;gap:8px;padding:8px 4px}
+#stnNoorHub .gaNum{width:46px!important;height:46px!important;font-size:22px!important;line-height:1;color:#14352b}
+#stnNoorHub .gaFly .gaCardN .gaNum{width:46px!important;height:46px!important}
+#stnNoorHub .gaNum span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:22px;font-weight:800;color:#14352b;text-align:center;pointer-events:none}
+#stnNoorHub .gaNum:hover span{color:#fff}
+#stnNoorHub .gaFly .gaCardN .gaSL,#stnNoorHub .gaFly .gaCardN .gaSel{text-align:center}
+#stnNoorHub .gaFly .gaCardN .gaRad{flex-wrap:nowrap;gap:5px;padding:8px 2px}
+#stnNoorHub .gaFly .gaCardN .gaNum{width:37px!important;height:37px!important;flex:none}
+#stnNoorHub .gaFly .gaCardN .gaNum span{font-size:21px}
+
+/* 2.8.214 */
+#stnNoorHub .gaI:empty{display:none}
+#stnNoorHub .gaN.gaKU{font-weight:800;font-size:14px;color:#0b6b52;background:#e6f2ed;border-radius:8px;padding:4px 8px;border-inline-start:4px solid #0f8f6b}
+#stnNoorHub .gaN.gaKL{font-weight:400;font-size:13px;color:#333}
+#stnNoorHub .gaN.gaKU .gaT,#stnNoorHub .gaN.gaKL .gaT{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#stnNoorHub .gaFly .gaCU .gaFt{font-weight:800;color:#0b6b52}
+#stnNoorHub .gaSess{margin-inline-start:0!important;text-align:center}
+#stnNoorHub .gaSess .gaRad{justify-content:center;flex-wrap:nowrap;gap:6px}
+#stnNoorHub .gaSess .gaNum{width:48px!important;height:48px!important;flex:none}
+
+/* 2.8.216 */
+#stnNoorHub#stnNoorHub .gaNum{box-sizing:border-box!important;padding:0!important;line-height:1!important;text-align:center!important}
+#stnNoorHub#stnNoorHub .gaNum span{position:relative!important;top:1.5px!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;line-height:1!important;text-align:center!important;font-variant-numeric:lining-nums!important}
+#stnNoorHub#stnNoorHub[data-device=desktop] .stnHubPanel{width:min(430px,calc(100vw - 32px))!important;max-height:min(595px,calc(100dvh - 90px))!important}
+/* v235: options row, tree, helper bar */
+#stnNoorHub .stnOptRow{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:6px 0}
+#stnNoorHub .stnOptRow>*{flex:1 1 90px;min-width:0}
+#stnNoorHub .stnOptRow label{display:block;font-size:11px;margin-bottom:2px}
+#stnNoorHub .stnOptRow input,#stnNoorHub .stnOptRow select{width:100%}
+#stnNoorHub #stnHubOptRow[hidden],#stnNoorHub #stnOcDate[hidden],#stnNoorHub #stnOcMin[hidden],#stnNoorHub #stnOcLes[hidden],#stnNoorHub #stnHubCountArea[hidden],#stnNoorHub #stnTgClear[hidden],#stnNoorHub #stnHubPlanBox[hidden]{display:none!important}
+#stnNoorHub #stnHubCountArea p{display:none!important}
+#stnNoorHub #stnHubDetails .stnActTypes,#stnNoorHub .stnActTypes{display:flex;flex-wrap:wrap;gap:4px 10px}
+#stnNoorHub .stnTgGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;direction:rtl;margin:6px 0}
+#stnNoorHub .stnTgBox{border:1px solid #c9ddd3;border-radius:10px;background:#f6fbf8;padding:4px;min-height:34px}
+#stnNoorHub .stnTgBox.open{border-color:#086747;background:#e8f5ee}
+#stnNoorHub .stnTgT{display:block;width:100%;border:none;background:transparent;font-weight:700;color:#0d4a35;cursor:pointer;text-align:center;padding:3px 2px;font-size:12px}
+#stnNoorHub .stnTgChips{display:flex;flex-wrap:wrap;gap:3px}
+#stnNoorHub .stnTgChip{flex:0 0 calc(50% - 2px);display:inline-flex;align-items:center;justify-content:space-between;gap:3px;background:#fff;border:1px solid #b6d3c4;border-radius:8px;padding:1px 4px;font-size:11px}
+#stnNoorHub .stnTgX{border:none;background:transparent;color:#c0392b;font-weight:700;cursor:pointer;padding:0 2px;font-size:14px;line-height:1}
+#stnNoorHub .stnTgTree{grid-column:1/3;border:1px solid #086747;border-radius:10px;background:#fff;padding:4px;max-height:260px;overflow:auto}
+#stnNoorHub .stnTgSem{display:block;width:100%;text-align:right;border:none;background:#e8f5ee;color:#0d4a35;font-weight:700;border-radius:7px;padding:4px 8px;margin:2px 0;cursor:pointer}
+#stnNoorHub .stnTgUnit{font-weight:700;color:#086747;margin:5px 4px 1px;font-size:12px}
+#stnNoorHub .stnTgLesson{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:2px 4px;border-top:1px solid #eef5f1}
+#stnNoorHub .stnTgLn{font-size:12px;min-width:0;flex:1}
+#stnNoorHub .stnTgLn small{color:#6a8a7c;font-size:10px}
+#stnNoorHub .stnTgNums{display:flex;gap:2px;direction:rtl;flex:0 0 auto}
+#stnNoorHub .stnTgNums button{width:22px;height:22px;border:1px solid #b6d3c4;background:#fff;border-radius:6px;cursor:pointer;font-size:11px;padding:0}
+#stnNoorHub .stnTgNums button.on{background:#086747;color:#fff;border-color:#086747}
+#stnNoorHub .stnTgMsg{grid-column:1/3;text-align:center;color:#6a8a7c;font-size:12px;padding:6px}
+#stnNoorHub .stnTgClear{display:block;margin:2px 0;border:none;background:transparent;color:#c0392b;cursor:pointer;font-size:12px}
+#stnNoorHub #stnHelperBar #stnHubAssistant[hidden]{display:none!important}
+#stnNoorHub #stnHelperBar{margin-top:8px}
+#stnNoorHub[data-task="preparation"]:not([data-live="1"]) #stnHubClassDock,#stnNoorHub[data-task="preparation"]:not([data-live="1"]) #stnHubClassFields,#stnNoorHub[data-task="preparation"]:not([data-live="1"]) #stnHubGenerate,#stnNoorHub[data-task="preparation"]:not([data-live="1"]) #stnHubMultiLbl,#stnNoorHub[data-task="preparation"]:not([data-live="1"]) #stnHubMultiBox{display:none!important}
+#stnNoorHub[data-task="preparation"][data-live="1"] #stnHubPlanBox{display:none!important}
+#stnNoorHub[data-task="preparation"]:not([data-live="1"]) .stnSelectionDock{display:none!important}
+#stnNoorHub #stnOcDate [hidden],#stnNoorHub .stnOptRow [hidden]{display:none!important}
+#stnNoorHub #stnHubDetails #stnOcDate input[hidden],#stnNoorHub #stnHubDetails #stnOcDate label[hidden]{display:none!important}
+
+/* 2.8.237 */
+#stnNoorHub .stnTgUnit{display:block;width:100%;text-align:right;border:none;background:#f1f8f4;color:#086747;font-weight:700;border-radius:7px;padding:4px 8px;margin:3px 0;cursor:pointer;font-size:12px}
+#stnNoorHub .stnTgUnit.open{background:#e3f1ea}
+#stnNoorHub .stnTgCtl{display:flex;gap:6px;margin:4px 0}
+#stnNoorHub .stnTgCtl .stnBtn{flex:1 1 0;min-height:30px;padding:3px 6px;font-size:12px}
+#stnNoorHub .stnTgCtl .stnBtn.on{background:#086747;color:#fff}
+#stnNoorHub .stnTgSkipBox{display:grid;grid-template-columns:80px 1fr;gap:4px;align-items:start;margin:2px 0 6px}
+#stnNoorHub .stnTgSkipBox[hidden]{display:none!important}
+#stnNoorHub .stnTgSkipBox input{min-height:30px;padding:2px 4px}
+#stnNoorHub .stnTgSkipBox #stnHubSkipPickers{grid-column:1/3;display:flex;flex-wrap:wrap;gap:4px}
+#stnNoorHub .stnPickBox{margin:6px 0}
+#stnNoorHub .stnPickSel{font-size:12px;font-weight:700;color:#086747;padding:2px 4px}
+#stnNoorHub .stnPickSel[hidden]{display:none!important}
+#stnNoorHub .stnTgBox.picked{border-color:#086747}
+#stnNoorHub .stnTgPickRow{cursor:pointer}
+#stnNoorHub .stnTgPickRow.on{background:#d4ecdf}
+#stnNoorHub[data-task="preparation"] #stnPickBox,#stnNoorHub:not([data-task]) #stnPickBox,#stnNoorHub[data-task=""] #stnPickBox{display:none!important}
+#stnNoorHub#stnNoorHub .stnSelectionDock,#stnNoorHub#stnNoorHub #stnHubClassDock{display:none!important}
+#stnNoorHub #stnOcItem[hidden]{display:none!important}
+#stnNoorHub .stnOptRow{align-items:flex-start}
+#stnNoorHub .stnOptRow>*{flex:0 1 92px}
+#stnNoorHub .stnOptRow>#stnOcItem{flex:1 1 130px}
+#stnNoorHub .stnOptRow label{display:block!important;margin:0 0 2px!important;white-space:nowrap}
+#stnNoorHub .stnOptRow input,#stnNoorHub .stnOptRow select{width:100%!important;min-height:32px!important;padding:3px 5px!important;font-size:12px!important}
+#stnNoorHub .stnScormRow>*{flex:0 1 130px}
+#stnNoorHub .stnTgSkipBox input{max-width:90px}
+#stnNoorHub#stnNoorHub #stnHubCountArea{display:block!important}
+#stnNoorHub #stnOcLevel[hidden]{display:none!important}
+#stnNoorHub .stnOptRow>#stnOcLevel{flex:1 1 130px}
+#stnNoorHub .stnOptRow #stnHubCount{max-width:70px}
+#stnNoorHub .stnOptRow>*{flex:0 1 66px}
+#stnNoorHub .stnOptRow>#stnOcItem,#stnNoorHub .stnOptRow>#stnOcLevel{flex:1 1 100px}
+#stnNoorHub .stnOptRow #stnOcDate{flex:0 1 110px}
+#stnNoorHub#stnNoorHub .stnOptRow>*{flex:0 1 56px}
+#stnNoorHub#stnNoorHub .stnOptRow>#stnOcItem,#stnNoorHub#stnNoorHub .stnOptRow>#stnOcLevel{flex:1 1 84px}
+#stnNoorHub .stnOptRow #stnOcItem select,#stnNoorHub .stnOptRow #stnOcLevel select{font-size:11px!important;padding:3px 2px!important}
+#stnNoorHub .stnOptRow label{font-size:10px!important}
+#stnNoorHub#stnNoorHub .stnHubPanel .stnSelectionDock,#stnNoorHub#stnNoorHub .stnHubPanel.stnCollapsed .stnSelectionDock{display:none!important}
+#stnNoorHub#stnNoorHub .stnOptRow>#stnOcItem,#stnNoorHub#stnNoorHub .stnOptRow>#stnOcLevel{flex:1 1 66px}

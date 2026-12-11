@@ -1,0 +1,515 @@
+{
+ "book": "cls8_Science_nashat_p1",
+ "name": "Science Grade 8 Activity Book Part 1",
+ "grade": 8,
+ "subject": "science",
+ "part": 1,
+ "kind": "activity",
+ "pages": 154,
+ "readable": false,
+ "source": "ministry",
+ "note": "Exercise numbers = student-book topic numbers (intro p10). Topic numbers inferred from contents order + title match to index_cls8_Sci_SB_P1.json; heading OCR digits unreliable. p107 unidentified (blank strip). Unit order verified against student book.",
+ "exercises": [
+  {
+   "unit": 1,
+   "topic": 1,
+   "title": "بداية التمثيل الضوئي",
+   "pdfpage": 13
+  },
+  {
+   "unit": 1,
+   "topic": 2,
+   "title": "رسم أوراق النبات",
+   "pdfpage": 15
+  },
+  {
+   "unit": 1,
+   "topic": 3,
+   "title": "الأوراق المبرقشة",
+   "pdfpage": 17
+  },
+  {
+   "unit": 1,
+   "topic": 4,
+   "title": "تأثير ألوان مختلفة من الضوء على معدل التمثيل الضوئي",
+   "pdfpage": 19
+  },
+  {
+   "unit": 1,
+   "topic": 5,
+   "title": "النباتات في الفضاء",
+   "pdfpage": 22
+  },
+  {
+   "unit": 1,
+   "topic": 7,
+   "title": "الأسمدة",
+   "pdfpage": 24
+  },
+  {
+   "unit": 1,
+   "topic": 8,
+   "title": "كيف تؤثر الحرارة على فقدان الماء؟",
+   "pdfpage": 26
+  },
+  {
+   "unit": 2,
+   "topic": 1,
+   "title": "الذرّات",
+   "pdfpage": 30
+  },
+  {
+   "unit": 2,
+   "topic": 3,
+   "title": "الجدول الدوري",
+   "pdfpage": 32
+  },
+  {
+   "unit": 2,
+   "topic": 4,
+   "title": "المزيد حول تركيب الذرة",
+   "pdfpage": 34
+  },
+  {
+   "unit": 2,
+   "topic": 7,
+   "title": "المركبات الكيميائية",
+   "pdfpage": 36
+  },
+  {
+   "unit": 2,
+   "topic": 8,
+   "title": "استعمال الصيغ الكيميائية",
+   "pdfpage": 37
+  },
+  {
+   "unit": 2,
+   "topic": 9,
+   "title": "المخاليط",
+   "pdfpage": 38
+  },
+  {
+   "unit": 2,
+   "topic": 10,
+   "title": "المزيد حول المخاليط",
+   "pdfpage": 39
+  },
+  {
+   "unit": 3,
+   "topic": 2,
+   "title": "الظلال",
+   "pdfpage": 42
+  },
+  {
+   "unit": 3,
+   "topic": 3,
+   "title": "رؤية الانعكاس",
+   "pdfpage": 44
+  },
+  {
+   "unit": 3,
+   "topic": 4,
+   "title": "انكسار الضوء",
+   "pdfpage": 46
+  },
+  {
+   "unit": 3,
+   "topic": 5,
+   "title": "الضوء الملوّن",
+   "pdfpage": 47
+  },
+  {
+   "unit": 4,
+   "topic": 1,
+   "title": "الألياف في الغذاء",
+   "pdfpage": 50
+  },
+  {
+   "unit": 4,
+   "topic": 2,
+   "title": "متطلبات الطاقة",
+   "pdfpage": 52
+  },
+  {
+   "unit": 4,
+   "topic": 4,
+   "title": "وظائف الجهاز الهضمي",
+   "pdfpage": 54
+  },
+  {
+   "unit": 5,
+   "topic": 1,
+   "title": "التغيّرات الفيزيائية والكيميائية",
+   "pdfpage": 55
+  },
+  {
+   "unit": 5,
+   "topic": 4,
+   "title": "التفاعلات مع الأحماض",
+   "pdfpage": 56
+  },
+  {
+   "unit": 5,
+   "topic": 5,
+   "title": "قبل التفاعل وبعده",
+   "pdfpage": 57
+  },
+  {
+   "unit": 5,
+   "topic": 6,
+   "title": "تفسير النتائج غير المتنبأ بها",
+   "pdfpage": 59
+  },
+  {
+   "unit": 5,
+   "topic": 7,
+   "title": "الكشف عن التفاعلات الكيميائية",
+   "pdfpage": 61
+  },
+  {
+   "unit": 5,
+   "topic": 8,
+   "title": "لماذا يصدأ الحديد؟",
+   "pdfpage": 63
+  },
+  {
+   "unit": 6,
+   "topic": 1,
+   "title": "الحركة",
+   "pdfpage": 65
+  },
+  {
+   "unit": 6,
+   "topic": 3,
+   "title": "حساب السرعة",
+   "pdfpage": 67
+  },
+  {
+   "unit": 6,
+   "topic": 4,
+   "title": "أنماط الحركة",
+   "pdfpage": 71
+  },
+  {
+   "unit": 6,
+   "topic": 5,
+   "title": "الرسوم البيانية للمسافة/الزمن",
+   "pdfpage": 75
+  },
+  {
+   "unit": 6,
+   "topic": 6,
+   "title": "عزم القوة",
+   "pdfpage": 78
+  },
+  {
+   "unit": 6,
+   "topic": 7,
+   "title": "القوى المتوازنة",
+   "pdfpage": 80
+  }
+ ],
+ "worksheets": [
+  {
+   "unit": 1,
+   "topic": 1,
+   "sub": null,
+   "title": "تجربة فان هيلمونت",
+   "pdfpage": 84
+  },
+  {
+   "unit": 1,
+   "topic": 2,
+   "sub": "أ",
+   "title": "الخلايا في ورقة نبات",
+   "pdfpage": 85
+  },
+  {
+   "unit": 1,
+   "topic": 2,
+   "sub": "ب",
+   "title": "قياس سمك ورقة النبات",
+   "pdfpage": 86
+  },
+  {
+   "unit": 1,
+   "topic": 2,
+   "sub": "ج",
+   "title": "آثار طلاء الأظافر الشفاف",
+   "pdfpage": 87
+  },
+  {
+   "unit": 1,
+   "topic": 4,
+   "sub": null,
+   "title": "هل تحتاج الأوراق إلى ضوء لصنع النشا؟",
+   "pdfpage": 90
+  },
+  {
+   "unit": 1,
+   "topic": 5,
+   "sub": "أ",
+   "title": "استقصاء معدل التمثيل الضوئي - تقييم ذاتي",
+   "pdfpage": 91
+  },
+  {
+   "unit": 1,
+   "topic": 5,
+   "sub": "ب",
+   "title": "استقصاء تأثير النباتات على تركيز الأكسجين (الكرفس)",
+   "pdfpage": 93
+  },
+  {
+   "unit": 1,
+   "topic": 6,
+   "sub": "أ",
+   "title": "الأنواع المختلفة للأسمدة",
+   "pdfpage": 96
+  },
+  {
+   "unit": 1,
+   "topic": 6,
+   "sub": "ب",
+   "title": "تقييم التعلم للنشاط 1-7",
+   "pdfpage": 98
+  },
+  {
+   "unit": 1,
+   "topic": 8,
+   "sub": null,
+   "title": "حركة الماء عبر النباتات",
+   "pdfpage": 99
+  },
+  {
+   "unit": 2,
+   "topic": 3,
+   "sub": null,
+   "title": "الأسماء والرموز",
+   "pdfpage": 104
+  },
+  {
+   "unit": 2,
+   "topic": 4,
+   "sub": "أ",
+   "title": "مطابقة المصطلحات والحقائق",
+   "pdfpage": 108
+  },
+  {
+   "unit": 2,
+   "topic": 4,
+   "sub": "ب",
+   "title": "التركيب الذري",
+   "pdfpage": 109
+  },
+  {
+   "unit": 2,
+   "topic": 5,
+   "sub": "أ",
+   "title": "ملاحظات على تفاعل المجموعة الأولى (الفلزات) مع الماء",
+   "pdfpage": 110
+  },
+  {
+   "unit": 2,
+   "topic": 5,
+   "sub": "ب",
+   "title": "عناصر المجموعة الأولى",
+   "pdfpage": 112
+  },
+  {
+   "unit": 2,
+   "topic": 6,
+   "sub": null,
+   "title": "عناصر المجموعة السابعة والثامنة",
+   "pdfpage": 113
+  },
+  {
+   "unit": 2,
+   "topic": 8,
+   "sub": "أ",
+   "title": "المركبات والصيغ الكيميائية",
+   "pdfpage": 114
+  },
+  {
+   "unit": 2,
+   "topic": 8,
+   "sub": "ب",
+   "title": "وضع الأرقام في الموضع الصحيح",
+   "pdfpage": 115
+  },
+  {
+   "unit": 2,
+   "topic": 9,
+   "sub": null,
+   "title": "الهواء عبارة عن مخلوط",
+   "pdfpage": 117
+  },
+  {
+   "unit": 2,
+   "topic": 10,
+   "sub": "أ",
+   "title": "ما مكونات السبيكة؟",
+   "pdfpage": 118
+  },
+  {
+   "unit": 2,
+   "topic": 10,
+   "sub": "ب",
+   "title": "ما مكونات الماء؟",
+   "pdfpage": 120
+  },
+  {
+   "unit": 3,
+   "topic": 1,
+   "sub": null,
+   "title": "من أين يأتي الضوء؟ - تقييم التعلم",
+   "pdfpage": 121
+  },
+  {
+   "unit": 3,
+   "topic": 3,
+   "sub": null,
+   "title": "قياس الزوايا",
+   "pdfpage": 123
+  },
+  {
+   "unit": 3,
+   "topic": 4,
+   "sub": null,
+   "title": "انكسار الضوء - تصحيح المفاهيم الخاطئة",
+   "pdfpage": 124
+  },
+  {
+   "unit": 3,
+   "topic": 5,
+   "sub": null,
+   "title": "كل ألوان قوس المطر",
+   "pdfpage": 125
+  },
+  {
+   "unit": 4,
+   "topic": 1,
+   "sub": "أ",
+   "title": "اختبار احتواء الغذاء على البروتينات - إثرائي",
+   "pdfpage": 127
+  },
+  {
+   "unit": 4,
+   "topic": 2,
+   "sub": null,
+   "title": "ماذا أكلت اليوم؟",
+   "pdfpage": 130
+  },
+  {
+   "unit": 4,
+   "topic": 3,
+   "sub": null,
+   "title": "هضم البروتينات",
+   "pdfpage": 132
+  },
+  {
+   "unit": 4,
+   "topic": 4,
+   "sub": "أ",
+   "title": "الجهاز الهضمي",
+   "pdfpage": 133
+  },
+  {
+   "unit": 4,
+   "topic": 4,
+   "sub": "ب",
+   "title": "وظائف أعضاء القناة الهضمية",
+   "pdfpage": 134
+  },
+  {
+   "unit": 4,
+   "topic": 5,
+   "sub": null,
+   "title": "وظائف الأسنان",
+   "pdfpage": 135
+  },
+  {
+   "unit": 5,
+   "topic": 4,
+   "sub": "أ",
+   "title": "تفاعل الماغنيسيوم مع الحمض - تدريب بالكتابة",
+   "pdfpage": 137
+  },
+  {
+   "unit": 5,
+   "topic": 4,
+   "sub": "ب",
+   "title": "تفاعل الماغنيسيوم مع الحمض - نشاط عملي",
+   "pdfpage": 138
+  },
+  {
+   "unit": 5,
+   "topic": 4,
+   "sub": "ج",
+   "title": "تفاعل الماغنيسيوم مع الحمض - تدريب بالرسم",
+   "pdfpage": 139
+  },
+  {
+   "unit": 5,
+   "topic": 6,
+   "sub": "أ",
+   "title": "احتراق الماغنيسيوم في الهواء",
+   "pdfpage": 141
+  },
+  {
+   "unit": 5,
+   "topic": 6,
+   "sub": "ب",
+   "title": "ما مقدار الزيادة في الكتلة؟",
+   "pdfpage": 143
+  },
+  {
+   "unit": 5,
+   "topic": 7,
+   "sub": "أ",
+   "title": "هل حدث تفاعل كيميائي؟",
+   "pdfpage": 144
+  },
+  {
+   "unit": 5,
+   "topic": 7,
+   "sub": "ب",
+   "title": "المعادلات اللفظية",
+   "pdfpage": 145
+  },
+  {
+   "unit": 6,
+   "topic": 1,
+   "sub": null,
+   "title": "سرعة العدّائين",
+   "pdfpage": 146
+  },
+  {
+   "unit": 6,
+   "topic": 4,
+   "sub": null,
+   "title": "النابض الزمني",
+   "pdfpage": 147
+  },
+  {
+   "unit": 6,
+   "topic": 5,
+   "sub": "أ",
+   "title": "الرسم البياني لرحلة سارة",
+   "pdfpage": 148
+  },
+  {
+   "unit": 6,
+   "topic": 4,
+   "sub": "ب",
+   "title": "رحلة سيارة",
+   "pdfpage": 149
+  },
+  {
+   "unit": 6,
+   "topic": 7,
+   "sub": null,
+   "title": "توازن العارضة",
+   "pdfpage": 151
+  }
+ ]
+}

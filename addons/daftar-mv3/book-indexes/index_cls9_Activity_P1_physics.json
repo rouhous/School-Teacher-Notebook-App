@@ -1,0 +1,303 @@
+{
+ "book": "cls9_Activity_P1_physics",
+ "name": "الفيزياء Grade 9 Physics Activity Book Part 1 (Cambridge)",
+ "grade": 9,
+ "subject": "science_phys",
+ "part": 1,
+ "kind": "activity",
+ "pages": 73,
+ "readable": true,
+ "source": "ministry",
+ "note": "READABLE text layer (running headers 'تمرين X-Y' searchable), some pages image-heavy with artwork-only headers (visual check needed). Contents pdf 8-9 (text, RTL-interleaved, doubled layer on pdf 9). UNUSUAL NEGATIVE OFFSET: printed = pdf + 4 (pdfpage = printed - 4), because the printed page count includes 4 front-matter pages absent from this PDF; confirmed at 8 visual points (15->11, 37->33, 39->35, 47->43, 32->28, 53->49, 61->57, 70->66) plus ~20 text header points. Contents typo resolved: ٤-٢ printed 24 (not 25). 29 exercises, 6 worksheets, 10 units mirroring cls9_Student_P1_physics. Exercises ١-٧ and ٢-٧ share pdf 46. Labels (ex#)-(unit#).",
+ "units": [
+  {
+   "unit": 1,
+   "title": "الطول والزمن"
+  },
+  {
+   "unit": 2,
+   "title": "الحركة"
+  },
+  {
+   "unit": 3,
+   "title": "الكتلة والوزن"
+  },
+  {
+   "unit": 4,
+   "title": "الكثافة"
+  },
+  {
+   "unit": 5,
+   "title": "نموذج الحركة الجزيئية البسيطة للمادة"
+  },
+  {
+   "unit": 6,
+   "title": "المادة والخصائص الحرارية"
+  },
+  {
+   "unit": 7,
+   "title": "قياس درجة الحرارة"
+  },
+  {
+   "unit": 8,
+   "title": "الطاقة"
+  },
+  {
+   "unit": 9,
+   "title": "انتقال الطاقة: التوصيل والحمل الحراري والإشعاع"
+  },
+  {
+   "unit": 10,
+   "title": "التطبيقات والآثار المترتبة على نقل الطاقة الحرارية"
+  }
+ ],
+ "exercises": [
+  {
+   "unit": 1,
+   "topic": 1,
+   "label": "١-١",
+   "title": "نظام الوحدات SI",
+   "pdfpage": 11
+  },
+  {
+   "unit": 1,
+   "topic": 2,
+   "label": "٢-١",
+   "title": "القياسات الدقيقة",
+   "pdfpage": 12
+  },
+  {
+   "unit": 1,
+   "topic": 3,
+   "label": "٣-١",
+   "title": "اختبار ساعة جسمك",
+   "pdfpage": 13
+  },
+  {
+   "unit": 2,
+   "topic": 1,
+   "label": "١-٢",
+   "title": "قياس السرعة",
+   "pdfpage": 16
+  },
+  {
+   "unit": 2,
+   "topic": 2,
+   "label": "٢-٢",
+   "title": "حساب السرعة",
+   "pdfpage": 18
+  },
+  {
+   "unit": 2,
+   "topic": 3,
+   "label": "٣-٢",
+   "title": "المزيد من حسابات السرعة",
+   "pdfpage": 19
+  },
+  {
+   "unit": 2,
+   "topic": 4,
+   "label": "٤-٢",
+   "title": "التمثيل البياني (المسافة/الزمن)",
+   "pdfpage": 20
+  },
+  {
+   "unit": 2,
+   "topic": 5,
+   "label": "٥-٢",
+   "title": "التسارع",
+   "pdfpage": 24
+  },
+  {
+   "unit": 2,
+   "topic": 6,
+   "label": "٦-٢",
+   "title": "التمثيل البياني (السرعة/الزمن)",
+   "pdfpage": 25
+  },
+  {
+   "unit": 3,
+   "topic": 1,
+   "label": "١-٣",
+   "title": "الوزن والكتلة والجاذبية",
+   "pdfpage": 33
+  },
+  {
+   "unit": 4,
+   "topic": 1,
+   "label": "١-٤",
+   "title": "بيانات الكثافة",
+   "pdfpage": 35
+  },
+  {
+   "unit": 5,
+   "topic": 1,
+   "label": "١-٥",
+   "title": "حالات المادة",
+   "pdfpage": 38
+  },
+  {
+   "unit": 5,
+   "topic": 2,
+   "label": "٢-٥",
+   "title": "نموذج الحركة الجزيئية البسيطة للمادة",
+   "pdfpage": 39
+  },
+  {
+   "unit": 5,
+   "topic": 3,
+   "label": "٣-٥",
+   "title": "الحركة البراونية",
+   "pdfpage": 40
+  },
+  {
+   "unit": 5,
+   "topic": 4,
+   "label": "٤-٥",
+   "title": "فهم المواد الغازية",
+   "pdfpage": 41
+  },
+  {
+   "unit": 6,
+   "topic": 1,
+   "label": "١-٦",
+   "title": "التمدد الحراري",
+   "pdfpage": 43
+  },
+  {
+   "unit": 7,
+   "topic": 1,
+   "label": "١-٧",
+   "title": "ميزان الحرارة الزجاجي المعبأ بسائل",
+   "pdfpage": 46
+  },
+  {
+   "unit": 7,
+   "topic": 2,
+   "label": "٢-٧",
+   "title": "موازين الحرارة في التطبيق العملي",
+   "pdfpage": 46
+  },
+  {
+   "unit": 7,
+   "topic": 3,
+   "label": "٣-٧",
+   "title": "معايرة ميزان حرارة",
+   "pdfpage": 47
+  },
+  {
+   "unit": 8,
+   "topic": 1,
+   "label": "١-٨",
+   "title": "التعرف إلى تغيرات الطاقة",
+   "pdfpage": 52
+  },
+  {
+   "unit": 8,
+   "topic": 2,
+   "label": "٢-٨",
+   "title": "حسابات الطاقة",
+   "pdfpage": 53
+  },
+  {
+   "unit": 8,
+   "topic": 3,
+   "label": "٣-٨",
+   "title": "قوى ناقلة للطاقة",
+   "pdfpage": 55
+  },
+  {
+   "unit": 8,
+   "topic": 4,
+   "label": "٤-٨",
+   "title": "القدرة",
+   "pdfpage": 56
+  },
+  {
+   "unit": 9,
+   "topic": 1,
+   "label": "١-٩",
+   "title": "الموصلات الحرارية الجيدة والموصلات الحرارية الرديئة",
+   "pdfpage": 60
+  },
+  {
+   "unit": 9,
+   "topic": 2,
+   "label": "٢-٩",
+   "title": "تيارات الحمل الحراري",
+   "pdfpage": 61
+  },
+  {
+   "unit": 9,
+   "topic": 3,
+   "label": "٣-٩",
+   "title": "الإشعاع",
+   "pdfpage": 62
+  },
+  {
+   "unit": 9,
+   "topic": 4,
+   "label": "٤-٩",
+   "title": "فقدان الطاقة الحرارية",
+   "pdfpage": 64
+  },
+  {
+   "unit": 10,
+   "topic": 1,
+   "label": "١-١٠",
+   "title": "الزجاج المزدوج",
+   "pdfpage": 68
+  },
+  {
+   "unit": 10,
+   "topic": 2,
+   "label": "٢-١٠",
+   "title": "التسخين والتبريد",
+   "pdfpage": 69
+  }
+ ],
+ "worksheets": [
+  {
+   "unit": 2,
+   "label": "١-٢",
+   "sub": 1,
+   "title": "منحنى التمثيل البياني (السرعة/الزمن)",
+   "pdfpage": 28
+  },
+  {
+   "unit": 2,
+   "label": "٢-٢",
+   "sub": 2,
+   "title": "مسائل عن التسارع",
+   "pdfpage": 30
+  },
+  {
+   "unit": 7,
+   "label": "١-٧",
+   "sub": 1,
+   "title": "فهم موازين الحرارة",
+   "pdfpage": 49
+  },
+  {
+   "unit": 8,
+   "label": "١-٨",
+   "sub": 1,
+   "title": "تغيرات الطاقة",
+   "pdfpage": 57
+  },
+  {
+   "unit": 8,
+   "label": "٢-٨",
+   "sub": 2,
+   "title": "حساب القدرة",
+   "pdfpage": 59
+  },
+  {
+   "unit": 9,
+   "label": "١-٩",
+   "sub": 1,
+   "title": "امتصاص الإشعاع",
+   "pdfpage": 66
+  }
+ ]
+}

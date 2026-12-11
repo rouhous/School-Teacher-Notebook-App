@@ -1,0 +1,180 @@
+{
+ "book": "cls8_Islamic_P1",
+ "name": "التربية الإسلامية Grade 8 Islamic Part 1",
+ "grade": 8,
+ "subject": "islamic",
+ "part": 1,
+ "kind": "student",
+ "pages": 170,
+ "readable": true,
+ "source": "ministry",
+ "note": "Clean text layer. Contents pdf 12-13 with RELIABLE printed page numbers; offset = printed+1, verified by body-text topic checks on 20 of 26 lessons. pdfpage = lesson start region (heading or first body page). FLAGGED: خالد بن الوليد (127-128) and سلمان الفارسي (159-160) heading pages ambiguous by 1 page; نعمة الأمن p133 body check weak. التلاوة والحفظ section starts printed 15 (pdf 16). Unit 4 has no تجويد lesson (tafsir replaces it).",
+ "quran_memorization": {
+  "start_pdfpage": 16,
+  "note": "التلاوة والحفظ"
+ },
+ "lessons": [
+  {
+   "unit": 1,
+   "branch": "علوم القرآن",
+   "title": "أسباب النزول",
+   "pdfpage": 21
+  },
+  {
+   "unit": 1,
+   "branch": "تفسير",
+   "title": "سورة الحج (1-5)",
+   "pdfpage": 27
+  },
+  {
+   "unit": 1,
+   "branch": "حديث شريف",
+   "title": "وصايا نبوية",
+   "pdfpage": 32
+  },
+  {
+   "unit": 1,
+   "branch": "عقيدة",
+   "title": "الله البصير",
+   "pdfpage": 36
+  },
+  {
+   "unit": 1,
+   "branch": "فقه",
+   "title": "من مقاصد الشريعة الإسلامية (حفظ الدين والنفس)",
+   "pdfpage": 42
+  },
+  {
+   "unit": 1,
+   "branch": "سيرة",
+   "title": "غزوة الأحزاب",
+   "pdfpage": 47
+  },
+  {
+   "unit": 1,
+   "branch": "قيم وأخلاق",
+   "title": "الأناة",
+   "pdfpage": 53
+  },
+  {
+   "unit": 2,
+   "branch": "تجويد",
+   "title": "إدغام المتجانسين والمتقاربين",
+   "pdfpage": 59
+  },
+  {
+   "unit": 2,
+   "branch": "تفسير",
+   "title": "سورة الحج (6-10)",
+   "pdfpage": 65
+  },
+  {
+   "unit": 2,
+   "branch": "حديث شريف",
+   "title": "المؤمن القوي",
+   "pdfpage": 71
+  },
+  {
+   "unit": 2,
+   "branch": "عقيدة",
+   "title": "الغلو في الدين",
+   "pdfpage": 77
+  },
+  {
+   "unit": 2,
+   "branch": "فقه",
+   "title": "من مقاصد الشريعة الإسلامية (حفظ العقل والعرض والمال)",
+   "pdfpage": 84
+  },
+  {
+   "unit": 2,
+   "branch": "سيرة",
+   "title": "حصار بني قريظة",
+   "pdfpage": 89
+  },
+  {
+   "unit": 2,
+   "branch": "قيم وأخلاق",
+   "title": "تحمل المسؤولية",
+   "pdfpage": 93
+  },
+  {
+   "unit": 3,
+   "branch": "تجويد",
+   "title": "المد العارض للسكون",
+   "pdfpage": 101
+  },
+  {
+   "unit": 3,
+   "branch": "تفسير",
+   "title": "سورة مريم (1-15)",
+   "pdfpage": 105
+  },
+  {
+   "unit": 3,
+   "branch": "حديث شريف",
+   "title": "اجتناب الغيبة",
+   "pdfpage": 111
+  },
+  {
+   "unit": 3,
+   "branch": "عقيدة",
+   "title": "الله المصور",
+   "pdfpage": 117
+  },
+  {
+   "unit": 3,
+   "branch": "فقه",
+   "title": "الحكم الشرعي التكليفي",
+   "pdfpage": 123
+  },
+  {
+   "unit": 3,
+   "branch": "سيرة",
+   "title": "خالد بن الوليد",
+   "pdfpage": 128
+  },
+  {
+   "unit": 3,
+   "branch": "قيم وأخلاق",
+   "title": "نعمة الأمن",
+   "pdfpage": 133
+  },
+  {
+   "unit": 4,
+   "branch": "تفسير",
+   "title": "سورة العنكبوت (41-44)",
+   "pdfpage": 139
+  },
+  {
+   "unit": 4,
+   "branch": "حديث شريف",
+   "title": "الاعتدال في الطعام والشراب",
+   "pdfpage": 144
+  },
+  {
+   "unit": 4,
+   "branch": "عقيدة",
+   "title": "الله الغني",
+   "pdfpage": 149
+  },
+  {
+   "unit": 4,
+   "branch": "فقه",
+   "title": "العمرة",
+   "pdfpage": 154
+  },
+  {
+   "unit": 4,
+   "branch": "سيرة",
+   "title": "سلمان الفارسي",
+   "pdfpage": 160
+  },
+  {
+   "unit": 4,
+   "branch": "قيم وأخلاق",
+   "title": "احترام الخصوصية",
+   "pdfpage": 165
+  }
+ ]
+}

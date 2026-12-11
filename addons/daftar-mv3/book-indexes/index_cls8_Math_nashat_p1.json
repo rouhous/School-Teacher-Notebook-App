@@ -1,0 +1,82 @@
+{
+ "book": "cls8_Math_nashat_p1",
+ "name": "الرياضيات Grade 8 Math Activity Book Part 1",
+ "grade": 8,
+ "subject": "math",
+ "part": 1,
+ "kind": "activity",
+ "pages": 128,
+ "readable": false,
+ "source": "ministry",
+ "note": "IMAGE-ONLY. NO per-lesson labels in this book: exercises run unit by unit following the student book cls8_Math_talib_p1's 8 units (same unit titles). Unit openers verified by OCR headers (U2 p24, U3 p32, U4 p39, U5 p48, U6 p66, U7 p72, U8 p82); p13 is an overview page listing all units; U1 start p14 inferred (exercise content matches unit 1). Pages 91-128 = أوراق المصادر (unlabeled resource/worksheet sheets). Pair with index_cls8_Math_talib_p1.json for lesson-level mapping.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "الأعداد الصحيحة والقوى والجذور",
+   "start_pdfpage": [
+    1,
+    14
+   ]
+  },
+  {
+   "unit": 2,
+   "title": "القيمة المكانية والترتيب والتقريب",
+   "start_pdfpage": [
+    2,
+    24
+   ]
+  },
+  {
+   "unit": 3,
+   "title": "الشبكات والزوايا",
+   "start_pdfpage": [
+    3,
+    32
+   ]
+  },
+  {
+   "unit": 4,
+   "title": "الكسور",
+   "start_pdfpage": [
+    4,
+    39
+   ]
+  },
+  {
+   "unit": 5,
+   "title": "المعادلات والعبارات الجبرية والصيغ",
+   "start_pdfpage": [
+    5,
+    48
+   ]
+  },
+  {
+   "unit": 6,
+   "title": "المساحة والمحيط والحجم",
+   "start_pdfpage": [
+    6,
+    66
+   ]
+  },
+  {
+   "unit": 7,
+   "title": "الاحتمالات",
+   "start_pdfpage": [
+    7,
+    72
+   ]
+  },
+  {
+   "unit": 8,
+   "title": "النسب المئوية",
+   "start_pdfpage": [
+    8,
+    82
+   ]
+  }
+ ],
+ "resource_sheets": {
+  "start_pdfpage": 91,
+  "note": "أوراق المصادر, unlabeled"
+ }
+}

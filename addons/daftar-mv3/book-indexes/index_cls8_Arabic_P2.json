@@ -1,0 +1,219 @@
+{
+ "book": "cls8_Arabic_P2",
+ "name": "لغتي الجميلة Grade 8 Arabic Part 2",
+ "grade": 8,
+ "subject": "arabic",
+ "part": 2,
+ "kind": "student",
+ "pages": 174,
+ "readable": false,
+ "source": "ministry",
+ "note": "IMAGE-ONLY (ratio 0.01). Mapped by OCR header scan (100dpi tesseract ara --psm 4) over pages 16-174 + 2 visual spot checks (p42 الطين, p88 أدمغتنا والنسيان). Unit openers pdf 17/47/77 (reading), 113/137/155 (writing). FLAGGED approximate: W1 إملاء p130 (between التمييز end 129 and تعبير 131), W2 إملاء p147, W3 نحو2 p164, W3 تعبير2 p169 (before المصادر p170). Reading د3 U3 title أيامنا في القُمُر = Comoros travel text (أدب الرحلات), p96 inferred from content flow between 95 and 102.",
+ "reading": [
+  {
+   "unit": 1,
+   "lesson": "استماع",
+   "sub": null,
+   "title": "من خطاب صاحب الجلالة",
+   "pdfpage": 18
+  },
+  {
+   "unit": 1,
+   "lesson": 1,
+   "sub": null,
+   "title": "يوم على تخوم الربع الخالي",
+   "pdfpage": 20
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "sub": null,
+   "title": "الأسبوع والتحضر البشري",
+   "pdfpage": 28
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "sub": null,
+   "title": "فاتتني صلاة",
+   "pdfpage": 36
+  },
+  {
+   "unit": 1,
+   "lesson": 4,
+   "sub": null,
+   "title": "الطين (إيليا أبو ماضي)",
+   "pdfpage": 42
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "sub": null,
+   "title": "متلازمة خراش والذكاء الاصطناعي",
+   "pdfpage": 48
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "sub": null,
+   "title": "المغامرة الكبرى",
+   "pdfpage": 56
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "sub": null,
+   "title": "حلية الأدب",
+   "pdfpage": 64
+  },
+  {
+   "unit": 2,
+   "lesson": 4,
+   "sub": null,
+   "title": "في ذمة الله",
+   "pdfpage": 70
+  },
+  {
+   "unit": 3,
+   "lesson": "استماع",
+   "sub": null,
+   "title": "كيف فقدنا الطعم الأصيل للماء؟",
+   "pdfpage": 78
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "sub": null,
+   "title": "أخي إبراهيم",
+   "pdfpage": 80
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "sub": null,
+   "title": "أدمغتنا والنسيان",
+   "pdfpage": 88
+  },
+  {
+   "unit": 3,
+   "lesson": 3,
+   "sub": null,
+   "title": "أيامنا في القُمُر",
+   "pdfpage": 96
+  },
+  {
+   "unit": 3,
+   "lesson": 4,
+   "sub": null,
+   "title": "سَلي الرماح العوالي",
+   "pdfpage": 104
+  }
+ ],
+ "writing": [
+  {
+   "unit": 1,
+   "section": "نحو",
+   "lesson": 1,
+   "title": "الحال",
+   "pdfpage": 114
+  },
+  {
+   "unit": 1,
+   "section": "نحو",
+   "lesson": 2,
+   "title": "التمييز",
+   "pdfpage": 124
+  },
+  {
+   "unit": 1,
+   "section": "إملاء",
+   "lesson": null,
+   "title": "الهمزة المتوسطة على الألف والواو",
+   "pdfpage": 130
+  },
+  {
+   "unit": 1,
+   "section": "تعبير",
+   "lesson": 1,
+   "title": "كتابة النص السردي",
+   "pdfpage": 131
+  },
+  {
+   "unit": 1,
+   "section": "تعبير",
+   "lesson": 2,
+   "title": "عرض شفوي لنص سردي",
+   "pdfpage": 135
+  },
+  {
+   "unit": 2,
+   "section": "نحو",
+   "lesson": 1,
+   "title": "تطبيقات على (الحال والتمييز)",
+   "pdfpage": 140
+  },
+  {
+   "unit": 2,
+   "section": "نحو",
+   "lesson": 2,
+   "title": "الأفعال المزيدة",
+   "pdfpage": 141
+  },
+  {
+   "unit": 2,
+   "section": "إملاء",
+   "lesson": null,
+   "title": "الهمزة المتوسطة على الياء والسطر",
+   "pdfpage": 147
+  },
+  {
+   "unit": 2,
+   "section": "تعبير",
+   "lesson": 1,
+   "title": "كتابة سيناريو لفيلم كرتوني هادف",
+   "pdfpage": 149
+  },
+  {
+   "unit": 2,
+   "section": "تعبير",
+   "lesson": 2,
+   "title": "عرض سيناريو",
+   "pdfpage": 154
+  },
+  {
+   "unit": 3,
+   "section": "نحو",
+   "lesson": 1,
+   "title": "الفعل الصحيح والمعتل",
+   "pdfpage": 156
+  },
+  {
+   "unit": 3,
+   "section": "نحو",
+   "lesson": 2,
+   "title": "تطبيقات على (الأفعال المزيدة والفعل الصحيح)",
+   "pdfpage": 164
+  },
+  {
+   "unit": 3,
+   "section": "إملاء",
+   "lesson": null,
+   "title": "الهمزة في آخر الكلمة",
+   "pdfpage": 167
+  },
+  {
+   "unit": 3,
+   "section": "تعبير",
+   "lesson": 1,
+   "title": "كتابة المذكرات",
+   "pdfpage": 168
+  },
+  {
+   "unit": 3,
+   "section": "تعبير",
+   "lesson": 2,
+   "title": "عرض شفوي",
+   "pdfpage": 169
+  }
+ ]
+}

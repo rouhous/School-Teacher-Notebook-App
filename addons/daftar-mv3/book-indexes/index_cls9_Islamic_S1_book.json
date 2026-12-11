@@ -1,0 +1,186 @@
+{
+ "book": "cls9_Islamic_S1_book",
+ "name": "التربية الإسلامية Grade 9 Student Book Semester 1 (ديني منهجي, new edition 1448هـ/2026م)",
+ "grade": 9,
+ "subject": "islamic",
+ "part": 1,
+ "kind": "student",
+ "pages": 144,
+ "readable": false,
+ "source": "ministry",
+ "note": "Mostly image-only: partial text layer in Arabic presentation forms, too sparse for reading. Indexed from rendered pages at 110dpi. Contents printed 13-14 (pdf 15-16). Structure: تلاوة وحفظ section (printed 15) then 4 units of 6 lessons each, every lesson tagged with its domain (علوم القرآن/تفسير/حديث شريف/عقيدة/سيرة/فقه/تجويد/قيم وأخلاق). Offset printed->pdf = +2, confirmed at 3 anchors: المكي والمدني pdf22/printed20, سورة يوسف pdf114/printed112, النزاهة pdf138/printed136.",
+ "units": [
+  {
+   "unit": 0,
+   "title": "التلاوة والحفظ"
+  },
+  {
+   "unit": 1,
+   "title": "الوحدة الأولى"
+  },
+  {
+   "unit": 2,
+   "title": "الوحدة الثانية"
+  },
+  {
+   "unit": 3,
+   "title": "الوحدة الثالثة"
+  },
+  {
+   "unit": 4,
+   "title": "الوحدة الرابعة"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 0,
+   "lesson": 1,
+   "title": "التلاوة والحفظ",
+   "pdfpage": 17
+  },
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "المكي والمدني (علوم القرآن)",
+   "pdfpage": 22
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "سورة آل عمران (١٤-١٧) (تفسير)",
+   "pdfpage": 27
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "الإجمال في طلب الدنيا (حديث شريف)",
+   "pdfpage": 32
+  },
+  {
+   "unit": 1,
+   "lesson": 4,
+   "title": "المعطي المانع (عقيدة)",
+   "pdfpage": 37
+  },
+  {
+   "unit": 1,
+   "lesson": 5,
+   "title": "صلح الحديبية (سيرة)",
+   "pdfpage": 42
+  },
+  {
+   "unit": 1,
+   "lesson": 6,
+   "title": "الأمن النفسي (قيم وأخلاق)",
+   "pdfpage": 48
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "التقاء الساكنين (١) (تجويد)",
+   "pdfpage": 54
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "سورة الإسراء (١٠٥-١١١) (تفسير)",
+   "pdfpage": 58
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "شعب الإيمان (حديث شريف)",
+   "pdfpage": 64
+  },
+  {
+   "unit": 2,
+   "lesson": 4,
+   "title": "دعوة نوح عليه السلام (عقيدة)",
+   "pdfpage": 70
+  },
+  {
+   "unit": 2,
+   "lesson": 5,
+   "title": "من مصادر التشريع الإسلامي (١) (فقه)",
+   "pdfpage": 76
+  },
+  {
+   "unit": 2,
+   "lesson": 6,
+   "title": "سمت أهل عمان (قيم وأخلاق)",
+   "pdfpage": 80
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "التقاء الساكنين (٢) (تجويد)",
+   "pdfpage": 88
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "سورة الحجر (٨٧-٩٩) (تفسير)",
+   "pdfpage": 92
+  },
+  {
+   "unit": 3,
+   "lesson": 3,
+   "title": "أكبر الكبائر (حديث شريف)",
+   "pdfpage": 96
+  },
+  {
+   "unit": 3,
+   "lesson": 4,
+   "title": "من مصادر التشريع الإسلامي (٢) (فقه)",
+   "pdfpage": 101
+  },
+  {
+   "unit": 3,
+   "lesson": 5,
+   "title": "المجلس النبوي (سيرة)",
+   "pdfpage": 104
+  },
+  {
+   "unit": 3,
+   "lesson": 6,
+   "title": "سماحة المؤمن (قيم وأخلاق)",
+   "pdfpage": 108
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "سورة يوسف (٩٤-١٠١) (تفسير)",
+   "pdfpage": 114
+  },
+  {
+   "unit": 4,
+   "lesson": 2,
+   "title": "المستظلون بظل الله (حديث شريف)",
+   "pdfpage": 120
+  },
+  {
+   "unit": 4,
+   "lesson": 3,
+   "title": "دعوة إبراهيم عليه السلام (عقيدة)",
+   "pdfpage": 125
+  },
+  {
+   "unit": 4,
+   "lesson": 4,
+   "title": "الأيمان (فقه)",
+   "pdfpage": 129
+  },
+  {
+   "unit": 4,
+   "lesson": 5,
+   "title": "القعقاع بن عمرو رضي الله عنه (سيرة)",
+   "pdfpage": 135
+  },
+  {
+   "unit": 4,
+   "lesson": 6,
+   "title": "النزاهة (قيم وأخلاق)",
+   "pdfpage": 138
+  }
+ ]
+}

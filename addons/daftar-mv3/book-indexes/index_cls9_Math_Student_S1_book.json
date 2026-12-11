@@ -1,0 +1,302 @@
+{
+ "book": "cls9_Math_Student_S1_book",
+ "name": "الرياضيات Grade 9 Math Student Book Semester 1 (trial edition 1448هـ/2026م, IGCSE-based)",
+ "grade": 9,
+ "subject": "math",
+ "part": 1,
+ "kind": "student",
+ "pages": 270,
+ "readable": false,
+ "source": "ministry",
+ "note": "Legacy-font Arabic text layer (garbled extraction). Indexed from rendered pages at 110dpi. Contents on roman pages xi-xii (pdf 12-13). Front matter: تقديم pdf 10, المقدمة pdf 14 (xiii). 9 units, 40 lessons; unit openers carry المفردات vocabulary lists. Offset printed->pdf = +1, confirmed at 4 anchors: 1-1 pdf17/printed16, 4-4 pdf118/printed117, 9-1 pdf241/printed240, glossary pdf263/printed262. مصطلحات علمية (bilingual glossary) printed 262 -> pdf 263.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "أنواع الأعداد والعمليات عليها"
+  },
+  {
+   "unit": 2,
+   "title": "الكسور والنِّسب المئويّة"
+  },
+  {
+   "unit": 3,
+   "title": "فهم الجبر"
+  },
+  {
+   "unit": 4,
+   "title": "الدوائر والخطوط المستقيمة والزوايا والأشكال الهندسيّة"
+  },
+  {
+   "unit": 5,
+   "title": "التقدير والتقريب"
+  },
+  {
+   "unit": 6,
+   "title": "المعادلات والمتباينات والصيغ"
+  },
+  {
+   "unit": 7,
+   "title": "المستقيمات"
+  },
+  {
+   "unit": 8,
+   "title": "التماثل والتحويلات الهندسية"
+  },
+  {
+   "unit": 9,
+   "title": "المتتاليات والمجموعات"
+  },
+  {
+   "unit": 10,
+   "title": "مصطلحات علمية"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "الأنواع المختلفة من الأعداد",
+   "pdfpage": 17
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "الأعداد الأوّلية",
+   "pdfpage": 20
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "القوى والجذور",
+   "pdfpage": 27
+  },
+  {
+   "unit": 1,
+   "lesson": 4,
+   "title": "الأعداد الموجَّهة",
+   "pdfpage": 31
+  },
+  {
+   "unit": 1,
+   "lesson": 5,
+   "title": "ترتيب العمليات الحسابية",
+   "pdfpage": 34
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "الكسور المتكافئة",
+   "pdfpage": 44
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "العمليات على الكسور",
+   "pdfpage": 45
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "النسب المئوية",
+   "pdfpage": 51
+  },
+  {
+   "unit": 2,
+   "lesson": 4,
+   "title": "الصيغة العلمية",
+   "pdfpage": 55
+  },
+  {
+   "unit": 2,
+   "lesson": 5,
+   "title": "الآلة الحاسبة والصيغة العلمية",
+   "pdfpage": 61
+  },
+  {
+   "unit": 2,
+   "lesson": 6,
+   "title": "الأعداد النسبية والأعداد غير النسبية",
+   "pdfpage": 63
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "استخدام الحروف (المتغيّرات) لتمثيل القيم المجهولة",
+   "pdfpage": 71
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "التعويض",
+   "pdfpage": 74
+  },
+  {
+   "unit": 3,
+   "lesson": 3,
+   "title": "تبسيط العبارات الجبرية",
+   "pdfpage": 76
+  },
+  {
+   "unit": 3,
+   "lesson": 4,
+   "title": "التعامل مع الأقواس",
+   "pdfpage": 81
+  },
+  {
+   "unit": 3,
+   "lesson": 5,
+   "title": "الأسس",
+   "pdfpage": 85
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "الدائرة",
+   "pdfpage": 97
+  },
+  {
+   "unit": 4,
+   "lesson": 2,
+   "title": "الزوايا",
+   "pdfpage": 99
+  },
+  {
+   "unit": 4,
+   "lesson": 3,
+   "title": "الإنشاءات الهندسية",
+   "pdfpage": 109
+  },
+  {
+   "unit": 4,
+   "lesson": 4,
+   "title": "المثلثات",
+   "pdfpage": 118
+  },
+  {
+   "unit": 4,
+   "lesson": 5,
+   "title": "الأشكال الرباعية",
+   "pdfpage": 123
+  },
+  {
+   "unit": 4,
+   "lesson": 6,
+   "title": "مضلعات أخرى",
+   "pdfpage": 126
+  },
+  {
+   "unit": 5,
+   "lesson": 1,
+   "title": "تقريب الأعداد",
+   "pdfpage": 133
+  },
+  {
+   "unit": 5,
+   "lesson": 2,
+   "title": "التقدير",
+   "pdfpage": 135
+  },
+  {
+   "unit": 5,
+   "lesson": 3,
+   "title": "الحدود العليا والحدود الدنيا",
+   "pdfpage": 137
+  },
+  {
+   "unit": 6,
+   "lesson": 1,
+   "title": "فكّ الأقواس",
+   "pdfpage": 147
+  },
+  {
+   "unit": 6,
+   "lesson": 2,
+   "title": "تحليل العبارات الجبرية إلى عوامل",
+   "pdfpage": 149
+  },
+  {
+   "unit": 6,
+   "lesson": 3,
+   "title": "استخدام الصيغ وإعادة تنظيمها",
+   "pdfpage": 151
+  },
+  {
+   "unit": 6,
+   "lesson": 4,
+   "title": "حلّ المعادلات",
+   "pdfpage": 156
+  },
+  {
+   "unit": 6,
+   "lesson": 5,
+   "title": "المعادلات الخطية الآنية",
+   "pdfpage": 161
+  },
+  {
+   "unit": 6,
+   "lesson": 6,
+   "title": "كتابة المعادلات لحلّ المسائل",
+   "pdfpage": 169
+  },
+  {
+   "unit": 6,
+   "lesson": 7,
+   "title": "المتباينات الخطية",
+   "pdfpage": 173
+  },
+  {
+   "unit": 7,
+   "lesson": 1,
+   "title": "رسم المستقيمات",
+   "pdfpage": 181
+  },
+  {
+   "unit": 7,
+   "lesson": 2,
+   "title": "القطعة المستقيمة",
+   "pdfpage": 200
+  },
+  {
+   "unit": 8,
+   "lesson": 1,
+   "title": "التماثل في الأشكال ثنائية الأبعاد",
+   "pdfpage": 207
+  },
+  {
+   "unit": 8,
+   "lesson": 2,
+   "title": "التماثل في الأشكال ثلاثية الأبعاد",
+   "pdfpage": 211
+  },
+  {
+   "unit": 8,
+   "lesson": 3,
+   "title": "التحويلات الهندسية",
+   "pdfpage": 214
+  },
+  {
+   "unit": 8,
+   "lesson": 4,
+   "title": "تركيب التحويلات الهندسية",
+   "pdfpage": 230
+  },
+  {
+   "unit": 9,
+   "lesson": 1,
+   "title": "المتتاليات",
+   "pdfpage": 241
+  },
+  {
+   "unit": 9,
+   "lesson": 2,
+   "title": "المجموعات",
+   "pdfpage": 249
+  },
+  {
+   "unit": 10,
+   "lesson": 1,
+   "title": "مصطلحات علمية",
+   "pdfpage": 263
+  }
+ ]
+}

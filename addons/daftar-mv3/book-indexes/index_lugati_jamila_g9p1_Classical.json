@@ -1,0 +1,324 @@
+{
+ "book": "lugati_jamila_g9p1_Classical",
+ "name": "لغتي الجميلة Grade 9 Arabic Student Book Part 1 (Classical)",
+ "grade": 9,
+ "subject": "arabic",
+ "part": 1,
+ "kind": "student",
+ "pages": 170,
+ "readable": false,
+ "source": "ministry",
+ "note": "Legacy font (mojibake, single text layer): image-only recipe (view pages; OCR 200dpi ara psm 4). Contents pdf 13-15 read visually at 110dpi. تقديم printed 5 (pdf 9), المقدمة printed 6 (pdf 10). Offset printed->pdf = +4, confirmed at 7 points: unit1 opener pdf17/printed13, البلاغة عند العرب pdf18/14, يا سماء pdf30/26, لوحة الزمن pdf70/66, سيرة بقلم صاحبها pdf112/108, أبا تمام pdf144/140, حذق طبيب pdf166/162. 8 units, 42 lessons/extras. اقرأ واستمتع sections indexed as extra lessons at unit end. المصادر والمراجع printed 163 -> pdf 167. Unit opener pages: U1 pdf17, U2 pdf35, U3 pdf55, U4 pdf75, U5 pdf93, U6 pdf111, U7 pdf131, U8 pdf149. Uncertain title reads: مريم الصناع (U4 listening) and الشيخ الخراسيني (U2 اقرأ واستمتع) read from 110dpi contents image.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "الوحدة الأولى"
+  },
+  {
+   "unit": 2,
+   "title": "الوحدة الثانية"
+  },
+  {
+   "unit": 3,
+   "title": "الوحدة الثالثة"
+  },
+  {
+   "unit": 4,
+   "title": "الوحدة الرابعة"
+  },
+  {
+   "unit": 5,
+   "title": "الوحدة الخامسة"
+  },
+  {
+   "unit": 6,
+   "title": "الوحدة السادسة"
+  },
+  {
+   "unit": 7,
+   "title": "الوحدة السابعة"
+  },
+  {
+   "unit": 8,
+   "title": "الوحدة الثامنة"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "القراءة: البلاغة عند العرب",
+   "pdfpage": 18
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: تطبيقات على ما سبقت دراسته",
+   "pdfpage": 22
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تطبيقات على ما سبقت دراسته",
+   "pdfpage": 23
+  },
+  {
+   "unit": 1,
+   "lesson": 4,
+   "title": "التعبير: كتابة فقرة",
+   "pdfpage": 24
+  },
+  {
+   "unit": 1,
+   "lesson": 5,
+   "title": "في المعجم: المعجم المختص",
+   "pdfpage": 26
+  },
+  {
+   "unit": 1,
+   "lesson": 6,
+   "title": "النص الأدبي: يا سماء",
+   "pdfpage": 30
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "القراءة: الأدب في عصر اليعاربة",
+   "pdfpage": 36
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: جملة كاد وأخواتها",
+   "pdfpage": 41
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: الهمزة المتطرفة",
+   "pdfpage": 47
+  },
+  {
+   "unit": 2,
+   "lesson": 4,
+   "title": "التعبير: تصميم الموضوع",
+   "pdfpage": 50
+  },
+  {
+   "unit": 2,
+   "lesson": 5,
+   "title": "الاستماع: عمان جوهرة جزيرة العرب",
+   "pdfpage": 52
+  },
+  {
+   "unit": 2,
+   "lesson": 6,
+   "title": "اقرأ واستمتع: من نصيحة الشيخ الخراسيني لأحد أئمة اليعاربة",
+   "pdfpage": 53
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "القراءة: المتنبي",
+   "pdfpage": 56
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: الأفعال المتعدية إلى مفعولين أصلهما المبتدأ والخبر",
+   "pdfpage": 60
+  },
+  {
+   "unit": 3,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تنوين الهمزة المتطرفة",
+   "pdfpage": 66
+  },
+  {
+   "unit": 3,
+   "lesson": 4,
+   "title": "التعبير: تصميم موضوع وكتابته",
+   "pdfpage": 69
+  },
+  {
+   "unit": 3,
+   "lesson": 5,
+   "title": "النص الأدبي: لوحة الزمن",
+   "pdfpage": 70
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "القراءة: قرآن الفجر",
+   "pdfpage": 76
+  },
+  {
+   "unit": 4,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: الأفعال المتعدية إلى مفعولين ليس أصلهما المبتدأ والخبر",
+   "pdfpage": 80
+  },
+  {
+   "unit": 4,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: رسم الألف في أواخر الأسماء",
+   "pdfpage": 84
+  },
+  {
+   "unit": 4,
+   "lesson": 4,
+   "title": "التعبير: التلخيص",
+   "pdfpage": 87
+  },
+  {
+   "unit": 4,
+   "lesson": 5,
+   "title": "الاستماع: مريم الصناع",
+   "pdfpage": 90
+  },
+  {
+   "unit": 4,
+   "lesson": 6,
+   "title": "اقرأ واستمتع: في العلم",
+   "pdfpage": 92
+  },
+  {
+   "unit": 5,
+   "lesson": 1,
+   "title": "القراءة: القصة في القرآن الكريم",
+   "pdfpage": 94
+  },
+  {
+   "unit": 5,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: المفعول لأجله",
+   "pdfpage": 99
+  },
+  {
+   "unit": 5,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تطبيقات على رسم الهمزة المتطرفة وكتابة الألف في أواخر الأسماء",
+   "pdfpage": 103
+  },
+  {
+   "unit": 5,
+   "lesson": 4,
+   "title": "التعبير: تلخيص موضوع",
+   "pdfpage": 105
+  },
+  {
+   "unit": 5,
+   "lesson": 5,
+   "title": "النص الأدبي: يا كوكباً ما كان أقصر عمره",
+   "pdfpage": 106
+  },
+  {
+   "unit": 6,
+   "lesson": 1,
+   "title": "القراءة: سيرة بقلم صاحبها",
+   "pdfpage": 112
+  },
+  {
+   "unit": 6,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: المفعول المطلق",
+   "pdfpage": 117
+  },
+  {
+   "unit": 6,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: رسم الألف في أواخر الأفعال",
+   "pdfpage": 122
+  },
+  {
+   "unit": 6,
+   "lesson": 4,
+   "title": "التعبير: ترجمة علم",
+   "pdfpage": 126
+  },
+  {
+   "unit": 6,
+   "lesson": 5,
+   "title": "الاستماع: علم الآثار في عصر الفضاء",
+   "pdfpage": 128
+  },
+  {
+   "unit": 6,
+   "lesson": 6,
+   "title": "اقرأ واستمتع: ألم تغتمض عيناك",
+   "pdfpage": 130
+  },
+  {
+   "unit": 7,
+   "lesson": 1,
+   "title": "القراءة: كتاب تحفة الأعيان بسيرة أهل عمان",
+   "pdfpage": 132
+  },
+  {
+   "unit": 7,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: المفعول فيه",
+   "pdfpage": 137
+  },
+  {
+   "unit": 7,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تطبيقات على رسم الألف في أواخر الأسماء والأفعال",
+   "pdfpage": 141
+  },
+  {
+   "unit": 7,
+   "lesson": 4,
+   "title": "التعبير: كيفية عرض كتاب",
+   "pdfpage": 142
+  },
+  {
+   "unit": 7,
+   "lesson": 5,
+   "title": "النص الأدبي: أبا تمام - أين تكون؟",
+   "pdfpage": 144
+  },
+  {
+   "unit": 8,
+   "lesson": 1,
+   "title": "القراءة: من الخيال العلمي",
+   "pdfpage": 150
+  },
+  {
+   "unit": 8,
+   "lesson": 2,
+   "title": "الأنشطة النحوية والصرفية: مراجعة لما سبقت دراسته",
+   "pdfpage": 154
+  },
+  {
+   "unit": 8,
+   "lesson": 3,
+   "title": "الأنشطة الإملائية: تدريبات على علامات الترقيم",
+   "pdfpage": 158
+  },
+  {
+   "unit": 8,
+   "lesson": 4,
+   "title": "التعبير: حكاية قصة",
+   "pdfpage": 159
+  },
+  {
+   "unit": 8,
+   "lesson": 5,
+   "title": "الاستماع: الرازي",
+   "pdfpage": 160
+  },
+  {
+   "unit": 8,
+   "lesson": 6,
+   "title": "النص الأدبي: حسن المجالسة وسوؤها",
+   "pdfpage": 162
+  },
+  {
+   "unit": 8,
+   "lesson": 7,
+   "title": "اقرأ واستمتع: حذق طبيب",
+   "pdfpage": 166
+  }
+ ]
+}

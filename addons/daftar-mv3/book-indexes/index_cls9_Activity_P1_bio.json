@@ -1,0 +1,282 @@
+{
+ "book": "cls9_Activity_P1_bio",
+ "name": "الأحياء Grade 9 Biology Activity Book Part 1 (Cambridge)",
+ "grade": 9,
+ "subject": "science_bio",
+ "part": 1,
+ "kind": "activity",
+ "pages": 88,
+ "readable": false,
+ "source": "ministry",
+ "note": "Legacy font: image-only, OCR recipe. Cambridge series activity book, mirrors cls9_Student_P1_bio units. Contents pdf 13 read visually at 120dpi (two-column RTL: right column units 1-3, left column units 4-6). Front matter: تقديم pdf 11, المقدمة xii pdf 14. Offset printed->pdf = +2, confirmed at 2 visual points (المقدمة pdf14/printed xii, pdf82/printed 80). Exercise numbers: (exercise#)-(unit#); worksheets: (ws#)-(unit#). 19 exercises, 18 worksheets. Last content printed 81 -> pdf 83.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "الخلايا"
+  },
+  {
+   "unit": 2,
+   "title": "انتقال المواد من الخلية وإليها"
+  },
+  {
+   "unit": 3,
+   "title": "الجزيئات الحيوية"
+  },
+  {
+   "unit": 4,
+   "title": "التغذية في الإنسان"
+  },
+  {
+   "unit": 5,
+   "title": "التنفس"
+  },
+  {
+   "unit": 6,
+   "title": "التنظيم والاتزان الداخلي في الإنسان"
+  }
+ ],
+ "exercises": [
+  {
+   "unit": 1,
+   "topic": 1,
+   "title": "الخلايا الحيوانية والخلايا النباتية",
+   "pdfpage": 15
+  },
+  {
+   "unit": 1,
+   "topic": 2,
+   "title": "رسم الخلايا وحساب التكبير",
+   "pdfpage": 16
+  },
+  {
+   "unit": 1,
+   "topic": 3,
+   "title": "العُضيّات",
+   "pdfpage": 19
+  },
+  {
+   "unit": 2,
+   "topic": 1,
+   "title": "الانتشار",
+   "pdfpage": 23
+  },
+  {
+   "unit": 2,
+   "topic": 2,
+   "title": "كيف تحصل النباتات على الماء؟",
+   "pdfpage": 25
+  },
+  {
+   "unit": 2,
+   "topic": 3,
+   "title": "الأسموزية والبطاطس",
+   "pdfpage": 26
+  },
+  {
+   "unit": 3,
+   "topic": 1,
+   "title": "الكربوهيدرات",
+   "pdfpage": 33
+  },
+  {
+   "unit": 3,
+   "topic": 2,
+   "title": "اختبار الفرضية",
+   "pdfpage": 34
+  },
+  {
+   "unit": 3,
+   "topic": 3,
+   "title": "كتابة أسئلة حول الأنزيمات",
+   "pdfpage": 35
+  },
+  {
+   "unit": 3,
+   "topic": 4,
+   "title": "تجربة أنزيم الليبيز",
+   "pdfpage": 37
+  },
+  {
+   "unit": 3,
+   "topic": 5,
+   "title": "إيجاد الرقم الهيدروجيني (pH) الأمثل لأنزيم الأميليز",
+   "pdfpage": 41
+  },
+  {
+   "unit": 3,
+   "topic": 6,
+   "title": "كيف تعمل الأنزيمات",
+   "pdfpage": 46
+  },
+  {
+   "unit": 4,
+   "topic": 1,
+   "title": "النظام الغذائي",
+   "pdfpage": 57
+  },
+  {
+   "unit": 4,
+   "topic": 2,
+   "title": "امتصاص الفيتامين د (D)",
+   "pdfpage": 59
+  },
+  {
+   "unit": 5,
+   "topic": 1,
+   "title": "تأثير درجة الحرارة على معدل التنفس",
+   "pdfpage": 64
+  },
+  {
+   "unit": 6,
+   "topic": 1,
+   "title": "الكافيين وفترة الاستجابة",
+   "pdfpage": 68
+  },
+  {
+   "unit": 6,
+   "topic": 2,
+   "title": "تكيّف العين",
+   "pdfpage": 70
+  },
+  {
+   "unit": 6,
+   "topic": 3,
+   "title": "الكائنات الحية الثابتة درجة الحرارة والكائنات الحية المتغيرة درجة الحرارة",
+   "pdfpage": 72
+  },
+  {
+   "unit": 6,
+   "topic": 4,
+   "title": "مرض السكري",
+   "pdfpage": 74
+  }
+ ],
+ "worksheets": [
+  {
+   "unit": 1,
+   "topic": 1,
+   "sub": 1,
+   "title": "خصائص الكائنات الحية",
+   "pdfpage": 20
+  },
+  {
+   "unit": 1,
+   "topic": 1,
+   "sub": 2,
+   "title": "أجزاء المجهر",
+   "pdfpage": 21
+  },
+  {
+   "unit": 1,
+   "topic": 1,
+   "sub": 3,
+   "title": "حساب التكبير",
+   "pdfpage": 22
+  },
+  {
+   "unit": 2,
+   "topic": 2,
+   "sub": 1,
+   "title": "تجفيف المانجا",
+   "pdfpage": 30
+  },
+  {
+   "unit": 3,
+   "topic": 3,
+   "sub": 1,
+   "title": "الكربوهيدرات",
+   "pdfpage": 48
+  },
+  {
+   "unit": 3,
+   "topic": 3,
+   "sub": 2,
+   "title": "استخدام الدهون",
+   "pdfpage": 50
+  },
+  {
+   "unit": 3,
+   "topic": 3,
+   "sub": 3,
+   "title": "مُكوّنات الجسم",
+   "pdfpage": 51
+  },
+  {
+   "unit": 3,
+   "topic": 3,
+   "sub": 4,
+   "title": "حقائق حول الأنزيمات",
+   "pdfpage": 53
+  },
+  {
+   "unit": 3,
+   "topic": 3,
+   "sub": 5,
+   "title": "أنزيم الكتاليز",
+   "pdfpage": 55
+  },
+  {
+   "unit": 4,
+   "topic": 4,
+   "sub": 1,
+   "title": "الأحماض الأمينية الأساسية",
+   "pdfpage": 61
+  },
+  {
+   "unit": 5,
+   "topic": 5,
+   "sub": 1,
+   "title": "التنفس الهوائي والتنفس اللاهوائي",
+   "pdfpage": 66
+  },
+  {
+   "unit": 5,
+   "topic": 5,
+   "sub": 2,
+   "title": "معادلة التنفس الكيميائية",
+   "pdfpage": 67
+  },
+  {
+   "unit": 6,
+   "topic": 6,
+   "sub": 1,
+   "title": "تركيب الخلية العصبية",
+   "pdfpage": 76
+  },
+  {
+   "unit": 6,
+   "topic": 6,
+   "sub": 2,
+   "title": "الأفعال المنعكسة والأفعال الإرادية",
+   "pdfpage": 77
+  },
+  {
+   "unit": 6,
+   "topic": 6,
+   "sub": 3,
+   "title": "تركيب العين ووظيفتها",
+   "pdfpage": 78
+  },
+  {
+   "unit": 6,
+   "topic": 6,
+   "sub": 4,
+   "title": "تركيز الضوء",
+   "pdfpage": 79
+  },
+  {
+   "unit": 6,
+   "topic": 6,
+   "sub": 5,
+   "title": "كيف تبقى دافئين؟",
+   "pdfpage": 81
+  },
+  {
+   "unit": 6,
+   "topic": 6,
+   "sub": 6,
+   "title": "تخطّي انخفاض درجة الحرارة",
+   "pdfpage": 83
+  }
+ ]
+}

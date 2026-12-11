@@ -1,0 +1,258 @@
+{
+ "book": "cls8_Math_talib_p1",
+ "name": "الرياضيات Grade 8 Math Student Book Part 1",
+ "grade": 8,
+ "subject": "math",
+ "part": 1,
+ "kind": "student",
+ "pages": 152,
+ "readable": false,
+ "source": "ministry",
+ "note": "IMAGE-ONLY. Contents pdf 14-15 (200dpi psm 4, titles reliable, page numbers not). Pages mapped by OCR scan of running heads on every page 16-152 (each page header carries lesson tag + title). تمارين ومسائل عامة closes each unit; مراجعة نهاية الفصل ~pdf 143; قاموس المصطلحات ~147. FLAGGED: 4-3 ضرب الكسور p67 (its own header page blank in OCR, bracketed by 4-2 p64 and running heads on 68-69).",
+ "units": [
+  {
+   "unit": 1,
+   "title": "الأعداد الصحيحة والقوى والجذور"
+  },
+  {
+   "unit": 2,
+   "title": "القيمة المكانية والترتيب والتقريب"
+  },
+  {
+   "unit": 3,
+   "title": "الشبكات والزوايا"
+  },
+  {
+   "unit": 4,
+   "title": "الكسور"
+  },
+  {
+   "unit": 5,
+   "title": "المعادلات والعبارات الجبرية والصيغ"
+  },
+  {
+   "unit": 6,
+   "title": "المساحة والمحيط والحجم"
+  },
+  {
+   "unit": 7,
+   "title": "الاحتمالات"
+  },
+  {
+   "unit": 8,
+   "title": "النسب المئوية"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "الأعداد الموجهة",
+   "pdfpage": 17
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "الجذور التربيعية والجذور التكعيبية",
+   "pdfpage": 22
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "الأسس",
+   "pdfpage": 23
+  },
+  {
+   "unit": 1,
+   "lesson": 4,
+   "title": "استخدام الأسس",
+   "pdfpage": 25
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "ضرب الكسور العشرية وقسمتها ذهنيا",
+   "pdfpage": 33
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "الضرب في قوى العشرة والقسمة عليها",
+   "pdfpage": 36
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "التقريب",
+   "pdfpage": 40
+  },
+  {
+   "unit": 2,
+   "lesson": 4,
+   "title": "ترتيب العمليات",
+   "pdfpage": 44
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "رسم شبكات للمجسمات",
+   "pdfpage": 50
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "شرح خصائص الزوايا",
+   "pdfpage": 53
+  },
+  {
+   "unit": 3,
+   "lesson": 3,
+   "title": "حل مسائل الزوايا",
+   "pdfpage": 57
+  },
+  {
+   "unit": 4,
+   "lesson": 1,
+   "title": "كتابة الكسر في أبسط صورة",
+   "pdfpage": 63
+  },
+  {
+   "unit": 4,
+   "lesson": 2,
+   "title": "جمع الكسور وطرحها",
+   "pdfpage": 64
+  },
+  {
+   "unit": 4,
+   "lesson": 3,
+   "title": "ضرب الكسور",
+   "pdfpage": 67
+  },
+  {
+   "unit": 4,
+   "lesson": 4,
+   "title": "قسمة الكسور",
+   "pdfpage": 70
+  },
+  {
+   "unit": 4,
+   "lesson": 5,
+   "title": "التعامل مع الكسور ذهنيا",
+   "pdfpage": 73
+  },
+  {
+   "unit": 5,
+   "lesson": 1,
+   "title": "كتابة المعادلات وحلها",
+   "pdfpage": 79
+  },
+  {
+   "unit": 5,
+   "lesson": 2,
+   "title": "تبسيط العبارات الجبرية",
+   "pdfpage": 81
+  },
+  {
+   "unit": 5,
+   "lesson": 3,
+   "title": "كتابة العبارات الجبرية",
+   "pdfpage": 85
+  },
+  {
+   "unit": 5,
+   "lesson": 4,
+   "title": "التعويض في العبارات الجبرية",
+   "pdfpage": 86
+  },
+  {
+   "unit": 5,
+   "lesson": 5,
+   "title": "الصيغ واستخدامها",
+   "pdfpage": 88
+  },
+  {
+   "unit": 5,
+   "lesson": 6,
+   "title": "التحليل إلى عوامل",
+   "pdfpage": 91
+  },
+  {
+   "unit": 5,
+   "lesson": 7,
+   "title": "جمع الكسور الجبرية وطرحها",
+   "pdfpage": 93
+  },
+  {
+   "unit": 5,
+   "lesson": 8,
+   "title": "فك ناتج عبارتين خطيتين",
+   "pdfpage": 96
+  },
+  {
+   "unit": 6,
+   "lesson": 1,
+   "title": "تحويل وحدات المساحة والحجم",
+   "pdfpage": 102
+  },
+  {
+   "unit": 6,
+   "lesson": 2,
+   "title": "حل مسائل الدائرة",
+   "pdfpage": 106
+  },
+  {
+   "unit": 6,
+   "lesson": 3,
+   "title": "العمليات الحسابية المتعلقة بالمنشور والأسطوانة",
+   "pdfpage": 109
+  },
+  {
+   "unit": 7,
+   "lesson": 1,
+   "title": "احتمال عدم حدوث نتيجة ما",
+   "pdfpage": 117
+  },
+  {
+   "unit": 7,
+   "lesson": 2,
+   "title": "نتائج الاحتمالات المرجحة بالتساوي",
+   "pdfpage": 119
+  },
+  {
+   "unit": 7,
+   "lesson": 3,
+   "title": "كتابة قائمة بالنتائج المحتملة (فضاء الإمكانات)",
+   "pdfpage": 122
+  },
+  {
+   "unit": 7,
+   "lesson": 4,
+   "title": "الاحتمالات التجريبية والنظرية",
+   "pdfpage": 126
+  },
+  {
+   "unit": 8,
+   "lesson": 1,
+   "title": "استخدام الطرق الذهنية",
+   "pdfpage": 132
+  },
+  {
+   "unit": 8,
+   "lesson": 2,
+   "title": "مقارنة الكميات المختلفة",
+   "pdfpage": 135
+  },
+  {
+   "unit": 8,
+   "lesson": 3,
+   "title": "تغييرات النسبة المئوية",
+   "pdfpage": 136
+  },
+  {
+   "unit": 8,
+   "lesson": 4,
+   "title": "أمثلة عملية",
+   "pdfpage": 139
+  }
+ ]
+}

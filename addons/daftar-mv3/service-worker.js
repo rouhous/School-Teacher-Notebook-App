@@ -1,0 +1,10 @@
+importScripts('browser-shim.js',
+  "noor-license.js",
+  "noor-gemini-models.js",
+  "pdf.min.js",
+  "noor-oman-index.js",
+  "noor-book-index.js",
+  "noor-book-reader.js",
+  "noor-prompt-bank.js",
+  "gemini-background.js",
+  "smart-background.js");

@@ -1,0 +1,76 @@
+{
+ "book": "cls8_Social_Studies_P1",
+ "name": "الدراسات الاجتماعية Grade 8 Social Studies Part 1",
+ "grade": 8,
+ "subject": "social",
+ "part": 1,
+ "kind": "student",
+ "pages": 108,
+ "readable": true,
+ "source": "ministry",
+ "note": "Mixed layers: most body pages extract clean Arabic (presentation forms), but map/graphic-heavy pages and the contents/imprint are legacy font (unreadable text layer). Contents read visually at pdf 14-15 (printed 12-13). Offset printed->pdf = +2, confirmed at 4 text points (U1 opener pdf17/printed15, L1-1 pdf18/17, U2 opener pdf47/45, U3-L1 pdf83/81) + 2 visual (U2-L1 pdf49/47, U2-L3 pdf67/65). Front matter: cover pdf3, imprint pdf4, dedication pdf5, map pdf7, anthem pdf9, foreword pdf11, blank dividers 6/8/10/12-13, contents 14-15. Per unit: أقيم تعلمي self-eval (U1 printed 41 -> pdf 43, U2 72 -> 74, U3 96 -> 98). المراجع printed 98 -> pdf 100, الملاحق 99 -> 101. Trial edition الطبعة التجريبية 1445هـ.",
+ "units": [
+  {
+   "unit": 1,
+   "title": "البيانات الجغرافية: معالجتها وتطبيقاتها"
+  },
+  {
+   "unit": 2,
+   "title": "عمان مطلع العصور الحديثة (1507 - 1624م)"
+  },
+  {
+   "unit": 3,
+   "title": "قضايا اقتصادية معاصرة"
+  }
+ ],
+ "lessons": [
+  {
+   "unit": 1,
+   "lesson": 1,
+   "title": "جمع البيانات الجغرافية",
+   "pdfpage": 19
+  },
+  {
+   "unit": 1,
+   "lesson": 2,
+   "title": "معالجة البيانات الجغرافية",
+   "pdfpage": 27
+  },
+  {
+   "unit": 1,
+   "lesson": 3,
+   "title": "تطبيقات البيانات الجغرافية",
+   "pdfpage": 33
+  },
+  {
+   "unit": 2,
+   "lesson": 1,
+   "title": "البلاد العربية مطلع العصور الحديثة",
+   "pdfpage": 49
+  },
+  {
+   "unit": 2,
+   "lesson": 2,
+   "title": "عمان ومقاومة الاحتلال البرتغالي",
+   "pdfpage": 57
+  },
+  {
+   "unit": 2,
+   "lesson": 3,
+   "title": "المنجزات الحضارية العمانية مطلع العصور الحديثة",
+   "pdfpage": 67
+  },
+  {
+   "unit": 3,
+   "lesson": 1,
+   "title": "الاقتصاد العالمي: قضايا وآثار",
+   "pdfpage": 83
+  },
+  {
+   "unit": 3,
+   "lesson": 2,
+   "title": "الاقتصاد العماني: تحديات وجهود",
+   "pdfpage": 90
+  }
+ ]
+}
