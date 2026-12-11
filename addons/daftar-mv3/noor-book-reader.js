@@ -195,11 +195,20 @@
  }
  async function renderPages(src,list,scale){
   const out=[];
+  // MV3: no document in a service worker. Use OffscreenCanvas there, keep the DOM path elsewhere.
+  const toBase64=async cv=>{
+   if(typeof cv.toDataURL==='function')return cv.toDataURL('image/jpeg',0.6).split(',')[1];
+   const blob=await cv.convertToBlob({type:'image/jpeg',quality:0.6});
+   const buf=new Uint8Array(await blob.arrayBuffer());
+   let bin='';for(let i=0;i<buf.length;i+=0x8000)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));
+   return btoa(bin);
+  };
   for(const n of list){
    const page=await src.doc.getPage(n);const vp=page.getViewport({scale:scale||1.1});
-   const cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
+   const w=Math.ceil(vp.width),h=Math.ceil(vp.height);
+   const cv=typeof document!=='undefined'?(()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c})():new OffscreenCanvas(w,h);
    await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-   out.push({page:n,data:cv.toDataURL('image/jpeg',0.6).split(',')[1]});cv.width=cv.height=0;
+   out.push({page:n,data:await toBase64(cv)});cv.width=cv.height=0;
   }
   return out;
  }
