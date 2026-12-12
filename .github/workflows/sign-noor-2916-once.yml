@@ -1,0 +1,53 @@
+name: Sign Noor 2.9.16 once (unlisted)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sign:
+    runs-on: ubuntu-22.04
+    env:
+      WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+      WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rebuild the exact unsigned package from the committed base64
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 -d addons/incoming/Daftar-Noor-2.9.16-firefox-unsigned.xpi.b64 > "$RUNNER_TEMP/noor.xpi"
+          echo "ede8921315976bff6b527fd1b9a6a51529b3bbf3b0e3d70cff02a8aab212692e  $RUNNER_TEMP/noor.xpi" | sha256sum -c -
+          unzip -t "$RUNNER_TEMP/noor.xpi" > /dev/null
+          rm -rf extension
+          mkdir extension
+          unzip -q "$RUNNER_TEMP/noor.xpi" -d extension
+          node -p "require('./extension/manifest.json').version"
+          test -f extension/noor-hub.js
+      - name: Sign the build on Mozilla AMO, unlisted channel
+        shell: bash
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/cli" --no-save --ignore-scripts --no-audit --no-fund web-ext@10
+          "$RUNNER_TEMP/cli/node_modules/.bin/web-ext" sign --source-dir extension --artifacts-dir signed --channel unlisted --approval-timeout 1500000
+          ls -l signed
+      - name: Commit the signed package for download
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$(ls signed/*.xpi | head -n 1)"
+          dest="addons/files/Noor-Unified-v2.9.16-signed.xpi"
+          cp "$src" "$dest"
+          sha256sum "$dest"
+          unzip -l "$dest" | grep -i META-INF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "Add the Mozilla-signed Noor 2.9.16 Firefox package"
+          git push origin HEAD:main
