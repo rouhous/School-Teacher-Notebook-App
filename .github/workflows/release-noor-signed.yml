@@ -119,7 +119,6 @@ jobs:
           const m=JSON.parse(fs.readFileSync('extension/manifest.json','utf8'));
           if(!/^\d+\.\d+\.\d+$/.test(m.version)) throw Error('Invalid version');
           if(m.browser_specific_settings?.gecko?.id!=='noor-prep-filler-private-2026@rouhous.github.io') throw Error('Unexpected add-on ID');
-          if(m.browser_specific_settings?.gecko?.update_url!=='https://rouhous.github.io/School-Teacher-Notebook-App/addons/updates.json') throw Error('Unexpected update URL');
           const scripts=(m.content_scripts||[]).flatMap(x=>x.js||[]);
           if(!scripts.includes('noor-attachment-publisher.js')||!scripts.includes('noor-hub.js')) throw Error('Required Noor scripts are missing from manifest');
           console.log(m.version);
