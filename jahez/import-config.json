@@ -1,0 +1,201 @@
+{
+ "schema": 1,
+ "maxFileBytes": 18874368,
+ "minTextLength": 20,
+ "lessonBlockPattern": "Lesson\\s+Plan\\s+(\\d+)\\s*[:\\-–]?\\s*([^\\n\\r]*)",
+ "themePattern": "Theme\\s*(\\d+)\\s*(?:\\(([^)]+)\\)|:\\s*([A-Za-z][^.\\n]{2,40}))?",
+ "themeNames": {
+  "1": "Retail Therapy",
+  "2": "Starting University",
+  "3": "Tourism and Hospitality",
+  "4": "Travel and Transport"
+ },
+ "unitPatterns": [
+  "Theme\\s*&\\s*Unit\\s*:\\s*Theme\\s*(\\d+)\\s*\\(([^)]+)\\)",
+  "Theme\\s*(\\d+)\\s*\\(([^)]+)\\)",
+  "Theme\\s*(\\d+)\\s*:\\s*([A-Za-z][^\\n\\r]{2,40})",
+  "Theme\\s*(\\d+)"
+ ],
+ "titlePatterns": [
+  "Lesson\\s*\\/\\s*Activity\\s*:\\s*([^\\n]+)",
+  "Unit\\s*:\\s*([^\\n]+)"
+ ],
+ "gradePatterns": [
+  "Grade\\s*(12|11|10|9)\\b",
+  "صف\\s*(الثاني\\s*عشر|الحادي\\s*عشر|العاشر|التاسع)"
+ ],
+ "sections": {
+  "objectives": {
+   "start": [
+    "Aims/ Learning outcomes",
+    "Aims / Learning outcomes",
+    "Aims/Learning outcomes",
+    "Learning outcomes",
+    "Aims:",
+    "Objectives:",
+    "OBJECTIVES",
+    "By the end of the lesson",
+    "الأهداف",
+    "أهداف الدرس"
+   ],
+   "end": [
+    "To Start",
+    "Warm up",
+    "Warm-up",
+    "Strategies",
+    "Focus skill",
+    "Target language",
+    "Concepts",
+    "Implementation",
+    "Task 1",
+    "Materials",
+    "التمهيد",
+    "التهيئة",
+    "المفاهيم"
+   ]
+  },
+  "objectivesAlt": {
+   "start": [
+    "To scan",
+    "To use",
+    "To express",
+    "To identify",
+    "To recognize"
+   ],
+   "end": [
+    "To Start",
+    "Warm up",
+    "Strategies"
+   ]
+  },
+  "warmUp": {
+   "start": [
+    "To Start:",
+    "To Start",
+    "Warm up Activity",
+    "Warm-up Activity",
+    "Warm up:",
+    "Warm-up:",
+    "التهيئة",
+    "التمهيد"
+   ],
+   "end": [
+    "Strategies",
+    "Implementation",
+    "Task 1",
+    "School Activities",
+    "Lesson Procedures",
+    "Materials",
+    "Formative",
+    "Activity 1",
+    "إجراءات سير الدرس"
+   ]
+  },
+  "procedures": {
+   "start": [
+    "School Activities / Lesson Procedures",
+    "Lesson Procedures",
+    "School Activities",
+    "Implementation of Approaches",
+    "Implementation of Approaches / Activities",
+    "Task 1:",
+    "Task 1",
+    "إجراءات سير الدرس",
+    "الأنشطة"
+   ],
+   "end": [
+    "Formative Assessment",
+    "Formative assessment",
+    "Enrichment",
+    "Finishing the lesson",
+    "Closing Assessment",
+    "Homework",
+    "Teacher's Comments",
+    "التقويم التكويني"
+   ]
+  },
+  "formative": {
+   "start": [
+    "Formative Assessment",
+    "Formative assessment",
+    "التقويم التكويني"
+   ],
+   "end": [
+    "Closing Assessment",
+    "Summative",
+    "Finishing the lesson",
+    "Enrichment",
+    "Homework",
+    "Teacher's Comments",
+    "التقويم الختامي",
+    "Closing"
+   ]
+  },
+  "closing": {
+   "start": [
+    "Closing Assessment",
+    "Finishing the lesson",
+    "Summative Assessment",
+    "التقويم الختامي",
+    "Closing:"
+   ],
+   "end": [
+    "Homework",
+    "Teacher's Comments",
+    "Comments",
+    "Enrichment",
+    "Senior Teacher",
+    "الواجب"
+   ]
+  },
+  "concepts": {
+   "start": [
+    "Focus skill",
+    "Target language",
+    "Concepts",
+    "Key Vocabulary",
+    "المفاهيم"
+   ],
+   "end": [
+    "Aims",
+    "Objectives",
+    "To Start",
+    "Warm up",
+    "Strategies",
+    "Learning outcomes"
+   ]
+  },
+  "homework": {
+   "start": [
+    "Homework:",
+    "Homework",
+    "الواجب"
+   ],
+   "end": [
+    "Teacher's Comments",
+    "Teacher’s Comments",
+    "Comments",
+    "Senior Teacher",
+    "Supervisor"
+   ]
+  },
+  "comments": {
+   "start": [
+    "Teacher's Comments",
+    "Teacher’s Comments",
+    "Comments for the weekly",
+    "Comments:"
+   ],
+   "end": [
+    "Senior Teacher",
+    "Supervisor",
+    "Signature"
+   ]
+  }
+ },
+ "fallbackProceduresMax": 8000,
+ "fallbackObjectivesLine": "See lesson procedures (imported from file).",
+ "noTextLayerMessage": "هذا الملف PDF بصور فقط ولا يحتوي طبقة نص، لذلك لا يمكن استيراد التحضير منه. صدّره من Word بصيغة .docx أو .txt.",
+ "legacyDocMessage": "ملف Word القديم (.doc) لا يمكن قراءته. افتحه في Word واحفظه بصيغة .docx أو .txt ثم أعد الاستيراد.",
+ "unsupportedMessage": "تعذر قراءة هذا الملف. استخدم .TXT أو .DOCX أو .PDF."
+}
