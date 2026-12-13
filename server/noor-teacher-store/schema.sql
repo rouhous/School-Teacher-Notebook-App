@@ -51,8 +51,8 @@ begin
   values (p_subject, p_noor_uid)
   on conflict (subject) do nothing;
 
-  select coalesce(payload,'{}'::jsonb) || p_patch into merged
-    from public.noor_teacher_store where subject = p_subject for update;
+  select coalesce(s.payload,'{}'::jsonb) || p_patch into merged
+    from public.noor_teacher_store s where s.subject = p_subject for update;
 
   -- القيمة null في الدفعة تعني: احذف هذا المفتاح.
   select coalesce(jsonb_object_agg(key, value), '{}'::jsonb) into merged
@@ -64,11 +64,11 @@ begin
   size := pg_column_size(merged);
   if size > max_bytes then raise exception 'record_too_large'; end if;
 
-  update public.noor_teacher_store
-     set payload = merged, bytes = size, revision = revision + 1,
-         updated_at = now(), noor_uid = coalesce(p_noor_uid, noor_uid)
-   where subject = p_subject
-   returning revision into rev;
+  update public.noor_teacher_store s
+     set payload = merged, bytes = size, revision = s.revision + 1,
+         updated_at = now(), noor_uid = coalesce(p_noor_uid, s.noor_uid)
+   where s.subject = p_subject
+   returning s.revision into rev;
 
   return query select rev, size;
 end $$;
@@ -76,8 +76,8 @@ end $$;
 create or replace function public.noor_store_get(p_subject text)
 returns table(revision integer, payload jsonb, bytes integer, updated_at timestamptz)
 language sql security definer set search_path = public as $$
-  select revision, payload, bytes, updated_at
-    from public.noor_teacher_store where subject = p_subject;
+  select s.revision, s.payload, s.bytes, s.updated_at
+    from public.noor_teacher_store s where s.subject = p_subject;
 $$;
 
 -- فهرس كتاب: أول من يكتبه يملكه، وغيره يقرأ فقط (لا يمكن أن يفسده معلم آخر).
@@ -89,7 +89,7 @@ declare size integer; owner text;
 begin
   if p_book_key is null or length(p_book_key) < 4 then raise exception 'bad_book'; end if;
   if pg_column_size(p_payload) > 512*1024 then raise exception 'book_too_large'; end if;
-  select subject into owner from public.noor_book_store where book_key = p_book_key;
+  select b.subject into owner from public.noor_book_store b where b.book_key = p_book_key;
   if owner is not null and owner <> p_subject then raise exception 'book_owned'; end if;
   size := pg_column_size(p_payload);
   insert into public.noor_book_store(book_key, subject, pages, payload, bytes, updated_at)
@@ -97,14 +97,17 @@ begin
   on conflict (book_key) do update
      set pages = excluded.pages, payload = excluded.payload,
          bytes = excluded.bytes, updated_at = now();
+  -- 2.9.31: every table reference above is aliased, because a RETURNS TABLE out-parameter
+  -- (revision, bytes, pages, payload) collides with the column of the same name and
+  -- Postgres then refuses the whole function with 42702 ambiguous column reference.
   return query select size;
 end $$;
 
 create or replace function public.noor_book_get(p_book_key text)
 returns table(pages integer, payload jsonb, bytes integer, updated_at timestamptz)
 language sql security definer set search_path = public as $$
-  select pages, payload, bytes, updated_at
-    from public.noor_book_store where book_key = p_book_key;
+  select b.pages, b.payload, b.bytes, b.updated_at
+    from public.noor_book_store b where b.book_key = p_book_key;
 $$;
 
 revoke all on function public.noor_store_merge(text,jsonb,text)  from anon, authenticated;
