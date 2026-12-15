@@ -43,7 +43,7 @@
   function back(code){
     done=true;
     say('جارٍ الرجوع إلى التطبيق...');
-    var url=APP_SCHEME+'?code='+encodeURIComponent(code);
+    var url='https://rouhous.github.io/School-Teacher-Notebook-App/school-edition/app-auth.html?code='+encodeURIComponent(code);
     try{location.href=url}catch(e){}
     setTimeout(function(){
       if(!document.hidden){say('ما رجعناش للتطبيق تلقائيًا. اضغط هنا للرجوع.',true);
