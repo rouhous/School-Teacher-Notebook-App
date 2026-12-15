@@ -5061,6 +5061,7 @@ PAGES.portal={title:function(){return L('البوابة','Portal')},render:funct
  }
  var SELF_URL=location.origin+location.pathname;
  function openInChrome(){
+  try{if(window.AndroidBridge&&typeof window.AndroidBridge.openAuth==='function'){window.AndroidBridge.openAuth();return}}catch(e){}
   var url=SELF_URL;
   try{
    if(window.AndroidBridge&&typeof window.AndroidBridge.openLink==='function'){window.AndroidBridge.openLink(url);return}
@@ -5079,6 +5080,7 @@ PAGES.portal={title:function(){return L('البوابة','Portal')},render:funct
  }
  wireGoogleButton();
  function renderGoogle(){
+  if(window.AndroidBridge){return}
   if(!window.google||!window.google.accounts||!window.google.accounts.id){
    var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.defer=true;
    sc.onload=function(){renderGoogle()};
@@ -5121,6 +5123,26 @@ PAGES.portal={title:function(){return L('البوابة','Portal')},render:funct
   setStatus('');
   renderGoogle();
  })();
+
+ /* ---- native shell (WebView): sign-in runs in a Chrome Custom Tab, the code comes back by deep link ---- */
+ if(window.AndroidBridge){
+  window.daftarNativeSession=function(credential,data){
+   try{
+    if(!credential){setStatus('لم يصل اعتماد الدخول. أعد المحاولة.');return}
+    if(!data||data.approved!==true){setStatus('الحساب غير معتمد كمعلم. راجع إدارة المدرسة.');return}
+    setStatus('جارٍ فتح دفترك...');
+    enter(subOf(credential),credential);
+   }catch(e){setStatus('تعذر إكمال الدخول.')}
+  };
+  window.daftarNativeSessionError=function(kind){
+   setStatus(kind==='expired'?'انتهت صلاحية رمز الدخول. اضغط زر Google من جديد.':'تعذر الاتصال بخدمة الدخول. تحقق من الشبكة.');
+  };
+  try{
+   var _caps={};try{_caps=JSON.parse(window.AndroidBridge.caps?window.AndroidBridge.caps():'{}')}catch(e){}
+   window.daftarNativeCaps=_caps;
+   if(_caps.passkey!==true){var _pk=document.getElementById('gPasskey');if(_pk)_pk.style.display='none'}
+  }catch(e){}
+ }
 })();
 </script>
 </body>

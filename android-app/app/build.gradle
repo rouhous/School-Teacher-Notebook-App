@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.rouhous.schoolnotebook'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.rouhous.schoolnotebook'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0-native'
+    }
+    signingConfigs {
+        release {
+            // Never commit the keystore. Point these at the key kept outside the repo.
+            def keyFile = file(System.getenv('SCHOOL_NOTEBOOK_KEYSTORE') ?: 'school-notebook-release.jks')
+            if (keyFile.exists() && System.getenv('ANDROID_KEYSTORE_PASSWORD') && System.getenv('ANDROID_KEY_ALIAS')) {
+                storeFile keyFile
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD') ?: System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (signingConfigs.release.storeFile != null) signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+// No third-party dependencies: the sign-in happens in Chrome (Custom Tab), the widget is plain android.*.
+dependencies { }
