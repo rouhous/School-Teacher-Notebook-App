@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرجوع إلى التطبيق</title>
+</head>
+<body>
+<main style="max-width:420px;margin:15vh auto;padding:0 20px;text-align:center;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.9;color:#0f172a">
+<h1 style="font-size:18px;margin:0 0 12px">جارٍ الرجوع إلى التطبيق…</h1>
+<p style="margin:0 0 10px">إذا لم يرجع التطبيق تلقائيًا، اضغط الرابط:</p>
+<p style="margin:0"><a id="link" href="rouhousnotebook://auth">الرجوع إلى التطبيق</a></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var target='rouhousnotebook://auth'+(location.search||'');
+  document.getElementById('link').href=target;
+  location.href=target;
+})();
+</script>
+</body>
+</html>
