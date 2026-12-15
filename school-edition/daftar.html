@@ -327,7 +327,7 @@ body.daftar-gated{overflow:hidden}
   <h2>دفتر المعلم المدرسي</h2>
   <div class="g-sub">مدرسة وادي الحواسنة &middot; منصة إلكترونية لتنظيم عمل المعلمين</div>
   <div class="g-rule"></div>
-  <div id="gBtnHolder"></div>
+  <div id="gBtnHolder"><button class="g-btn" id="gGoogle" type="button">تسجيل الدخول بجوجل</button></div>
   <button class="g-btn" id="gPasskey" type="button">&#128070; الدخول بالبصمة / Face ID</button>
   <div class="g-status" id="gStatus">جارٍ التحقق من حساب المعلم...</div>
   <a class="g-link" href="./teacher-registration.html">إنشاء حساب معلم جديد</a>
@@ -5059,11 +5059,30 @@ PAGES.portal={title:function(){return L('البوابة','Portal')},render:funct
   }
   return true;
  }
+ var SELF_URL=location.origin+location.pathname;
+ function openInChrome(){
+  var url=SELF_URL;
+  try{
+   if(window.AndroidBridge&&typeof window.AndroidBridge.openLink==='function'){window.AndroidBridge.openLink(url);return}
+  }catch(e){}
+  try{
+   var w=window.open(url,'_blank');
+   if(w){return}
+  }catch(e){}
+  try{location.href=url}catch(e){}
+ }
+ function wireGoogleButton(){
+  var b=document.getElementById('gGoogle');
+  if(!b||b.getAttribute('data-wired')==='1')return;
+  b.setAttribute('data-wired','1');
+  b.addEventListener('click',function(){setStatus('جارٍ فتح صفحة الدخول في Chrome...');openInChrome()});
+ }
+ wireGoogleButton();
  function renderGoogle(){
   if(!window.google||!window.google.accounts||!window.google.accounts.id){
    var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.defer=true;
    sc.onload=function(){renderGoogle()};
-   sc.onerror=function(){setStatus('تعذر الاتصال بخدمة Google. تحقق من الاتصال ثم أعد تحميل الصفحة.')};
+   sc.onerror=function(){setStatus('الدخول بجوجل يفتح في Chrome. اضغط الزر.')};
    document.head.appendChild(sc);
    return;
   }
@@ -5076,6 +5095,8 @@ PAGES.portal={title:function(){return L('البوابة','Portal')},render:funct
    }catch(e){setStatus(e.message||'تعذر التحقق من الحساب.')}
   }});
   google.accounts.id.renderButton(holder,{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'rectangular',width:300,locale:'ar'});
+  try{var fb=document.getElementById('gGoogle');if(fb)fb.style.display='none'}catch(e){}
+  setStatus('');
  }
  document.getElementById('gPasskey').addEventListener('click',async function(){
   try{
