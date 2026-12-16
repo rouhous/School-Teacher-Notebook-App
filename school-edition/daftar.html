@@ -352,7 +352,7 @@ body.daftar-gated{overflow:hidden}
 <div class="header-top">
 <div><h1 id="appTitle">دفتر المعلم المدرسي</h1><div class="sub" id="headerSub"></div></div>
 <div class="header-actions">
-<button class="icon-btn" onclick="D.openSite()" title="موقعي · rouhous.github.io" aria-label="موقعي">🏠</button>
+<button class="icon-btn" onclick="D.openSite()" title="موقعي · rouhous.com" aria-label="موقعي">🏠</button>
 <button class="icon-btn" onclick="openM('settings')">⚙️</button>
 </div>
 </div>
@@ -4134,7 +4134,7 @@ D.printBlob=async function(blob,name){
   D.saveBlob(blob,name);
 };
 D.openLink=function(u){if(AB&&AB.openLink)AB.openLink(u);else window.open(u,'_blank')};
-D.openSite=function(){if(AB&&AB.openHomeSite)AB.openHomeSite();else window.open('https://rouhous.github.io/','_blank')};
+D.openSite=function(){if(AB&&AB.openHomeSite)AB.openHomeSite();else window.open('https://rouhous.com/','_blank')};
 
 /* ---------- first-run ---------- */
 function needOnboard(){return !db.onboarded&&!db.teacherName&&!db.classes.length&&!db.schedule.length}
@@ -4978,7 +4978,7 @@ D.rOut=async function(kind){
 var LINKS=[['البوابة التعليمية','Educational portal','https://moe.gov.om/Portal/Services/UserLoginnew.aspx'],['الدرجات','Grades site','https://moe.gov.om/SMS/ExamsUI/MarksDataEntry.aspx'],['نور','Noor','https://lms.moe.gov.om/'],['مورد','Mawrid','https://pext-hrss.mol.gov.om/OA_HTML/AppsLocalLogin.jsp'],['إجادة','Ejada','https://ejada.gov.om/Auth/login']];
 PAGES.portal={title:function(){return L('البوابة','Portal')},render:function(el){
   var h='';LINKS.forEach(function(l,i){h+='<button class="dpb '+(i===0?'pri':'')+'" onclick="D.openLink(\''+l[2]+'\')">'+L(l[0],l[1])+'</button>'});
-  h+='<button class="dpb" style="margin-top:4px" onclick="D.openSite()">'+L('موقع المعلم (rouhous.github.io)','Teacher site (rouhous.github.io)')+'</button>';
+  h+='<button class="dpb" style="margin-top:4px" onclick="D.openSite()">'+L('موقع المعلم (rouhous.com)','Teacher site (rouhous.com)')+'</button>';
   h+='<div class="dp-card" style="margin-top:14px;text-align:center"><div class="dp-info" style="margin-bottom:6px">'+L('عن التطبيق','About the app')+'</div>'+
   '<div class="dp-sub" style="line-height:1.8;font-size:.82rem">'+L('دفتر المعلم الرقمي · الإصدار 1.0','Digital Teacher Notebook · version 1.0')+'<br>'+L('تطوير وملكية: Houssem Rouatbi (rouhous)','Developed and owned by Houssem Rouatbi (rouhous)')+'<br>'+L('© 2026 جميع الحقوق محفوظة. لا يجوز نسخ التطبيق أو إعادة توزيعه دون إذن المالك.','© 2026 All rights reserved. The app may not be copied or redistributed without the owner\'s permission.')+'<br>'+L('بياناتك محفوظة على هاتفك فقط، والتطبيق لا يحفظ كلمات المرور.','Your data stays on your phone. The app never stores passwords.')+'</div></div>';
   el.innerHTML=h;
