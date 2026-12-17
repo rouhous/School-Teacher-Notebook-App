@@ -6375,6 +6375,12 @@ button[onclick*="openM('addClass'"],button[onclick*="openM('importSched'"],butto
 button[onclick*="openM('addStu'"],button[onclick*="openM('editStu'"],button[onclick*="openM('editClass'"],button[onclick*="openM('importStu'"],button[onclick*="openM('editSchedule'"],button[onclick*="openM('schedGrid'"]{display:none!important}
 </style>
 <script id="web-ported-auto">
+function assessmentHasRecordedMarks(a){
+  if(!a||!a.id)return false;
+  var g=db.grades||{}, p=String(a.id)+'_';
+  for(var k in g){ if(Object.prototype.hasOwnProperty.call(g,k) && k.indexOf(p)===0){ var v=g[k]; if(v!==undefined&&v!==null&&String(v).trim()!=='') return true } }
+  return false;
+}
 function ministry2026UpdateClass(classId){
  const c=(db.classes||[]).find(x=>String(x.id)===String(classId));
  if(!c)return {status:'skip'};
