@@ -1,5 +1,5 @@
 const CACHE_PREFIX='school-pwa-';
-const CACHE_NAME='school-pwa-20261204-addons';
+const CACHE_NAME='school-pwa-20261217-grades';
 const SHELL=['./','./index.html','./manifest.webmanifest','./assets/school-icon-192.png','./assets/school-icon-512.png','./assets/school-home-reference-clean1.png','./assets/school-home-reference-clean2.png','./assets/school-home-approved.png','./school-edition/school-notebook.html','./school-edition/update-banner.js','./school-edition/session-auth.js','./school-edition/offline-pin.js','./school-edition/passkey-auth.js','./school-edition/manifest.webmanifest'];
 const REQUIRED=['./','./index.html','./school-edition/school-notebook.html','./school-edition/update-banner.js','./school-edition/session-auth.js','./school-edition/offline-pin.js'];
 async function openBuildCache(){return caches.open(CACHE_NAME)}
@@ -8,6 +8,7 @@ self.addEventListener('install',event=>{
   const cache=await openBuildCache();
   await Promise.all(REQUIRED.map(path=>cache.add(new Request(path,{cache:'reload'}))));
   await Promise.allSettled(SHELL.filter(path=>!REQUIRED.includes(path)).map(path=>cache.add(new Request(path,{cache:'reload'}))));
+  await self.skipWaiting();
  })());
 });
 self.addEventListener('message',event=>{
@@ -27,7 +28,7 @@ self.addEventListener('fetch',event=>{
  const u=new URL(req.url);
  if(u.origin!==self.location.origin||!u.pathname.startsWith('/School-Teacher-Notebook-App/'))return;
  if(req.mode==='navigate'){
-  if(!['/School-Teacher-Notebook-App/','/School-Teacher-Notebook-App/index.html','/School-Teacher-Notebook-App/school-edition/school-notebook.html'].includes(u.pathname))return;
+  if(!['/School-Teacher-Notebook-App/','/School-Teacher-Notebook-App/index.html','/School-Teacher-Notebook-App/school-edition/school-notebook.html','/School-Teacher-Notebook-App/school-edition/daftar.html'].includes(u.pathname))return;
   event.respondWith((async()=>{
    const cache=await openBuildCache();
    try{
