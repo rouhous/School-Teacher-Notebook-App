@@ -686,9 +686,10 @@ window.closeWebSchoolPanel=function(){var p=document.getElementById('webSchoolPa
 <div id="sc-grades" class="screen">
 <div class="section-title"><span data-i18n="grades">رصد الدرجات</span>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
-<button class="btn btn-ghost btn-sm grades-mini" onclick="openM('importGrades')">استيراد</button>
-<button class="btn btn-ghost btn-sm grades-mini" onclick="exportGradesXlsx()" title="Excel XLSX">تصدير</button>
 <button class="btn btn-ghost btn-sm grades-mini" onclick="saveGradesNow()">حفظ</button>
+<button class="btn btn-ghost btn-sm grades-mini" onclick="exportGradesXlsx()" title="Excel XLSX">تصدير</button>
+<button class="btn btn-ghost btn-sm grades-mini" onclick="openM('importGrades')">استيراد</button>
+<button class="btn btn-ghost btn-sm grades-mini" onclick="dpOpen('sendGrades')">تجهيز الدرجات</button>
 <button class="btn btn-primary btn-sm" onclick="openM('addAssess')" data-i18n="addAssess">+ تقييم</button>
 </div></div>
 <button class="btn btn-primary btn-block grades-portal-wide" type="button" onclick="sendGradesToPortal()">إرسال إلى البوابة</button>
@@ -1442,6 +1443,12 @@ function saveGradesNow(){
   try{toast(db.lang==='ar'?'تم الحفظ':'Saved')}catch(e){}
 }
 function sendGradesToPortal(){
+  var url='https://moe.gov.om/SMS/ExamsUI/MarksDataEntry.aspx';
+  try{if(window.AndroidBridge&&AndroidBridge.openLink){AndroidBridge.openLink(url);return}}catch(e){}
+  try{var w=window.open(url,'_blank','noopener');if(w)return}catch(e){}
+  try{location.href=url}catch(e){}
+}
+function sendGradesToBridge(){
   var ar=db.lang!=='en';
   var cid=(document.getElementById('gradeClass')||{}).value||'';
   var chosen=(db.assessments||[]).filter(function(a){return String(a.classId)===String(cid)})
@@ -4594,7 +4601,6 @@ window.renderHome=function(){
     h+='<div class="card" id="school-managed-schedule"><h3 style="text-align:center;margin-bottom:12px">'+L('الجدول الأسبوعي المعتمد','Approved weekly timetable')+'</h3>'+tools+'<div style="width:100%;overflow-x:auto">'+buildScheduleTableHTML()+'</div></div>';
   }
   else{h+='<div class="card" style="text-align:center"><p style="margin-bottom:10px;font-weight:700">'+L('أضف جدولك من الإعدادات','Add your schedule in Settings')+'</p><button class="dpb pri" style="margin:0" onclick="dpOpen(\'settings\')">'+L('الإعدادات','Settings')+'</button></div>'}
-  h+='<button class="dpb pri" style="margin-bottom:12px" onclick="dpOpen(\'sendGrades\')">'+webSendIcon()+L('تجهيز الدرجات','Prepare the grades')+'</button>';
   var cur=D.currentLesson();
   if(cur){
     var l=cur.l,c=l.cls,tag=cur.state==='now'?L('الحصة الحالية','Current lesson'):cur.state==='next'?L('الحصة القادمة','Next lesson'):L('آخر حصة اليوم','Last lesson today');
@@ -5458,7 +5464,6 @@ PAGES.portal={title:function(){return L('البوابة','Portal')},render:funct
   var h='';LINKS.forEach(function(l,i){h+='<button class="dpb '+(i===0?'pri':'')+'" onclick="D.openLink(\''+l[2]+'\')">'+L(l[0],l[1])+'</button>'});
   h+='<button class="dpb" onclick="dpOpen(\'addons\')">'+'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:7px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>'+L('مكتبة الإضافات','Extensions library')+'</button>';
   h+='<button class="dpb" onclick="D.openLink(\'https://notebook.rouhous.com/school-edition/founder-dashboard.html\')">'+'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:7px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3.5 19 6v5.5c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6l7-2.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>'+L('بوابة المدير','Manager portal')+'</button>';
-  h+='<button class="dpb pri" style="margin-top:8px" onclick="dpOpen(\'sendGrades\')">'+'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:7px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M12 16.5V8"/><path d="M8.5 11.5 12 8l3.5 3.5"/></svg>'+L('درجات الدفتر','Notebook grades')+'</button>';
   h+='<button class="dpb" style="margin-top:4px" onclick="D.openSite()">'+L('موقع المعلم (www.rouhous.com)','Teacher site (www.rouhous.com)')+'</button>';
   h+='<div class="dp-card" style="margin-top:14px;text-align:center"><div class="dp-info" style="margin-bottom:6px">'+L('عن التطبيق','About the app')+'</div>'+
   '<div class="dp-sub" style="line-height:1.8;font-size:.82rem">'+L('دفتر المعلم الرقمي','Digital Teacher Notebook')+APP_VERSION_SUFFIX()+'<br>'+L('تطوير وملكية: Houssem Rouatbi (rouhous)','Developed and owned by Houssem Rouatbi (rouhous)')+'<br>'+L('© 2026 جميع الحقوق محفوظة. لا يجوز نسخ التطبيق أو إعادة توزيعه دون إذن المالك.','© 2026 All rights reserved. The app may not be copied or redistributed without the owner\'s permission.')+'<br>'+L('بياناتك محفوظة على هاتفك فقط، والتطبيق لا يحفظ كلمات المرور.','Your data stays on your phone. The app never stores passwords.')+'</div>'+'<button class="dpb" style="margin-top:10px" onclick="D.openLink(\'https://rouhous.com/privacy.html\')">'+L('سياسة الخصوصية','Privacy policy')+'</button>'+
@@ -7827,9 +7832,10 @@ window.schoolPrepareOffline=async function(){
    var cols=all.filter(function(a){return !isExam(a)}), exams=all.filter(isExam);
    if(!students.length||!cols.length)return null;
    var h='<div class="wgm-bar">'
-     +'<button type="button" class="btn btn-outline btn-sm" id="wgmImport">'+L('استيراد','Import')+'</button>'
-     +'<button type="button" class="btn btn-outline btn-sm" id="wgmExport">'+L('تصدير','Export')+'</button>'
      +'<button type="button" class="btn btn-primary btn-sm" id="wgmSave">'+L('حفظ','Save')+'</button>'
+     +'<button type="button" class="btn btn-outline btn-sm" id="wgmExport">'+L('تصدير','Export')+'</button>'
+     +'<button type="button" class="btn btn-outline btn-sm" id="wgmImport">'+L('استيراد','Import')+'</button>'
+     +'<button type="button" class="btn btn-outline btn-sm" id="wgmPrepare">'+L('تجهيز الدرجات','Prepare the grades')+'</button>'
      +'<span class="wgm-hint">'+L('Enter أو Tab ينقلك للخانة التالية في نفس الصف','Enter or Tab moves to the next cell in the row')+'</span></div>';
    h+='<div class="wgm-wrap"><table class="wgm"><thead><tr><th class="wgm-name">'+L('التلميذ','Student')+'</th>';
    cols.forEach(function(a){h+='<th title="'+esc(a.name)+'">'+esc(a.name)+'<br><small>/'+(Number(a.max)||0)+'</small></th>'});
@@ -7874,6 +7880,8 @@ window.schoolPrepareOffline=async function(){
    if(exp)exp.addEventListener('click',function(){try{exportGradesXlsx()}catch(e){}});
    var imp=document.getElementById('wgmImport');
    if(imp)imp.addEventListener('click',function(){try{openM('importGrades')}catch(e){}});
+   var prep=document.getElementById('wgmPrepare');
+   if(prep)prep.addEventListener('click',function(){try{dpOpen('sendGrades')}catch(e){}});
    var portal=document.getElementById('wgmPortal');
    if(portal)portal.addEventListener('click',function(){try{sendGradesToPortal()}catch(e){}});
    t.querySelectorAll('input').forEach(function(inp){
@@ -7922,17 +7930,25 @@ window.schoolPrepareOffline=async function(){
   #webGradesMatrix .wgm-wrap{overflow:auto;max-height:calc(100vh - 250px);border:1px solid #cfe3dc;border-radius:12px;background:#fff}
   #webGradesMatrix table.wgm{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:.85rem}
   #webGradesMatrix .wgm th,#webGradesMatrix .wgm td{border-bottom:1px solid #e8f1ec;padding:6px 8px;text-align:center;white-space:nowrap}
-  #webGradesMatrix .wgm thead th{position:sticky;top:0;background:#eef7f3;color:#075b47;font-weight:800;z-index:2}
-  #webGradesMatrix .wgm .wgm-name{position:sticky;inset-inline-start:0;background:#fff;text-align:start;font-weight:700;width:22%;min-width:0;white-space:normal;z-index:3;overflow-wrap:anywhere}
+  #webGradesMatrix .wgm thead th{position:sticky;top:0;background:#eef7f3;color:#075b47;font-weight:800;z-index:2;padding:6px 3px;font-size:.7rem;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+  #webGradesMatrix .wgm .wgm-name{position:sticky;inset-inline-start:0;background:#fff;text-align:start;font-weight:700;width:15%;min-width:0;white-space:normal;z-index:3;overflow-wrap:anywhere}
   #webGradesMatrix .wgm thead .wgm-name{background:#eef7f3;z-index:4}
   #webGradesMatrix .wgm tbody tr:nth-child(even) .wgm-name{background:#fafdfb}
   #webGradesMatrix .wgm .wgm-name small{display:block;color:#7b8d84;font-weight:600;font-size:.72rem}
-  #webGradesMatrix .wgm input{width:100%;max-width:88px;box-sizing:border-box;padding:6px 4px;border:1px solid #cfe3dc;border-radius:8px;text-align:center;font-family:inherit;font-size:.85rem;background:#fff}
+  #webGradesMatrix .wgm input{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:6px 3px;border:1px solid #cfe3dc;border-radius:8px;text-align:center;font-family:inherit;font-size:.85rem;background:#fff}
   #webGradesMatrix .wgm input:focus{outline:2px solid #0a6b55;outline-offset:1px}
   #webGradesMatrix .wgm .wgm-exam{background:#fffbeb}
   #webGradesMatrix .wgm .wgm-tot{background:#ecfdf5;font-weight:800;color:#075b47}
   #webGradesMatrix .wgm-foot th,#webGradesMatrix .wgm-foot td{position:sticky;bottom:0;background:#f1f7f4;font-weight:800}
   #webGradesMatrix .wgm-empty{padding:14px;border:1px dashed #cfe3dc;border-radius:12px;color:#64748b;text-align:center}
+}
+
+<style id="grades-phone-scroll">
+@media (max-width:999px){
+  #gradesBody .grade-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #gradesBody .grade-table th:first-child,
+  #gradesBody .grade-table td:first-child{position:sticky;inset-inline-start:0;background:#fff;z-index:3}
+  #gradesBody .grade-table thead th:first-child{background:#eef7f3;z-index:4}
 }
 </style>
 </body></html>
