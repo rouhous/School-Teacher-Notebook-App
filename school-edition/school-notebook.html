@@ -79,6 +79,64 @@ async function schoolNotebookPasskeyToken(){
  };
 })();
 </script>
+<script id="web-noor-grades-bridge">
+/* 0.10.27-web — جسر «تجهيز الدرجات» إلى إضافة نور (البروتوكول الرسمي v1).
+   صفحة ← إضافة: postMessage(JSON.stringify({type:'TEACHER_NOTEBOOK_NOOR_EXPORT',payload}), origin)
+   إضافة ← صفحة: TEACHER_NOTEBOOK_NOOR_ACK{count} أو TEACHER_NOTEBOOK_NOOR_ERROR{message} — مهلة 8 ثوانٍ. */
+window.SCHOOL_NOOR_SCHEMA='teacher-notebook-noor-v1';
+window.SCHOOL_NOOR_MIN_VERSION='2.9.40';
+window.__noorAddonVersion='';
+window.__noorInstallId='';
+window.__noorPending=null;
+function noorTargetOrigin(){return location.protocol==='file:'?'*':location.origin}
+function noorPost(obj){try{window.postMessage(JSON.stringify(obj),noorTargetOrigin());return true}catch(e){return false}}
+window.schoolNoorAddonVersion=function(){return window.__noorAddonVersion||''};
+window.schoolNoorTeacherId=function(){
+  try{
+    var sub=sessionStorage.getItem('school-notebook-passkey-subject-v1')||localStorage.getItem('school-notebook-passkey-subject-v1');
+    if(sub)return String(sub);
+    var cred=(typeof schoolAuthRestore==='function')?schoolAuthRestore():null;
+    if(!cred)return '';
+    var part=String(cred).split('.')[1]; if(!part)return '';
+    part=part.replace(/-/g,'+').replace(/_/g,'/');
+    var json=JSON.parse(decodeURIComponent(escape(atob(part))));
+    return String(json.sub||'');
+  }catch(e){return ''}
+};
+window.schoolNoorSendIdentity=function(){
+  if(document.getElementById('schoolAuthCover'))return false;
+  var teacherId=window.schoolNoorTeacherId(); if(!teacherId)return false;
+  var msg={type:'STN_NOOR_ACTIVE_TEACHER',teacherId:teacherId,installId:window.__noorInstallId||''};
+  try{var permit=localStorage.getItem('school-notebook-permit-v1');if(permit)msg.permit=permit}catch(e){}
+  return noorPost(msg);
+};
+try{
+  window.addEventListener('message',function(ev){
+    if(ev.source!==window)return;
+    var d=ev.data; if(typeof d==='string'){try{d=JSON.parse(d)}catch(e){return}}
+    if(!d||typeof d!=='object')return;
+    if(d.type==='STN_NOOR_ADDON_CONNECTED'){window.__noorAddonVersion=String(d.version||'');try{D.sgAddonState&&D.sgAddonState()}catch(e){};return}
+    if(d.type==='STN_NOOR_WHOAMI'){window.__noorInstallId=String(d.installId||'');window.schoolNoorSendIdentity();return}
+    if(d.type==='TEACHER_NOTEBOOK_NOOR_ACK'||d.type==='TEACHER_NOTEBOOK_NOOR_ERROR'){
+      var r=d.type==='TEACHER_NOTEBOOK_NOOR_ACK'?{ok:true,count:Number(d.count)||0}:{ok:false,message:String(d.message||'')};
+      if(window.__noorPending){var pen=window.__noorPending;window.__noorPending=null;clearTimeout(pen.timer);pen.resolve(r)}
+      return;
+    }
+  });
+}catch(e){}
+window.sendGradesToNoorExtension=function(payload){
+  return new Promise(function(resolve){
+    var p=payload;
+    if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}
+    if(!p||!p.schema){resolve({ok:false,message:'bad_payload'});return}
+    if(window.__noorPending){try{clearTimeout(window.__noorPending.timer)}catch(e){};window.__noorPending=null}
+    var done=false;
+    var timer=setTimeout(function(){if(done)return;done=true;window.__noorPending=null;resolve({ok:false,timeout:true,message:'no_reply'})},8000);
+    window.__noorPending={timer:timer,resolve:function(r){if(done)return;done=true;resolve(r)}};
+    if(!noorPost({type:'TEACHER_NOTEBOOK_NOOR_EXPORT',payload:p})){clearTimeout(timer);window.__noorPending=null;resolve({ok:false,message:'post_failed'})}
+  });
+};
+</script>
 <style>#appLock{display:none!important}#schoolAuthCover{position:fixed;inset:0;background:#f1f6f5;z-index:2147483646;display:grid;place-items:center;padding:24px;font:18px Tahoma;color:#075d4e;text-align:center}#schoolAuthCover a{color:#075d4e}</style><script>
 /* ===== دفتر المعلم المدرسي: نسخة من جاهز للدفتر، باسم المدرسة وألوانها، وبياناتها من الخادم ===== */
 (function(){
@@ -1292,6 +1350,7 @@ function loadGrades(){
   const assesses=db.assessments.filter(a=>a.classId===cid);
   const students=db.students.filter(s=>s.classId===cid);
   const body=document.getElementById('gradesBody');
+  bindGradeEnterNav();
   if(!assesses.length){body.innerHTML=`<div class="empty"><div class="icon">📊</div><p>${t('grades')}</p><button class="btn btn-primary" onclick="openM('addAssess')">${t('addAssess')}</button></div>`;return}
   if(!students.length){body.innerHTML=`<div class="empty"><p>${t('students')}</p></div>`;return}
   // Group: continuous sub-sections, finals, others
@@ -1310,20 +1369,20 @@ function loadGrades(){
   ordered.forEach(a=>{const short=a.name.length>14?a.name.slice(0,12)+'…':a.name;h+='<th style="background:#f0f9ff" title="'+escHTML(a.name)+'">'+escHTML(short)+'<br><small>/'+a.max+'</small></th>'});
   if(finals.length){finals.forEach(a=>{const short=a.name.length>14?a.name.slice(0,12)+'…':a.name;h+='<th style="background:#fffbeb" title="'+escHTML(a.name)+'">'+escHTML(short)+'<br><small>/'+a.max+'</small></th>'})}
   h+='</tr></thead><tbody>';
-  students.forEach(st=>{
+  students.forEach((st,si)=>{
     let contSum=0, finalSum=0;
     h+='<tr><td style="text-align:start;font-weight:700">'+escHTML(st.name)+'</td>';
     ordered.forEach(a=>{
       const k=a.id+'_'+st.id; const v=db.grades[k];
       if(v!==undefined)contSum+=parseFloat(v)||0;
-      h+='<td><input class="'+(v===undefined?'missing-grade':'')+'" type="number" min="0" max="'+a.max+'" step="0.5" value="'+(v!==undefined?v:'')+'" onchange="setG(\''+a.id+'\',\''+st.id+'\',this.value);loadGrades()"></td>';
+      h+='<td><input class="'+(v===undefined?'missing-grade':'')+'" data-aid="'+a.id+'" data-sid="'+st.id+'" enterkeyhint="'+(si===students.length-1?'done':'next')+'" inputmode="decimal" type="number" min="0" max="'+a.max+'" step="0.5" value="'+(v!==undefined?v:'')+'" onchange="setG(\''+a.id+'\',\''+st.id+'\',this.value);loadGrades()"></td>';
     });
     h+='<td style="font-weight:800;color:var(--ok);background:#ecfdf5">'+contSum.toFixed(1)+'</td>';
     if(finals.length){
       finals.forEach(a=>{
         const k=a.id+'_'+st.id; const v=db.grades[k];
         if(v!==undefined)finalSum+=parseFloat(v)||0;
-        h+='<td><input class="'+(v===undefined?'missing-grade':'')+'" type="number" min="0" max="'+a.max+'" step="0.5" value="'+(v!==undefined?v:'')+'" onchange="setG(\''+a.id+'\',\''+st.id+'\',this.value);loadGrades()"></td>';
+        h+='<td><input class="'+(v===undefined?'missing-grade':'')+'" data-aid="'+a.id+'" data-sid="'+st.id+'" enterkeyhint="'+(si===students.length-1?'done':'next')+'" inputmode="decimal" type="number" min="0" max="'+a.max+'" step="0.5" value="'+(v!==undefined?v:'')+'" onchange="setG(\''+a.id+'\',\''+st.id+'\',this.value);loadGrades()"></td>';
       });
     } else {
       h+='<td style="color:#94a3b8">—</td>';
@@ -1376,6 +1435,33 @@ function zoomGrades(z){
 }
 function zoomGradesStep(delta){
   zoomGrades((window._gradeZoom||0.75)+delta);
+}
+function gradeInputsSameAid(aid){
+  return Array.from(document.querySelectorAll('#gradesBody input[data-aid]')).filter(i=>i.getAttribute('data-aid')===aid);
+}
+function bindGradeEnterNav(){
+  const body=document.getElementById('gradesBody');
+  if(!body||body.dataset.enterNav==='1')return;
+  body.dataset.enterNav='1';
+  body.addEventListener('keydown',function(ev){
+    const el=ev.target;
+    if(!el||el.tagName!=='INPUT'||ev.key!=='Enter')return;
+    ev.preventDefault();
+    const aid=el.getAttribute('data-aid'),sid=el.getAttribute('data-sid');
+    if(!aid||!sid){el.blur();return}
+    const a=(db.assessments||[]).find(x=>x.id===aid);
+    const raw=String(el.value||'').trim();
+    const n=raw===''?null:Number(raw);
+    if(raw!==''&&(!Number.isFinite(n)||n<0||(a&&n>Number(a.max)))){setG(aid,sid,el.value);return}
+    const all=gradeInputsSameAid(aid);
+    const i=all.indexOf(el);
+    const nextSid=(i>=0&&all[i+1])?all[i+1].getAttribute('data-sid'):null;
+    setG(aid,sid,el.value);
+    loadGrades();
+    const nxt=nextSid?document.querySelector('#gradesBody input[data-aid="'+aid+'"][data-sid="'+nextSid+'"]'):null;
+    if(nxt){try{nxt.focus();nxt.select()}catch(e){nxt.focus()}}
+    else if(document.activeElement&&document.activeElement.blur){document.activeElement.blur()}
+  });
 }
 function delAssess(id){
   if(!confirm(db.lang==='ar'?'حذف هذا التقييم ودرجاته؟':'Delete this assessment and its grades?'))return;
@@ -4480,6 +4566,7 @@ window.renderHome=function(){
     h+='<div class="card" id="school-managed-schedule"><h3 style="text-align:center;margin-bottom:12px">'+L('الجدول الأسبوعي المعتمد','Approved weekly timetable')+'</h3>'+tools+'<div style="width:100%;overflow-x:auto">'+buildScheduleTableHTML()+'</div></div>';
   }
   else{h+='<div class="card" style="text-align:center"><p style="margin-bottom:10px;font-weight:700">'+L('أضف جدولك من الإعدادات','Add your schedule in Settings')+'</p><button class="dpb pri" style="margin:0" onclick="dpOpen(\'settings\')">'+L('الإعدادات','Settings')+'</button></div>'}
+  h+='<button class="dpb pri" style="margin-bottom:12px" onclick="dpOpen(\'sendGrades\')">'+webSendIcon()+L('تجهيز الدرجات','Prepare the grades')+'</button>';
   var cur=D.currentLesson();
   if(cur){
     var l=cur.l,c=l.cls,tag=cur.state==='now'?L('الحصة الحالية','Current lesson'):cur.state==='next'?L('الحصة القادمة','Next lesson'):L('آخر حصة اليوم','Last lesson today');
@@ -4628,6 +4715,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)windo
 
 /* schedule */
 
+/* 0.10.27-web: أيقونة سهم الرفع داخل دائرة */
+function webSendIcon(){return '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:7px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M12 16.5V8"/><path d="M8.5 11.5 12 8l3.5 3.5"/></svg>'}
 /* 0.10.27-web: بطاقة الجدول المعتمد (نفس بطاقة الرئيسية) لصفحتَي الجدول والتوقيت في وضع المدرسة. */
 function webApprovedScheduleCard(){
   try{
@@ -5339,9 +5428,9 @@ PAGES.addons={title:function(){return L('الإضافات','Extensions')},render
 }};
 PAGES.portal={title:function(){return L('البوابة','Portal')},render:function(el){
   var h='';LINKS.forEach(function(l,i){h+='<button class="dpb '+(i===0?'pri':'')+'" onclick="D.openLink(\''+l[2]+'\')">'+L(l[0],l[1])+'</button>'});
-  h+='<button class="dpb" onclick="dpOpen(\'addons\')">'+L('🧩 مكتبة الإضافات','🧩 Extensions library')+'</button>';
-  h+='<button class="dpb" onclick="D.openLink(\'https://notebook.rouhous.com/school-edition/founder-dashboard.html\')">'+L('🛡️ بوابة المدير','🛡️ Manager portal')+'</button>';
-  h+='<button class="dpb pri" style="margin-top:8px" onclick="dpOpen(\'sendGrades\')">'+L('📤 إرسال الدرجات للبوابة','📤 Send grades to the portal')+'</button>';
+  h+='<button class="dpb" onclick="dpOpen(\'addons\')">'+'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:7px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>'+L('مكتبة الإضافات','Extensions library')+'</button>';
+  h+='<button class="dpb" onclick="D.openLink(\'https://notebook.rouhous.com/school-edition/founder-dashboard.html\')">'+'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:7px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3.5 19 6v5.5c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6l7-2.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>'+L('بوابة المدير','Manager portal')+'</button>';
+  h+='<button class="dpb pri" style="margin-top:8px" onclick="dpOpen(\'sendGrades\')">'+'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:7px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M12 16.5V8"/><path d="M8.5 11.5 12 8l3.5 3.5"/></svg>'+L('درجات الدفتر','Notebook grades')+'</button>';
   h+='<button class="dpb" style="margin-top:4px" onclick="D.openSite()">'+L('موقع المعلم (www.rouhous.com)','Teacher site (www.rouhous.com)')+'</button>';
   h+='<div class="dp-card" style="margin-top:14px;text-align:center"><div class="dp-info" style="margin-bottom:6px">'+L('عن التطبيق','About the app')+'</div>'+
   '<div class="dp-sub" style="line-height:1.8;font-size:.82rem">'+L('دفتر المعلم الرقمي','Digital Teacher Notebook')+APP_VERSION_SUFFIX()+'<br>'+L('تطوير وملكية: Houssem Rouatbi (rouhous)','Developed and owned by Houssem Rouatbi (rouhous)')+'<br>'+L('© 2026 جميع الحقوق محفوظة. لا يجوز نسخ التطبيق أو إعادة توزيعه دون إذن المالك.','© 2026 All rights reserved. The app may not be copied or redistributed without the owner\'s permission.')+'<br>'+L('بياناتك محفوظة على هاتفك فقط، والتطبيق لا يحفظ كلمات المرور.','Your data stays on your phone. The app never stores passwords.')+'</div>'+'<button class="dpb" style="margin-top:10px" onclick="D.openLink(\'https://rouhous.com/privacy.html\')">'+L('سياسة الخصوصية','Privacy policy')+'</button>'+
@@ -5351,7 +5440,7 @@ PAGES.portal={title:function(){return L('البوابة','Portal')},render:funct
 
 /* 0.10.20: إرسال الدرجات للبوابة — نفس سلوك 1.1.13: العناصر المعلّمة برك، الناقص = 0،
    ملخّص قبل التعبئة، و الحفظ في يد المعلم. */
-PAGES.sendGrades={title:function(){return L('إرسال الدرجات للبوابة','Send grades to the portal')},render:function(el){
+PAGES.sendGrades={title:function(){return L('درجات الدفتر','Notebook grades')},render:function(el){
   var clsOpts=(db.classes||[]).map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join('');
   el.innerHTML='<div class="dp-card"><div class="dp-lab">'+L('الصف','Class')+'</div>'
    +'<select id="sgClass" onchange="D.sgRenderItems()">'+clsOpts+'</select>'
@@ -5361,8 +5450,9 @@ PAGES.sendGrades={title:function(){return L('إرسال الدرجات للبو�
    +L('تُعبَّأ الخانة في الوزارة بمجموع العناصر المختارة محوَّلاً إلى 60. لا يُمَسّ الاختبار النهائي. الترتيب: ترتيب الدفتر (والرقم المدني أولاً إن وُجد)، والاسم الذي لا يطابق يبقى سطره فارغاً. الحفظ بيدك.',
       'The ministry box is filled with the sum of the selected items, scaled to 60. The final exam is not touched. Order: the notebook order (civil number first when present); a name that does not match leaves that row empty. You save yourself.')
    +'</div>'
-   +'<button class="dpb pri" style="margin-top:14px" onclick="D.sgSend()">'+L('افتح البوابة وعبّي','Open the portal and fill')+'</button></div>';
-  setTimeout(function(){try{D.sgRenderItems()}catch(e){}},0);
+   +'<div id="sgAddonState" class="dp-sub" role="status" style="margin-top:12px;line-height:1.8;font-weight:700"></div>'
+   +'<button class="dpb pri" style="margin-top:14px" onclick="D.sgSend()">'+L('تجهيز الدرجات','Prepare the grades')+'</button></div>';
+  setTimeout(function(){try{D.sgRenderItems()}catch(e){};try{D.sgAddonState()}catch(e){}},0);
   try{D.sgSaveSnapshot()}catch(e){}
 }};
 D.sgRenderItems=function(){
@@ -5372,6 +5462,12 @@ D.sgRenderItems=function(){
   box.innerHTML=items.length?items.map(function(a){
     return '<label style="display:flex;align-items:center;gap:8px;padding:6px 0"><input type="checkbox" class="sg-item" checked value="'+esc(a.id)+'"><span>'+esc(a.name)+' ('+esc(String(a.max))+')</span></label>';
   }).join(''):'<div class="dp-sub">'+L('لا توجد عناصر تقويم مستمر لهذا الصف','No continuous items for this class')+'</div>';
+};
+D.sgAddonState=function(){
+  var el=document.getElementById('sgAddonState'); if(!el)return;
+  var v=(typeof schoolNoorAddonVersion==='function')?schoolNoorAddonVersion():'';
+  el.textContent=L('التعبئة الآلية تحتاج إضافة نور \u200E2.9.40+\u200E أو تطبيق أندرويد محدّث.','Automatic filling needs the Noor add-on 2.9.40+ or an updated Android app.')+' · '+(v?L('إضافة نور متصلة: '+v,'Noor add-on connected: '+v):L('الإصدار المطلوب: \u200E2.9.40','Required version: 2.9.40'));
+  el.style.color=v?'#0f6b53':'#8a4a22';
 };
 D.sgSaveSnapshot=function(){
   try{
@@ -5384,43 +5480,50 @@ D.sgBuildPayload=function(cid,chosen){
   var c=cls(cid); if(!c)return null;
   var studs=(db.students||[]).filter(function(x){return String(x.classId)===String(cid)});
   if(!studs.length)return null;
-  var plan=[],noData=[];
-  studs.forEach(function(st){
-    var any=false;
-    var items=chosen.map(function(a){
+  var assessments=chosen.map(function(a){return {id:String(a.id),name:a.name,max:Number(a.max)||0}});
+  var missing=[];
+  var students=studs.map(function(st){
+    var grades={};
+    chosen.forEach(function(a){
       var g=(db.grades||{})[a.id+'_'+st.id];
-      var v=(g===undefined||g===null||String(g).trim()==='')?'0':String(g);
-      if(v!=='0')any=true;
-      return {name:a.name,max:Number(a.max)||0,value:v};
+      var v=(g===undefined||g===null||String(g).trim()==='')?'':String(g).trim();
+      if(v==='')missing.push({student:st.name,item:a.name});
+      else grades[String(a.id)]=Number(v);
     });
-    if(!any)noData.push(st.name);
-    plan.push({name:st.name,civil:String(st.studentNumber||''),items:items});
+    return {name:st.name,studentNumber:String(st.studentNumber||''),grades:grades};
   });
-  var payload={matchBy:'order',className:c.name,columnLabel:L('التقويم المستمر','Continuous assessment'),
-    targetMax:60,expectCount:studs.length,
-    items:chosen.map(function(a){return {name:a.name,max:Number(a.max)||0}}),students:plan};
-  return {payload:payload,noData:noData,count:studs.length,items:chosen.length};
+  if(missing.length)return {missing:missing};
+  return {payload:{schema:window.SCHOOL_NOOR_SCHEMA,exportedAt:new Date().toISOString(),
+    className:c.name,classId:String(cid),assessments:assessments,students:students},
+    count:studs.length,items:chosen.length};
 };
+
 D.sgSend=function(){
   var sel=document.getElementById('sgClass'); var cid=sel?sel.value:'';
   if(!cls(cid)){try{toast(L('اختر الصف','Pick a class'))}catch(e){}return}
-  if(!(window.AndroidBridge&&AndroidBridge.openMarksFill)){try{toast(L('هذه الميزة في تطبيق أندرويد فقط','Android app only'))}catch(e){}return}
   var chosen=[].slice.call(document.querySelectorAll('.sg-item')).filter(function(x){return x.checked})
-    .map(function(x){return (db.assessments||[]).filter(function(a){return a.id===x.value})[0]}).filter(Boolean);
-  if(!chosen.length){try{toast(L('اختر عنصر واحد على الأقل','Pick at least one item'))}catch(e){}return}
+    .map(function(x){return (db.assessments||[]).filter(function(a){return a.id===x.value})[0]}).filter(Boolean)
+    .filter(function(a){return !/الاختبار\s*النهائي|final\s*exam|semester\s*test|اختبار\s*الفصل/i.test(String(a.name||''))&&a.type!=='exam'});
+  if(!chosen.length){try{toast(L('اختر عنصر واحد على الأقل غير الاختبار النهائي','Pick at least one item (not the final exam)'))}catch(e){}return}
   var b=D.sgBuildPayload(cid,chosen);
   if(!b){try{toast(L('لا يوجد طلبة في هذا الصف','No students in this class'))}catch(e){}return}
-  D.sgSaveSnapshot();
-  if(b.noData.length){
-    /* ملخّص قبل التعبئة — حوار أندرويد عادي (sheet مو دايماً في نفس الـclosure). */
-    var msg=L('قبل التعبئة:\n','Before filling:\n')
-      +L(b.noData.length+' طالب بلا درجات ← تُحتسب 0.\n',b.noData.length+' student(s) with no grades → counted as 0.\n')
-      +L('العناصر المعلّمة: ','Selected items: ')+b.items+' · '+L('الطلبة: ','Students: ')+b.count+'\n'
-      +b.noData.slice(0,8).join('، ')+(b.noData.length>8?' …':'')+'\n\n'
-      +L('هل تريد المتابعة والتعبئة؟','Continue and fill?');
-    if(!window.confirm(msg))return;
+  if(b.missing&&b.missing.length){
+    var m=b.missing[0];
+    try{toast(L('أول خانة ناقصة: '+m.student+' — '+m.item+'. أكمل الدرجات قبل الإرسال.','First missing cell: '+m.student+' — '+m.item+'. Fill the grades before sending.'))}catch(e){}
+    return;
   }
-  try{AndroidBridge.openMarksFill(JSON.stringify(b.payload))}catch(e){}
+  D.sgSaveSnapshot();
+  var st=document.getElementById('sgAddonState');
+  if(st){st.textContent=L('جارٍ الإرسال إلى إضافة نور…','Sending to the Noor add-on…');st.style.color='#075d4e'}
+  var p=window.sendGradesToNoorExtension?window.sendGradesToNoorExtension(b.payload):Promise.resolve({ok:false,message:'no_bridge'});
+  Promise.resolve(p).then(function(r){
+    r=r||{};
+    var line;
+    if(r.ok){line=L('تم الإرسال — افتح صفحة الدرجات واضغط «تعبئة من الدفتر».','Sent — open the grades page and press "Fill from the notebook".')+' ('+(r.count||b.count)+')';if(st){st.textContent=line;st.style.color='#0f6b53'}}
+    else{line=r.timeout?L('الإضافة ما ردّتش. تأكد أن إضافة نور \\u200E2.9.40+\\u200E مفعّلة على هذا الموقع.','The add-on did not reply. Make sure the Noor add-on 2.9.40+ is enabled on this site.')
+      :L('تعذّر الإرسال إلى الإضافة'+(r.message?' ('+r.message+')':'')+'.','Could not send to the add-on'+(r.message?' ('+r.message+')':'')+'.');if(st){st.textContent=line;st.style.color='#8a4a22'}}
+    try{toast(line)}catch(e){}
+  });
 };
 D.sgGo=function(){
   var p=window.__sgPending; window.__sgPending=null;
@@ -7679,4 +7782,124 @@ window.schoolPrepareOffline=async function(){
 </script>
 <script defer src="./firefox-addon-install.js?v=20261117-member-compat"></script>
 <script defer src="./update-banner.js?v=20261128-fix-e"></script>
+<script id="web-grades-matrix">
+/* 0.10.27-web — جدول الدرجات العريض للكمبيوتر (≥1000px). التليفون و التابلت كما هما. */
+(function(){
+ var MIN=1000;
+ function isWide(){return window.innerWidth>=MIN}
+ function L(ar,en){try{return (typeof db!=='undefined'&&db.lang==='en')?en:ar}catch(e){return ar}}
+ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function curClass(){var sel=document.getElementById('gradeClass');if(sel&&sel.value)return sel.value;try{return (db.classes&&db.classes[0]&&db.classes[0].id)||''}catch(e){return ''}}
+ function isExam(a){return a&&(a.type==='exam'||/الاختبار\s*النهائي|final\s*exam|semester\s*test|اختبار\s*الفصل/i.test(String(a.name||'')))}
+ function num(v){var n=parseFloat(v);return isNaN(n)?null:n}
+ function build(){
+   var cid=curClass(); if(!cid)return null;
+   var students=(db.students||[]).filter(function(s){return String(s.classId)===String(cid)});
+   var all=(db.assessments||[]).filter(function(a){return String(a.classId)===String(cid)});
+   var cols=all.filter(function(a){return !isExam(a)}), exams=all.filter(isExam);
+   if(!students.length||!cols.length)return null;
+   var h='<div class="wgm-bar">'
+     +'<button type="button" class="btn btn-primary btn-sm" id="wgmSave">'+L('حفظ','Save')+'</button>'
+     +'<button type="button" class="btn btn-outline btn-sm" id="wgmExport">'+L('تصدير','Export')+'</button>'
+     +'<button type="button" class="btn btn-outline btn-sm" id="wgmPrepare">'+L('تجهيز الدرجات','Prepare the grades')+'</button>'
+     +'<span class="wgm-hint">'+L('Enter أو Tab ينقلك للخانة التالية في نفس الصف','Enter or Tab moves to the next cell in the row')+'</span></div>';
+   h+='<div class="wgm-wrap"><table class="wgm"><thead><tr><th class="wgm-name">'+L('التلميذ','Student')+'</th>';
+   cols.forEach(function(a){h+='<th title="'+esc(a.name)+'">'+esc(a.name)+'<br><small>/'+(Number(a.max)||0)+'</small></th>'});
+   exams.forEach(function(a){h+='<th class="wgm-exam" title="'+esc(a.name)+'">'+esc(a.name)+'<br><small>/'+(Number(a.max)||0)+'</small></th>'});
+   h+='<th class="wgm-tot">'+L('المجموع','Total')+'</th><th class="wgm-tot">'+L('من 60','Of 60')+'</th></tr></thead><tbody>';
+   students.forEach(function(st){
+     h+='<tr><th class="wgm-name" scope="row">'+esc(st.name)+(st.studentNumber?'<small>'+esc(st.studentNumber)+'</small>':'')+'</th>';
+     cols.forEach(function(a){var v=db.grades[a.id+'_'+st.id];
+       h+='<td><input type="number" inputmode="decimal" step="0.5" min="0" max="'+(Number(a.max)||0)+'" data-a="'+esc(a.id)+'" data-s="'+esc(st.id)+'" data-ex="0" value="'+(v===undefined||v===null?'':esc(v))+'"></td>'});
+     exams.forEach(function(a){var v=db.grades[a.id+'_'+st.id];
+       h+='<td class="wgm-exam"><input type="number" inputmode="decimal" step="0.5" min="0" max="'+(Number(a.max)||0)+'" data-a="'+esc(a.id)+'" data-s="'+esc(st.id)+'" data-ex="1" value="'+(v===undefined||v===null?'':esc(v))+'"></td>'});
+     h+='<td class="wgm-tot" data-row="'+esc(st.id)+'">—</td><td class="wgm-tot" data-row60="'+esc(st.id)+'">—</td></tr>';
+   });
+   h+='<tr class="wgm-foot"><th class="wgm-name">'+L('مجموع العنصر','Item total')+'</th>';
+   cols.forEach(function(a){h+='<td data-col="'+esc(a.id)+'">—</td>'});
+   exams.forEach(function(a){h+='<td class="wgm-exam" data-col="'+esc(a.id)+'">—</td>'});
+   h+='<td class="wgm-tot">—</td><td class="wgm-tot">—</td></tr></tbody></table></div>';
+   return h;
+ }
+ function recalc(){
+   var t=document.querySelector('#webGradesMatrix table.wgm'); if(!t)return;
+   var colSums={};
+   t.querySelectorAll('tbody tr:not(.wgm-foot)').forEach(function(tr){
+     var sum=0,possible=0;
+     tr.querySelectorAll('input').forEach(function(inp){
+       var a=inp.getAttribute('data-a'), ex=inp.getAttribute('data-ex')==='1', n=num(inp.value);
+       colSums[a]=colSums[a]||0; if(n!==null)colSums[a]+=n;
+       if(!ex){sum+=n||0;possible+=Number(inp.max)||0}
+     });
+     var cell=tr.querySelector('[data-row]'), c60=tr.querySelector('[data-row60]');
+     if(cell)cell.textContent=sum.toFixed(1);
+     if(c60)c60.textContent=possible?((sum/possible)*60).toFixed(1):'—';
+   });
+   t.querySelectorAll('[data-col]').forEach(function(td){var a=td.getAttribute('data-col');td.textContent=(colSums[a]||0).toFixed(1)});
+ }
+ function wire(){
+   var t=document.querySelector('#webGradesMatrix table.wgm'); if(!t)return;
+   var save=document.getElementById('wgmSave');
+   if(save)save.addEventListener('click',function(){try{if(typeof saveData==='function')saveData()}catch(e){};try{toast(L('تم الحفظ','Saved'))}catch(e){}});
+   var exp=document.getElementById('wgmExport');
+   if(exp)exp.addEventListener('click',function(){try{exportGradesXlsx()}catch(e){}});
+   var prep=document.getElementById('wgmPrepare');
+   if(prep)prep.addEventListener('click',function(){try{dpOpen('sendGrades')}catch(e){}});
+   t.querySelectorAll('input').forEach(function(inp){
+     inp.addEventListener('input',recalc);
+     inp.addEventListener('change',function(){try{setG(inp.getAttribute('data-a'),inp.getAttribute('data-s'),inp.value)}catch(e){};recalc()});
+     inp.addEventListener('keydown',function(ev){
+       if(ev.key!=='Enter'&&ev.key!=='Tab')return;
+       var row=inp.closest('tr'), cells=[].slice.call(row.querySelectorAll('input')), next=cells[cells.indexOf(inp)+1];
+       if(!next){var tr=row.nextElementSibling; if(tr&&!tr.classList.contains('wgm-foot'))next=tr.querySelector('input')}
+       if(next){ev.preventDefault();next.focus();if(next.select)next.select()}
+     });
+   });
+   recalc();
+ }
+ function render(){
+   var host=document.getElementById('webGradesMatrix');
+   if(!host){var sc=document.getElementById('sc-grades'); if(!sc)return; host=document.createElement('div'); host.id='webGradesMatrix'; sc.appendChild(host)}
+   if(!isWide()){host.innerHTML='';host.style.display='none';return}
+   host.style.display='';
+   var h='';
+   try{h=build()||''}catch(e){h=''}
+   host.innerHTML=h||('<div class="wgm-empty">'+L('لا توجد عناصر تقييم لهذا الصف بعد.','No assessment items for this class yet.')+'</div>');
+   wire();
+ }
+ window.webGradesMatrixRender=render;
+ try{
+   if(typeof window.go==='function'){var _go=window.go;window.go=function(){var r=_go.apply(this,arguments);setTimeout(render,80);return r}}
+   if(typeof window.loadGrades==='function'){var _lg=window.loadGrades;window.loadGrades=function(){var r=_lg.apply(this,arguments);setTimeout(render,80);return r}}
+ }catch(e){}
+ document.addEventListener('change',function(ev){if(ev.target&&ev.target.id==='gradeClass')setTimeout(render,90)});
+ window.addEventListener('resize',function(){render()});
+ setInterval(function(){var sc=document.getElementById('sc-grades');if(isWide()&&sc&&sc.offsetParent!==null&&document.getElementById('webGradesMatrix'))render()},5000);
+ setTimeout(render,1500);
+})();
+</script>
+<style id="web-grades-matrix-css">
+#webGradesMatrix{display:none}
+@media(min-width:1000px){
+  #sc-grades{max-width:none!important;width:100%!important;padding:16px 26px 24px!important;margin:0!important}
+  #webGradesMatrix{display:block;margin-top:10px}
+  #gradesBody{display:none!important}
+  #webGradesMatrix .wgm-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+  #webGradesMatrix .wgm-hint{font-size:.75rem;color:#64748b}
+  #webGradesMatrix .wgm-wrap{overflow:auto;max-height:calc(100vh - 250px);border:1px solid #cfe3dc;border-radius:12px;background:#fff}
+  #webGradesMatrix table.wgm{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:.85rem}
+  #webGradesMatrix .wgm th,#webGradesMatrix .wgm td{border-bottom:1px solid #e8f1ec;padding:6px 8px;text-align:center;white-space:nowrap}
+  #webGradesMatrix .wgm thead th{position:sticky;top:0;background:#eef7f3;color:#075b47;font-weight:800;z-index:2}
+  #webGradesMatrix .wgm .wgm-name{position:sticky;inset-inline-start:0;background:#fff;text-align:start;font-weight:700;width:22%;min-width:0;white-space:normal;z-index:3;overflow-wrap:anywhere}
+  #webGradesMatrix .wgm thead .wgm-name{background:#eef7f3;z-index:4}
+  #webGradesMatrix .wgm tbody tr:nth-child(even) .wgm-name{background:#fafdfb}
+  #webGradesMatrix .wgm .wgm-name small{display:block;color:#7b8d84;font-weight:600;font-size:.72rem}
+  #webGradesMatrix .wgm input{width:100%;max-width:88px;box-sizing:border-box;padding:6px 4px;border:1px solid #cfe3dc;border-radius:8px;text-align:center;font-family:inherit;font-size:.85rem;background:#fff}
+  #webGradesMatrix .wgm input:focus{outline:2px solid #0a6b55;outline-offset:1px}
+  #webGradesMatrix .wgm .wgm-exam{background:#fffbeb}
+  #webGradesMatrix .wgm .wgm-tot{background:#ecfdf5;font-weight:800;color:#075b47}
+  #webGradesMatrix .wgm-foot th,#webGradesMatrix .wgm-foot td{position:sticky;bottom:0;background:#f1f7f4;font-weight:800}
+  #webGradesMatrix .wgm-empty{padding:14px;border:1px dashed #cfe3dc;border-radius:12px;color:#64748b;text-align:center}
+}
+</style>
 </body></html>
