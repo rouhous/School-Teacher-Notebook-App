@@ -1,5 +1,5 @@
 const CACHE_PREFIX='school-pwa-';
-const CACHE_NAME='school-pwa-20261217-grades';
+const CACHE_NAME='school-pwa-20261217c';
 const SHELL=['./','./index.html','./manifest.webmanifest','./assets/school-icon-192.png','./assets/school-icon-512.png','./assets/school-home-reference-clean1.png','./assets/school-home-reference-clean2.png','./assets/school-home-approved.png','./school-edition/school-notebook.html','./school-edition/update-banner.js','./school-edition/session-auth.js','./school-edition/offline-pin.js','./school-edition/passkey-auth.js','./school-edition/manifest.webmanifest'];
 const REQUIRED=['./','./index.html','./school-edition/school-notebook.html','./school-edition/update-banner.js','./school-edition/session-auth.js','./school-edition/offline-pin.js'];
 async function openBuildCache(){return caches.open(CACHE_NAME)}
@@ -35,7 +35,9 @@ self.addEventListener('fetch',event=>{
     const fresh=await fetch(req,{cache:'no-store'});
     if(fresh.ok)await cache.put(req,fresh.clone());
     return fresh;
-   }catch{return (await cache.match(req,{ignoreSearch:true}))||Response.error()}
+   }catch{
+    return new Response('<!doctype html><meta charset="utf-8"><title>بلا اتصال</title><body style="font:18px Tahoma;text-align:center;padding:40px">لا يوجد اتصال بالإنترنت. أعد المحاولة بعد الاتصال.</body>',{status:503,headers:{'content-type':'text/html; charset=utf-8'}})
+   }
   })());
   return;
  }
