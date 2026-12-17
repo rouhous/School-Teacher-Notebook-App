@@ -1,0 +1,442 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بوابة مدير المدرسة | دفتر المعلم</title><meta name="robots" content="noindex,nofollow"><style>:root{--g:#075c4e;--gold:#b99549}*{box-sizing:border-box}body{margin:0;font:16px system-ui,Tahoma;color:#164b40;background:linear-gradient(140deg,#e7f3eb,#fffaef 70%,#f1e1bb);min-height:100vh}main{max-width:900px;margin:24px auto;padding:16px}header,section{background:white;border:1px solid #e4d3ac;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 5px 22px #114b3015}header{border-top:6px solid var(--gold)}h1,h2{color:var(--g)}a{color:var(--g)}button{background:var(--g);color:white;border:0;border-radius:9px;padding:10px;margin:3px;font:inherit}button:disabled{opacity:.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.num{font-size:2rem;font-weight:bold}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:10px;border-bottom:1px solid #ddd}#signin{min-height:45px}small{color:#667}@media(max-width:550px){main{margin:0;padding:10px}section{padding:12px}table{font-size:.85rem}}</style><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#075c4e"><link rel="stylesheet" href="/school-edition/school-theme.css"><style id="supervisor-polish">header{background:linear-gradient(145deg,#fffef9,#fffaf0);border-top:7px solid #bd974b}header h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:16px 0 8px}header>a:not(:first-child){display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:11px 15px;margin:5px 3px;border:1px solid #dfcfa8;border-radius:12px;background:#f5f8f3;text-decoration:none;font-weight:700;box-shadow:0 2px 8px #124a3010}header>a:not(:first-child):hover{background:#e8f3ec}section{border-radius:20px}section h2{margin-top:0}button{min-height:42px;border-radius:12px}#signin{display:flex;justify-content:center;margin:16px 0}@media(max-width:560px){header>a:not(:first-child){width:100%;margin:5px 0}header{padding:19px 16px}section{padding:18px}}</style><style id="modern-supervisor-v3">
+:root{--forest:#07594a;--forest2:#0d7660;--gold:#b88e42;--line:#e2eae4;--ink:#193f36;--muted:#668078}
+body{background:radial-gradient(ellipse at 90% 0%,#e0f3e8 0%,transparent 43%),linear-gradient(150deg,#f4f8f4,#fffaf0);color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:clamp(12px,3vw,30px)}
+header{position:relative;overflow:hidden;background:linear-gradient(122deg,#075342,#0d7660);color:white;border:0;border-radius:25px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 40px #0753422a}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 5% 5%,#ffffff18,transparent 42%);pointer-events:none}
+header h1{color:white!important;font-size:clamp(1.65rem,4.5vw,2.6rem)!important;margin:9px 0!important}
+header p,header p[style]{color:#e8f7ee!important}
+header>a:first-child{display:inline-flex;color:#fff!important;background:#ffffff21;padding:9px 14px;border-radius:12px;text-decoration:none}
+header>a:not(:first-child){color:#fff!important;background:#ffffff19!important;border:1px solid #ffffff4d!important;box-shadow:none!important;min-height:44px}
+header>a:hover{background:#ffffff33!important}
+header .official-banner{width:100%;max-height:106px;object-fit:contain;object-position:right center;background:#fff;border-radius:15px;padding:5px;margin:0 0 14px}
+section{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 8px 24px #124b3010;padding:clamp(16px,2.5vw,24px)}
+section h2{color:var(--forest);font-size:1.16rem}
+#data>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#data>.grid>section{margin:3px 0;border-top:4px solid var(--gold);position:relative}
+#data>.grid>section:nth-child(2){border-top-color:#16846b}
+#data>.grid>section:nth-child(3){border-top-color:#d69a42}
+.num{font-size:clamp(1.7rem,4vw,2.8rem);color:var(--forest);font-variant-numeric:tabular-nums}
+button{cursor:pointer;transition:transform .15s,background .15s;background:var(--forest);border-radius:12px;padding:11px 15px}
+button:hover:not(:disabled){background:#0b7861;transform:translateY(-1px)}
+button:focus-visible,a:focus-visible{outline:3px solid #dbb56c;outline-offset:3px}
+#requests td:last-child{min-width:154px}
+#requests button:last-child{background:#fff0eb;color:#a33127;border:1px solid #f1c5bd}
+#requests button:last-child:hover{background:#ffe0d8}
+th{background:#f0f6f2;color:#235849;font-size:.91rem}
+td,th{padding:14px 11px}
+tr:hover td{background:#fafcf9}
+#schools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#schools p{margin:0;padding:17px;background:#f3f8f4;border:1px solid #e0eae2;border-radius:14px;font-weight:700}
+#schools p:before{content:"🏫";margin-left:9px}
+#signin{min-height:46px}
+#status{padding:12px 15px;border-radius:12px;background:#f2f7f3;color:#265e50;line-height:1.8}
+#empty{color:var(--muted);padding:16px;text-align:center}
+@media(max-width:650px){main{padding:10px}header{border-radius:19px;padding:17px}header .official-banner{max-height:77px}header>a:not(:first-child){display:inline-flex!important;width:calc(50% - 9px)!important;font-size:.81rem;padding:9px 5px!important;margin:4px!important;vertical-align:middle}#data>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#data>.grid>section{padding:12px 8px;text-align:center;font-size:.75rem;line-height:1.5}#data>.grid .num{font-size:1.8rem}section{padding:15px}table{min-width:530px}#schools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style><style id="supervisor-mobile-viewport-fix">
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+*,*:before,*:after{box-sizing:border-box}
+main{width:100%;max-width:100%;min-width:0;margin:0 auto!important;padding:10px!important}
+header,section,#data,.grid{width:100%;max-width:100%;min-width:0}
+header{padding:15px!important;margin:0 0 10px!important;border-radius:17px!important;text-align:center}
+header .official-banner{display:block;max-width:100%;width:100%;height:auto;max-height:75px;object-fit:contain}
+header h1{font-size:clamp(1.35rem,5.5vw,1.9rem)!important;line-height:1.4;margin:8px 0!important}
+header p{font-size:13px!important;line-height:1.5;margin:4px 0!important}
+header>a:first-of-type{margin:4px auto!important;min-height:34px!important;padding:5px 12px!important;font-size:13px!important}
+header>a:not(:first-of-type){display:inline-flex!important;max-width:calc(50% - 9px);width:calc(50% - 9px)!important;min-width:0!important;min-height:41px!important;margin:4px 2px!important;padding:7px 3px!important;font-size:12px!important;line-height:1.4;overflow-wrap:anywhere;vertical-align:middle}
+header>a:not(:first-of-type):hover{transform:none}
+section{margin:9px 0!important;padding:12px!important}
+section h2{font-size:1.1rem;margin:0 0 8px}
+#signin{max-width:100%;overflow:hidden}
+#data>.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
+#data>.grid>section{padding:9px 4px!important;font-size:11px}
+#data>.grid .num{font-size:1.5rem}
+table{max-width:100%;min-width:0}
+.table-scroll{max-width:100%;overflow-x:auto}
+@media(max-width:400px){header>a:not(:first-of-type){font-size:11px!important}header .official-banner{max-height:66px}}
+</style><style id="supervisor-responsive-final">
+:root{overflow-x:clip}
+html{width:100%;overflow-x:clip}
+body{width:100%;min-width:0;max-width:100%;overflow-x:clip;position:relative}
+main{display:block;inline-size:100%!important;max-inline-size:100%!important;min-inline-size:0!important;box-sizing:border-box;margin:0!important;padding:8px!important;overflow:visible}
+main>header,main>section{inline-size:100%!important;max-inline-size:100%!important;min-inline-size:0!important;box-sizing:border-box;position:relative;inset-inline:0;transform:none}
+header{padding:12px!important;overflow:hidden}
+header .official-banner{display:block!important;inline-size:100%!important;max-inline-size:100%!important;height:auto!important;object-fit:contain}
+header h1{font-size:clamp(22px,5vw,30px)!important;white-space:normal!important;overflow-wrap:anywhere}
+header>a:not(:first-child){box-sizing:border-box!important;max-inline-size:calc(50% - 9px)!important;min-inline-size:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#data,#data>.grid,#schools{max-inline-size:100%!important;min-inline-size:0!important}
+#data>.grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#data>.grid>section{min-inline-size:0!important;max-inline-size:100%!important}
+#data table{display:table!important;width:100%!important;min-width:0!important}
+#data .table-scroll,.supervisor-table-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#data .supervisor-table-scroll table{min-width:520px!important;width:100%!important}
+#signin{max-width:100%;min-width:0;overflow:hidden}
+#signin iframe{max-width:100%!important}
+@media(max-width:600px){main{padding:7px!important}header{margin:0 0 8px!important}header p{margin:3px 0!important}section{padding:10px!important}#data>.grid>section{padding:8px 3px!important}}
+</style><style id="supervisor-portal-switch-style">header a.portal-switch-link{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;min-width:180px;max-width:100%!important;min-height:43px!important;padding:9px 17px!important;margin:7px auto 0!important;border-radius:12px!important;border:2px solid #ddbf7a!important;background:#fff4d8!important;color:#075443!important;font-weight:800;line-height:1.35;text-decoration:none!important;box-shadow:0 3px 10px #002a201f!important}header a.portal-switch-link:hover{background:#ffe7ac!important;color:#064b3e!important}header a.portal-switch-link:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:600px){header a.portal-switch-link{display:flex!important;width:min(100%,310px)!important;max-width:100%!important;font-size:13px!important;margin:9px auto 0!important}}</style><style id="supervisor-passkey-style">
+#supervisorPasskeyPanel{border-top:4px solid #b88e42;max-width:100%}
+#supervisorPasskeyPanel h2{margin-bottom:7px}
+#supervisorPasskeyPanel .supervisor-passkey-help{color:#4c6d5d;line-height:1.6;font-size:13px;margin:6px 0 12px}
+#supervisorPasskeyPanel .supervisor-passkey-actions{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}
+#supervisorPasskeyPanel button{flex:0 1 auto;min-width:210px;margin:0;padding:11px 16px}
+#supervisorPasskeyRegister{background:#fff1cc;color:#07594a;border:1px solid #c9a659}
+#supervisorPasskeyPanel #supervisorPasskeyStatus{min-height:1.4em;margin:9px 0 0;text-align:center;font-size:13px;color:#265e50}
+#supervisorPasskeyPanel button[hidden]{display:none!important}
+@media(max-width:600px){#supervisorPasskeyPanel .supervisor-passkey-actions{flex-direction:column}#supervisorPasskeyPanel button{width:100%;min-width:0}}
+</style><style id="supervisor-remembered-passkey-style">
+body.supervisor-passkey-mode #supervisorPasskeyPanel{margin-top:14px;padding:23px 15px;border:2px solid #d8b16d;border-radius:19px}
+body.supervisor-passkey-mode #supervisorPasskeyPanel h2{font-size:1.35rem;text-align:center}
+body.supervisor-passkey-mode #supervisorPasskeyPanel .supervisor-passkey-help{text-align:center}
+body.supervisor-passkey-mode #supervisorPasskeyPanel .supervisor-passkey-actions{flex-direction:column}
+body.supervisor-passkey-mode #supervisorPasskeyPanel .supervisor-passkey-actions button{width:min(100%,340px)}
+body.supervisor-passkey-mode #signin{display:none!important}
+body.supervisor-passkey-mode #signin:has(+*){display:none!important}
+body.supervisor-passkey-mode #supervisorPasskeyRegister{display:none!important}
+#supervisorPasskeyFallback{background:#fff;color:#07594a;border:1px solid #c8b381}
+#supervisorPasskeyFallback[hidden]{display:none!important}
+</style><style id="supervisor-behavior-report-style">
+header a.supervisor-behavior-link{display:inline-flex!important;align-items:center;gap:7px;text-decoration:none;font-weight:800;border:1px solid #b0d0bd!important;background:#145d4b!important;color:white!important;border-radius:12px;padding:10px 13px;margin:5px}
+#supervisorBehaviorBadge,.behavior-report-count{display:inline-flex;justify-content:center;align-items:center;min-width:26px;padding:3px 7px;border-radius:30px;background:#ad651e;color:#fff;font:800 13px Tahoma}
+#supervisorBehaviorInbox .behavior-report-guidance{font-size:13px;color:#517366;line-height:1.8}
+#supervisorBehaviorInbox .behavior-report-controls{display:flex;gap:8px;flex-wrap:wrap}
+#supervisorBehaviorInbox .behavior-report-controls button{font-size:13px}
+.supervisor-behavior-item{margin:10px 0;padding:13px;border:1px solid #b7d5c5;border-radius:14px;background:#f8fbf9;line-height:1.7}
+.supervisor-behavior-item[data-state="submitted"]{border-right:5px solid #c58732}
+.supervisor-behavior-item[data-state="received"]{border-right:5px solid #2c8879}
+.supervisor-behavior-item[data-state="opened"]{border-right:5px solid #a9c8b7}
+.supervisor-behavior-meta{font-size:12px;color:#517466;margin:5px 0}
+.supervisor-behavior-item .behavior-report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.supervisor-behavior-item .behavior-report-actions button{font-size:13px;padding:8px 12px;min-height:35px}
+.supervisor-behavior-note{padding:11px;background:#fff9e9;border-radius:9px;border:1px solid #e4d6aa;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){#supervisorBehaviorInbox .behavior-report-controls button{width:100%}header a.supervisor-behavior-link{width:min(100%,300px)!important;max-width:100%!important;justify-content:center}}
+</style><style id="behavior-report-formal-header-style">
+#supervisorBehaviorInbox .supervisor-behavior-meta{line-height:1.85;white-space:normal}
+#supervisorBehaviorInbox .supervisor-behavior-note{background:#fffdf5;border:1px solid #dec78b;border-radius:13px;padding:14px;margin-top:12px;white-space:normal}
+#supervisorBehaviorInbox .supervisor-behavior-note h3{font-size:1.05rem;color:#075c49;border-bottom:2px solid #c8a562;padding-bottom:9px;margin:0 0 12px}
+#supervisorBehaviorInbox .behavior-report-detail-line{padding:7px 3px;border-bottom:1px solid #eee8d6;overflow-wrap:anywhere;line-height:1.7}
+#supervisorBehaviorInbox .behavior-report-detail-line strong{color:#075c49}
+</style><style id="supervisor-tabbed-navigation-20261030">
+body{background:#f2f6f1!important}
+main{max-width:1100px!important;margin:auto!important;padding:clamp(9px,2vw,23px)!important}
+header.supervisor-main-hero{text-align:right!important;border-radius:20px!important;padding:19px 22px!important;background:linear-gradient(125deg,#075343,#0f8266)!important;margin-bottom:13px!important}
+header.supervisor-main-hero h1{font-size:clamp(23px,4vw,33px)!important;margin:12px 0 2px!important}
+header.supervisor-main-hero p{font-size:13px!important;margin:4px 0!important}
+.supervisor-hero-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header .supervisor-hero-row a{display:inline-flex!important;justify-content:center!important;align-items:center!important;width:auto!important;max-width:48%!important;min-height:37px!important;border-radius:10px;padding:7px 12px!important;background:#ffffff23!important;border:1px solid #ffffff48!important;color:#fff!important;text-decoration:none;font-size:13px!important;font-weight:750}
+header .supervisor-hero-row .supervisor-teacher-shortcut{background:#fff1c9!important;color:#075343!important;border-color:#e1c681!important}
+.supervisor-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:sticky;top:0;z-index:10;background:#f2f6f1;padding:7px 0 10px}
+.supervisor-tabs button{margin:0!important;padding:12px 6px!important;min-height:50px;border:1px solid #d2e0d6!important;background:white!important;color:#185e4c!important;border-radius:13px!important;font-size:clamp(11px,2.6vw,15px)!important;font-weight:800;line-height:1.4!important;box-shadow:0 3px 9px #123f2710}
+.supervisor-tabs button[aria-selected="true"]{background:#075b47!important;color:#fff!important;border-color:#075b47!important}
+.supervisor-tab-panel[hidden]{display:none!important}
+.supervisor-tab-panel{padding:10px!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important}
+.supervisor-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.supervisor-module{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-decoration:none!important;background:#fff!important;color:#075545!important;padding:16px!important;border-radius:17px!important;border:1px solid #d6e5dc!important;min-height:123px;box-shadow:0 4px 14px #1a563013!important}
+.supervisor-module:hover{border-color:#b99549!important;background:#fbfaf2!important}
+.supervisor-module .module-icon{font-size:25px}
+.supervisor-module strong{font-size:clamp(14px,3vw,18px)}
+.supervisor-module small{font-size:12px;color:#637c6e!important}
+.supervisor-school-description{font-size:13px;color:#607c70;line-height:1.7}
+#generalOperationsDetails[hidden]{display:none!important}
+#generalOperationsDetails{padding-top:3px}
+#generalOperationsDetails>section{margin:12px 0!important}
+#data>.supervisor-tab-panel,#data>#generalOperationsDetails{max-width:100%}
+@media(min-width:680px){.supervisor-module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.supervisor-module{min-height:145px}}
+@media(max-width:400px){.supervisor-tabs{gap:5px}.supervisor-tabs button{padding:9px 3px!important}.supervisor-module{padding:13px!important;min-height:120px}}
+</style><style id="supervisor-compact-general-20261030">
+#supervisorPendingRequests{margin:12px 0;border:1px solid #dbe6dd;background:#fff;border-radius:14px;padding:12px}
+#supervisorPendingRequests summary{font-weight:750;color:#075b47;cursor:pointer;padding:8px 5px;list-style:revert}
+#supervisorPendingRequests .pending-chip{display:inline-flex;align-items:center;justify-content:center;border-radius:22px;padding:3px 9px;margin-inline-start:8px;background:#e9f4ed;color:#075b47}
+#supervisorPendingRequests:not([open]) .supervisor-table-scroll{display:none!important}
+#supervisorPendingRequests .supervisor-table-scroll{overflow-x:auto}
+#supervisorPendingRequests table{min-width:440px}
+</style><style id="supervisor-biometrics-settings-20261030">
+.supervisor-settings-link{font-family:inherit;text-align:right;cursor:pointer}
+.supervisor-settings-link:hover{transform:none!important}
+.supervisor-security-settings{margin:12px 0 0!important;border:1px solid #d9e4db!important;border-radius:14px;background:#fff;padding:10px 14px;font-size:13px;color:#47695b}
+.supervisor-security-settings summary{cursor:pointer;color:#075b47;font-weight:800;padding:7px 0}
+.supervisor-security-settings p{line-height:1.65}
+#supervisorPasskeyRegister{background:#f1e7cd!important;color:#075443!important;border:1px solid #d4b66c!important;font-weight:800}
+#supervisorPasskeyRegister[hidden]{display:none!important}
+#supervisorPasskeyStatus{min-height:1em;margin:7px 0;font-size:12px}
+</style><style id="supervisor-report-collapse-20261030">
+#behaviorReportsDetails{margin:12px 0;border:1px solid #d9e6db;border-radius:14px;background:#fff;padding:9px 12px}
+#behaviorReportsDetails summary{cursor:pointer;font-weight:800;color:#075a47;padding:9px 4px}
+#behaviorReportsDetails #supervisorBehaviorInbox{box-shadow:none;border:0;padding:10px 0;margin:0!important}
+#behaviorReportsDetails:not([open]) #supervisorBehaviorInbox{display:none!important}
+</style><style id="behavior-standalone-style">body.behavior-standalone .supervisor-security-settings,body.behavior-standalone #supervisorSecuritySettings,body.behavior-standalone .supervisor-hero-row,body.behavior-standalone .supervisor-main-hero,body.behavior-standalone .supervisor-tabs,body.behavior-standalone .supervisor-module-grid,body.behavior-standalone #supervisorPendingRequests,body.behavior-standalone #supervisorBoys,body.behavior-standalone #supervisorGirls{display:none!important}body.behavior-standalone #generalOperationsDetails{display:block!important}body.behavior-standalone #supervisorBehaviorInbox{display:block!important;margin-top:12px}.behavior-return{display:inline-block;padding:12px 17px;border-radius:12px;background:#075b47;color:white;text-decoration:none;font-weight:700;margin:10px 0}</style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body><main><header class="supervisor-main-hero">
+<div class="supervisor-hero-row"><a href="../" class="supervisor-home-shortcut">الرئيسية</a><a href="school-notebook.html" class="supervisor-teacher-shortcut">📘 دفتر المعلم</a></div>
+<h1>بوابة مدير المدرسة</h1><p>الإدارة المدرسية من مكان واحد</p>
+</header>
+<nav class="supervisor-tabs" aria-label="أقسام لوحة المدير" role="tablist">
+<button type="button" role="tab" data-supervisor-tab="general" aria-selected="true">العمليات العامة <span id="supervisorBehaviorBadge" hidden>0</span></button>
+<button type="button" role="tab" data-supervisor-tab="boys" aria-selected="false">مدرسة البنين</button>
+<button type="button" role="tab" data-supervisor-tab="girls" aria-selected="false">مدرسة البنات</button>
+</nav><p id="status" role="status" style="text-align:center">جارٍ فتح جلسة المدير المحفوظة…</p><div id="data" hidden>
+<section class="supervisor-tab-panel" data-panel="general" id="supervisorGeneral" role="tabpanel">
+<div class="supervisor-module-grid">
+<a class="supervisor-module" href="roster-admin.html"><span class="module-icon">👩‍🏫</span><strong>إدارة المعلمين</strong><small>الأسماء والحسابات</small></a>
+<a class="supervisor-module" href="data-admin.html?tab=review"><span class="module-icon">🎓</span><strong>قوائم الطلاب</strong><small>البحث والتعديل والاتصال</small></a>
+<a class="supervisor-module" href="data-admin.html?tab=timing"><span class="module-icon">⏰</span><strong>التوقيت المدرسي الموحد</strong><small>إدراج واعتماد توقيت المدرستين من العمليات العامة</small></a>
+
+<a class="supervisor-module" href="assessment-review.html"><span class="module-icon">📝</span><strong>وثائق التقويم</strong><small>الاطلاع على الوثائق وإعداد مسودات المراجعة</small></a>
+<a class="supervisor-module" href="founder-dashboard.html?view=behavior"><span class="module-icon">📨</span><strong>التقارير السلوكية</strong><small>الوارد وحالات الاطلاع</small></a>
+<button type="button" class="supervisor-module supervisor-settings-link" id="supervisorSecurityOpen"><span class="module-icon">🔐</span><strong>إعدادات الدخول</strong><small>تفعيل بصمة المدير على هذا الجهاز</small></button>
+</div>
+<details class="supervisor-security-settings" id="supervisorSecuritySettings">
+<summary>🔐 تفعيل بصمة المدير (لمرة واحدة)</summary>
+<p>بعد الدخول أول مرة بحساب Google المعتمد، يمكنك تفعيل مفتاح المرور. بعد ذلك يتم الدخول من الشاشة الرئيسية فقط.</p>
+<button type="button" id="supervisorPasskeyRegister">تفعيل البصمة على هذا الجهاز</button>
+<p id="supervisorPasskeyStatus" role="status" aria-live="polite"></p>
+</details>
+</section>
+<section class="supervisor-tab-panel" data-panel="boys" id="supervisorBoys" role="tabpanel" hidden>
+<h2>🏫 مدرسة البنين</h2>
+<p class="supervisor-school-description">الجداول والغياب وحصص الاحتياط وقوائم الطلاب الخاصة بمدرسة البنين.</p>
+<div class="supervisor-module-grid">
+<a class="supervisor-module" href="supervisor-timetables.html?school=boys"><span class="module-icon">🗓️</span><strong>الجداول المدرسية</strong><small>الحصص والمعلمون</small></a>
+<a class="supervisor-module" href="general-timetable-pdf-admin.html?school=boys"><span class="module-icon">📄</span><strong>إدراج الجدول العام PDF</strong><small>رفع أو استبدال جدول البنين الرسمي وعرضه للطباعة</small></a>
+<a class="supervisor-module" href="individual-timetable-pdf-admin.html?school=boys"><span class="module-icon">🖨️</span><strong>اعتماد الجداول المفردة PDF</strong><small>ربط كل صفحة باسم المعلم للطباعة الخاصة فقط</small></a>
+<a class="supervisor-module" href="duty-roster-admin.html?school=boys"><span class="module-icon">📣</span><strong>جدول المناوبة الأسبوعية</strong><small>إدراج PDF واعتماد المعلمون المناوبون بالأيام</small></a>
+<a class="supervisor-module" href="supervisor-timetables.html?school=boys#absencePanel"><span class="module-icon">🔄</span><strong>الغياب والاحتياط</strong><small>توزيع حصص الاحتياط</small></a>
+<a class="supervisor-module" href="data-admin.html?tab=review&school=boys"><span class="module-icon">👥</span><strong>طلاب البنين</strong><small>قوائم وبيانات الاتصال</small></a>
+<a class="supervisor-module" href="data-admin.html?tab=manage&school=boys"><span class="module-icon">🗂️</span><strong>إدارة القوائم</strong><small>نقل السجلات ومراجعتها</small></a>
+</div>
+</section>
+<section class="supervisor-tab-panel" data-panel="girls" id="supervisorGirls" role="tabpanel" hidden>
+<h2>🏫 مدرسة البنات</h2>
+<p class="supervisor-school-description">الجداول والغياب وحصص الاحتياط وقوائم الطلاب الخاصة بمدرسة البنات.</p>
+<div class="supervisor-module-grid">
+<a class="supervisor-module" href="supervisor-timetables.html?school=girls"><span class="module-icon">🗓️</span><strong>الجداول المدرسية</strong><small>الحصص والمعلمون</small></a>
+<a class="supervisor-module" href="general-timetable-pdf-admin.html?school=girls"><span class="module-icon">📄</span><strong>إدراج الجدول العام PDF</strong><small>رفع أو استبدال جدول البنات الرسمي وعرضه للطباعة</small></a>
+<a class="supervisor-module" href="individual-timetable-pdf-admin.html?school=girls"><span class="module-icon">🖨️</span><strong>اعتماد الجداول المفردة PDF</strong><small>ربط كل صفحة باسم المعلمة للطباعة الخاصة فقط</small></a>
+<a class="supervisor-module" href="duty-roster-admin.html?school=girls"><span class="module-icon">📣</span><strong>جدول المناوبة الأسبوعية</strong><small>إدراج PDF واعتماد المعلمات المناوبات وترشيح الاحتياط</small></a>
+<a class="supervisor-module" href="supervisor-timetables.html?school=girls#absencePanel"><span class="module-icon">🔄</span><strong>الغياب والاحتياط</strong><small>توزيع حصص الاحتياط</small></a>
+<a class="supervisor-module" href="data-admin.html?tab=review&school=girls"><span class="module-icon">👥</span><strong>طلاب البنات</strong><small>قوائم وبيانات الاتصال</small></a>
+<a class="supervisor-module" href="data-admin.html?tab=manage&school=girls"><span class="module-icon">🗂️</span><strong>إدارة القوائم</strong><small>نقل السجلات ومراجعتها</small></a>
+</div>
+</section><div id="generalOperationsDetails"><section id="supervisorBehaviorInbox" hidden aria-label="تقارير سلوك الطلاب">
+<h2>📬 صندوق تقارير سلوك الطلاب <span id="supervisorBehaviorCount" class="behavior-report-count">0</span></h2>
+<p class="behavior-report-guidance">يُؤكّد وصول التقرير تلقائيًا للمعلم بمجرد حفظه في الوارد. تتغير الحالة إلى «تم الاطلاع» فقط عند فتح المدير التقرير.</p>
+<div class="behavior-report-controls">
+<button type="button" id="supervisorBehaviorRefresh">تحديث الوارد</button>
+<button type="button" id="supervisorBehaviorNotify">🔔 تفعيل إشعار وصول تقرير أثناء فتح البوابة</button>
+</div>
+<p id="supervisorBehaviorMessage" role="status" aria-live="polite"></p>
+<div id="supervisorBehaviorList"></div>
+</section>
+<section id="supervisorApprovalSection"><h2>طلبات اعتماد المديرين</h2><p>المرشحون: ناصر السعيدي، فاطمة البوسعيدية. لا تُمنح الصلاحيات إلا بعد التحقق من حساب Google واعتماد الطلب.</p><div id="supervisorApprovalList">جارٍ تحميل الطلبات...</div><button type="button" id="refreshSupervisorApprovals">تحديث طلبات المديرين</button></section>
+<details id="supervisorPendingRequests" class="supervisor-secondary-options">
+<summary>طلبات اعتماد المعلمين <span id="pending" class="pending-chip">0</span></summary>
+<div class="supervisor-table-scroll"><table><thead><tr><th>المدرسة</th><th>المعلم</th><th>التاريخ</th><th>القرار</th></tr></thead><tbody id="requests"></tbody></table></div>
+<p id="empty"></p><details open class="supervisor-secondary-options" style="margin-top:14px"><summary>الطلبات المعتمدة سابقًا <span id="approvedRequestsCount" class="pending-chip">0</span></summary><div class="supervisor-table-scroll"><table><thead><tr><th>المدرسة</th><th>المعلم</th><th>تاريخ الاعتماد</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="approvedRequests"></tbody></table></div><p id="approvedRequestsEmpty"></p></details><details class="supervisor-secondary-options" style="margin-top:12px"><summary>الاعتمادات الملغاة <span id="revokedRequestsCount" class="pending-chip">0</span></summary><div class="supervisor-table-scroll"><table><thead><tr><th>المدرسة</th><th>المعلم</th><th>الإجراء</th></tr></thead><tbody id="revokedRequests"></tbody></table></div></details><button id="refresh" type="button">تحديث الطلبات</button>
+</details></div></div></main><script src="/school-edition/session-auth.js?v=20261030-session"></script><script>
+const $=id=>document.getElementById(id);let credential='',supervisorPasskeyToken='';
+const base='https://czljzhwmtqmtmlsbwgyz.supabase.co/functions/v1/';
+async function request(endpoint,body){const r=await fetch(base+endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...(await schoolSupervisorSession()),...body})});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'تعذر الاتصال');return j.data}
+function cell(tr,value){const td=document.createElement('td');td.textContent=value;tr.append(td)}
+function teacherIdentityCell(tr,x){const td=document.createElement('td');const name=document.createElement('div');name.textContent=x.teacherName||'—';name.style.fontWeight='700';const email=document.createElement('div');email.textContent=x.verifiedEmail||'البريد غير محفوظ (طلب سابق)';email.style.cssText='font-size:12px;color:#65756d;direction:ltr;text-align:right;overflow-wrap:anywhere';td.append(name,email);tr.append(td)}
+function render(d){const revoked=Array.isArray(d.revoked)?d.revoked:[];$('revokedRequestsCount').textContent=revoked.length;$('revokedRequests').replaceChildren(...revoked.map(x=>{const tr=document.createElement('tr');cell(tr,x.schoolId==='boys'?'البنين':'البنات');teacherIdentityCell(tr,x);const td=document.createElement('td');const b=document.createElement('button');b.type='button';b.textContent='إعادة الاعتماد';b.onclick=()=>changeApproval(x,'restore');td.append(b);tr.append(td);return tr}));const approved=Array.isArray(d.approved)?d.approved:[];$('approvedRequestsCount').textContent=approved.length;$('approvedRequests').replaceChildren(...approved.map(x=>{const tr=document.createElement('tr');cell(tr,x.schoolId==='boys'?'البنين':'البنات');teacherIdentityCell(tr,x);cell(tr,x.decidedAt?new Date(x.decidedAt).toLocaleDateString('ar-OM'):'غير محدد');cell(tr,'✓ معتمد');const td=document.createElement('td');const b=document.createElement('button');b.type='button';b.textContent='إلغاء الاعتماد';b.style.cssText='background:#fff1f0;color:#9a2525;border:1px solid #e9b5b0;border-radius:9px;padding:7px 10px;cursor:pointer';b.onclick=()=>changeApproval(x,'revoke');td.append(b);tr.append(td);return tr}));$('approvedRequestsEmpty').textContent=approved.length?'':'لا توجد طلبات معتمدة مسجلة.';$('pending').textContent=d.pending.length;$('requests').replaceChildren(...d.pending.map(x=>{const tr=document.createElement('tr');cell(tr,x.schoolId==='boys'?'البنين':'البنات');teacherIdentityCell(tr,x);cell(tr,new Date(x.createdAt).toLocaleDateString('ar-OM'));const td=document.createElement('td');for(const [decision,label] of [['approve','اعتماد'],['reject','رفض']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>decide(x.id,decision);td.append(b)}tr.append(td);return tr}));$('empty').textContent=d.pending.length?'':'لا توجد طلبات معلقة حاليًا.';$('data').hidden=false;$('status').textContent='تم تحميل البيانات الفعلية بنجاح.';window.dispatchEvent(new Event('supervisor-dashboard-ready'))}
+async function refresh(){try{$('status').textContent='جارٍ تحديث البيانات...';render(await request('school-founder-dashboard',{}))}catch(e){$('status').textContent='تعذر تحميل البيانات: '+e.message}}
+async function changeApproval(x,decision){const message=decision==='revoke'?'إلغاء اعتماد '+x.teacherName+'؟ سيتم تعليق دخول المعلم مع الاحتفاظ بجميع بياناته.':'إعادة اعتماد '+x.teacherName+'؟';if(!confirm(message))return;try{$('status').textContent='جارٍ تحديث الاعتماد...';await request('school-registration',{action:'decide',requestId:x.id,decision});await refresh()}catch(e){$('status').textContent='تعذر تحديث الاعتماد: '+e.message}}
+async function decide(id,decision){if(!confirm(decision==='approve'?'تأكيد اعتماد المعلم؟':'تأكيد رفض الطلب؟'))return;try{$('status').textContent='جارٍ حفظ القرار...';await request('school-registration',{action:'decide',requestId:id,decision});await refresh()}catch(e){$('status').textContent='تعذر تنفيذ القرار: '+e.message}}
+async function supervisorRequestApi(action,extra={}){
+ const response=await fetch('https://czljzhwmtqmtmlsbwgyz.supabase.co/functions/v1/school-supervisor-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,credential,access_token:supervisorPasskeyToken,...extra})});
+ const body=await response.json();if(!response.ok||!body.ok)throw Error(body.error||'REQUEST_FAILED');return body.data;
+}
+async function refreshSupervisorApprovals(){
+ const target=document.getElementById('supervisorApprovalList');if(!target)return;
+ try{
+  const items=await supervisorRequestApi('pending');
+  target.replaceChildren();
+  if(!items.length){target.textContent='لا توجد طلبات مشرفين معلقة.';return}
+  for(const item of items){
+   const card=document.createElement('div');card.style.cssText='border:1px solid #dce8df;border-radius:12px;padding:12px;margin:8px 0';
+   const info=document.createElement('p');info.textContent=item.name+' — '+(item.email||'بريد غير متاح')+' — '+new Date(item.createdAt).toLocaleDateString('ar-OM');card.append(info);
+   for(const decision of ['approve','reject']){
+    const button=document.createElement('button');button.type='button';button.textContent=decision==='approve'?'اعتماد مشرف':'رفض الطلب';
+    button.style.margin='4px';button.onclick=async()=>{if(!confirm('هل تؤكد '+button.textContent+' للطلب المحدد؟'))return;try{await supervisorRequestApi('decide',{requestId:item.id,decision});await refreshSupervisorApprovals()}catch(e){alert('تعذر تنفيذ القرار: '+e.message)}};card.append(button);
+   }
+   target.append(card);
+  }
+ }catch(e){if(/FOUNDER_REQUIRED|ACCESS_DENIED/.test(String(e.message))){document.getElementById('supervisorApprovalSection').hidden=true;return}target.textContent='تعذر تحميل طلبات المديرين: '+e.message}
+}
+document.getElementById('refreshSupervisorApprovals').onclick=refreshSupervisorApprovals;
+
+function principalGate(){if(document.getElementById('principalGate'))return;const wrap=document.createElement('div');wrap.id='principalGate';wrap.style='position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#0b2545,#123a5e);display:flex;align-items:center;justify-content:center;padding:24px;font-family:inherit';wrap.innerHTML='<div style="background:#fff;border-radius:18px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)"><h1 style="margin:0 0 6px;font-size:22px;color:#0b2545">بوابة مدير المدرسة</h1><p style="margin:0 0 4px;color:#8a6d2f;font-weight:700">دفتر المعلم المدرسي</p><p style="margin:0 0 18px;color:#5b6b7c;font-size:13px;line-height:1.7">سجّل الدخول بحساب Google المصرّح له. ما تشوف كان مدرستك.</p><div id="principalGateBtn" style="display:flex;justify-content:center"></div><p style="margin:16px 0 0;font-size:12px;color:#8a97a5">ما عندكش صلاحية؟ راجع إدارة المدرسة.</p></div>';document.body.appendChild(wrap);const init=function(){if(!window.google||!google.accounts){setTimeout(init,300);return}google.accounts.id.initialize({client_id:'825380653679-u542mtddqblq5nrt0pctj8sbfe9sg4dj',auto_select:false,cancel_on_tap_outside:true,callback:function(x){if(x&&x.credential){schoolAuthSave(x.credential);location.reload()}}});google.accounts.id.renderButton(document.getElementById('principalGateBtn'),{type:'standard',theme:'outline',size:'large',shape:'pill',text:'signin_with',locale:'ar',width:280})};init()}
+$('refresh').onclick=refresh;
+(async()=>{
+ const auth=await schoolSupervisorSession();
+ if(!auth){principalGate();return}
+ credential=auth.credential||'';supervisorPasskeyToken=auth.access_token||'';
+ await refresh();await refreshSupervisorApprovals();
+})();
+</script><script id="supervisor-behavior-report-client">
+(function(){
+ const endpoint='https://czljzhwmtqmtmlsbwgyz.supabase.co/functions/v1/school-behavior-reports';
+ const list=document.getElementById('supervisorBehaviorList');
+ const message=document.getElementById('supervisorBehaviorMessage');
+ const badge=document.getElementById('supervisorBehaviorBadge');
+ const count=document.getElementById('supervisorBehaviorCount');
+ let reports=[],initialized=false,known=new Set(),running=false;
+ const el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x};
+ const label=s=>s==='opened'?'✅ تم الاطلاع':'☑️ تم الوصول — بانتظار الاطلاع';
+ const dateTime=iso=>{
+  const d=new Date(iso);
+  if(!Number.isFinite(d.getTime()))return 'غير متاح';
+  return new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(d);
+ };
+ async function send(action,extra={}){
+  const credential=typeof schoolAuthRestore==='function'?schoolAuthRestore():null;
+  const access=credential?null:supervisorPasskeyToken;
+  if(!credential&&!access)throw Error('يجب تسجيل الدخول بحساب المدير');
+  const r=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...(credential?{credential}:{access_token:access}),action,...extra})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw Error(j.error||'تعذر تحميل تقارير الطلاب');
+  return j;
+ }
+ async function mark(id,action,card,report){
+  try{
+   const res=await send(action,{reportId:id});
+   report.status=res.status;
+   if(action==='open')report.openedAt=new Date().toISOString();
+   render();
+   if(action==='open'){
+    const target=[...list.querySelectorAll('.supervisor-behavior-item')].find(x=>x.dataset.reportId===String(id));
+    if(target)showDetails(target,report);
+   }
+  }catch(e){message.textContent='تعذّر تحديث حالة التقرير: '+e.message}
+ }
+ function showDetails(card,report){
+  const existing=card.querySelector('.supervisor-behavior-note');
+  if(existing){existing.remove();return}
+  const details=el('section');
+  details.className='supervisor-behavior-note';
+  details.append(el('h3','تفاصيل تقرير سلوك الطالب'));
+  const fields=[
+   ['رقم التقرير',String(report.id)],
+   ['اسم الطالب',report.studentName],
+   ['رقم الطالب المدرسي',report.studentCode||'غير متاح'],
+   ['الصف',report.classId],
+   ['المدرسة',report.schoolId==='boys'?'مدرسة البنين':'مدرسة البنات'],
+   ['المعلم المُرسِل',report.senderName],
+   ['يوم وتاريخ ووقت الإرسال (عُمان)',dateTime(report.createdAt)],
+   ['نوع السلوك',report.kind==='positive'?'إيجابي':'يحتاج متابعة'],
+   ['السلوك المحدد',report.behavior],
+   ['ملاحظات المعلم',report.note||'لا توجد ملاحظات إضافية'],
+   ['حالة التقرير',label(report.status)]
+  ];
+  for(const [name,value] of fields){
+   const line=el('div');line.className='behavior-report-detail-line';
+   const title=el('strong',name+': ');const val=el('span',String(value||'—'));
+   line.append(title,val);details.append(line);
+  }
+  if(report.openedAt)details.append(el('div','تاريخ الاطلاع: '+dateTime(report.openedAt)));
+  card.append(details);
+ }
+ let expandedTeacher=null;
+ function render(){
+  const unread=reports.filter(x=>x.status!=='opened').length;
+  count.textContent=String(unread);badge.textContent=String(unread);badge.hidden=unread===0;
+  const module=document.querySelector('a[href="founder-dashboard.html?view=behavior"]');
+  if(module){
+   let indicator=module.querySelector('.behavior-report-count');
+   if(!indicator){indicator=el('span');indicator.className='behavior-report-count';module.append(indicator)}
+   indicator.textContent=String(unread);indicator.hidden=unread===0;
+   module.setAttribute('aria-label','التقارير السلوكية، '+unread+' غير مقروءة');
+  }
+  list.replaceChildren();
+  if(!reports.length){list.append(el('p','لا توجد تقارير واردة بعد.'));return}
+  const groups=new Map();
+  for(const r of reports){
+   const key=String(r.senderId||r.senderEmail||r.senderName||'معلم غير معروف');
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(r);
+  }
+  for(const [key,items] of groups){
+   const teacherName=items[0].senderName||'معلم غير معروف';
+   const pending=items.filter(r=>r.status!=='opened').length;
+   const group=el('section');group.className='supervisor-behavior-item';
+   const toggle=el('button',teacherName+' — '+items.length+' رسالة'+(pending?' | 🔴 '+pending+' غير مقروءة':' | ✓ تمت القراءة'));
+   toggle.type='button';toggle.style.cssText='width:100%;text-align:right;white-space:normal';
+   toggle.setAttribute('aria-expanded',String(expandedTeacher===key));
+   const messages=el('div');messages.hidden=expandedTeacher!==key;
+   toggle.onclick=()=>{expandedTeacher=expandedTeacher===key?null:key;render()};
+   group.append(toggle);
+   for(const r of items){
+    const card=el('article');card.className='supervisor-behavior-item';card.dataset.state=r.status;card.dataset.reportId=String(r.id);
+    const head=el('div','📩 رسالة بتاريخ '+dateTime(r.createdAt)+' — '+(r.status==='opened'?'✓ مقروءة':'🔴 لم تُقرأ'));
+    head.className='supervisor-behavior-meta';card.append(head);
+    const actions=el('div');actions.className='behavior-report-actions';
+    if(r.status!=='opened'){
+     const open=el('button','فتح الرسالة واحتساب الاطلاع');open.onclick=()=>mark(r.id,'open',card,r);actions.append(open);
+    }else{
+     const view=el('button','عرض الرسالة');view.onclick=()=>showDetails(card,r);actions.append(view);
+    }
+    card.append(actions);messages.append(card);
+   }
+   group.append(messages);list.append(group);
+  }
+ }
+ async function load(){
+  if(running)return;running=true;
+  try{
+   const result=await send('supervisor_list');
+   reports=result.rows||[];
+   const now=new Set(reports.map(r=>r.id));
+   const newCount=initialized?reports.filter(r=>r.status!=='opened'&&!known.has(r.id)).length:0;
+   known=now;initialized=true;render();
+   if(newCount&&document.visibilityState==='visible'){
+    message.textContent='📬 وصل '+newCount+' تقرير جديد.';
+    if('Notification' in window&&Notification.permission==='granted'){
+     try{new Notification('تقارير سلوك الطلاب',{body:'وصل تقرير جديد إلى بوابة المدير. افتح الوارد للاطلاع.'})}catch(e){}
+    }
+   }else message.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-OM');
+  }catch(e){message.textContent='تعذّر تحديث الوارد: '+e.message}
+  finally{running=false}
+ }
+ document.getElementById('supervisorBehaviorRefresh').onclick=load;
+ document.getElementById('supervisorBehaviorNotify').onclick=async()=>{
+  if(!('Notification' in window)){message.textContent='المتصفح لا يدعم إشعارات سطح المكتب. يستمر التنبيه داخل لوحة المدير.';return}
+  try{const permission=await Notification.requestPermission();message.textContent=permission==='granted'?'تم تفعيل إشعارات المتصفح أثناء فتح بوابة المدير.':'يمكنك متابعة التقارير الجديدة من عدّاد الوارد.'}
+  catch(e){message.textContent='لم تتوفر صلاحية الإشعارات، ويمكن متابعة الوارد من هنا.'}
+ };
+ window.addEventListener('supervisor-dashboard-ready',load);
+ if(document.getElementById('data')&&!document.getElementById('data').hidden)load();
+ setInterval(()=>{if(!document.hidden&&!document.getElementById('data').hidden)load()},30000);
+})();
+</script><script id="supervisor-tabs-controller">
+(function(){
+const buttons=[...document.querySelectorAll('[data-supervisor-tab]')];
+const panels=[...document.querySelectorAll('.supervisor-tab-panel')];
+const general=document.getElementById('generalOperationsDetails');
+function activate(key){
+ if(!['general','boys','girls'].includes(key))key='general';
+ for(const b of buttons){const active=b.dataset.supervisorTab===key;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1}
+ for(const p of panels)p.hidden=p.dataset.panel!==key;
+ general.hidden=key!=='general';
+ try{sessionStorage.setItem('school-supervisor-active-tab',key)}catch(e){}
+}
+for(const b of buttons)b.addEventListener('click',()=>activate(b.dataset.supervisorTab));
+activate(new URLSearchParams(location.search).get('tab')||sessionStorage.getItem('school-supervisor-active-tab')||'general');
+if(new URLSearchParams(location.search).get('view')==='behavior'){
+ activate('general');document.body.classList.add('behavior-standalone');document.querySelectorAll('.supervisor-security-settings').forEach(el=>el.hidden=true);document.getElementById('supervisorBehaviorInbox').hidden=false;
+ const back=document.createElement('a');back.href='founder-dashboard.html?tab=general';back.className='behavior-return';back.textContent='↩ العودة إلى العمليات العامة';document.querySelector('#generalOperationsDetails').prepend(back);
+}
+})();
+</script><script>
+document.getElementById('supervisorSecurityOpen').addEventListener('click',()=>{
+ const sec=document.getElementById('supervisorSecuritySettings');sec.open=!sec.open;
+ if(sec.open)sec.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+window.addEventListener('supervisor-dashboard-ready',()=>{
+ window.supervisorGoogleVerified=Boolean(typeof schoolAuthRestore==='function'&&schoolAuthRestore());
+ window.dispatchEvent(new Event('supervisor-google-verified'));
+ if(window.supervisorGoogleVerified&&localStorage.getItem('school-notebook-supervisor-passkey-enrolled-v1')!=='1'){
+  document.getElementById('supervisorSecuritySettings').open=true;
+  const info=document.getElementById('supervisorPasskeyStatus');
+  if(info&&!info.textContent)info.textContent='يمكنك تفعيل البصمة الآن لمرة واحدة؛ بعدها يكون الدخول من الشاشة الرئيسية.';
+ }
+});
+</script>
+<script type="module" src="/school-edition/supervisor-passkey.js?v=20261030-settings-v3"></script></body></html>
