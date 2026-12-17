@@ -7905,8 +7905,10 @@ window.schoolPrepareOffline=async function(){
  function render(){
    var host=document.getElementById('webGradesMatrix');
    if(!host){var sc=document.getElementById('sc-grades'); if(!sc)return; host=document.createElement('div'); host.id='webGradesMatrix'; sc.appendChild(host)}
-   if(!isWide()){host.innerHTML='';host.style.display='none';return}
+   var gb=document.getElementById('gradesBody');
+   if(!isWide()){host.innerHTML='';host.style.display='none';if(gb)gb.style.display='';return}
    host.style.display='';
+   if(gb)gb.style.display='none';
    var h='';
    try{h=build()||''}catch(e){h=''}
    host.innerHTML=h||('<div class="wgm-empty">'+L('لا توجد عناصر تقييم لهذا الصف بعد.','No assessment items for this class yet.')+'</div>');
@@ -7930,7 +7932,6 @@ window.schoolPrepareOffline=async function(){
   .grades-portal-wide{display:none!important}
   #sc-grades .grades-mini{display:none!important}
   #webGradesMatrix{display:block;margin-top:10px}
-  #gradesBody{display:none!important}
   #webGradesMatrix .wgm-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
   #webGradesMatrix .wgm-hint{font-size:.75rem;color:#64748b}
   #webGradesMatrix .wgm-wrap{overflow:auto;max-height:calc(100vh - 250px);border:1px solid #cfe3dc;border-radius:12px;background:#fff}
