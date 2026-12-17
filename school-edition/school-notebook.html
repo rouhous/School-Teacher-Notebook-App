@@ -7949,6 +7949,20 @@ window.schoolPrepareOffline=async function(){
   #webGradesMatrix .wgm-empty{padding:14px;border:1px dashed #cfe3dc;border-radius:12px;color:#64748b;text-align:center}
 }
 
+<style id="sched-landscape">
+@media (orientation:landscape){
+  .sched-compact{width:100%!important;table-layout:fixed!important}
+  .sched-compact th:first-child,
+  .sched-compact td:first-child{position:sticky;inset-inline-start:0;z-index:2;background:#fff}
+  .sched-compact thead th:first-child{background:linear-gradient(150deg,var(--p),var(--pm));color:#fff;z-index:3}
+  .sched-compact .period-col{width:13%}
+  .sched-compact th,.sched-compact td{padding:2px 1px;line-height:1.15}
+  .sched-compact .sc-cls{white-space:normal;font-size:.6rem;line-height:1.1}
+  .sched-compact .sc-subj,.sched-compact .sc-rest,.sched-compact .sc-break{font-size:.55rem}
+  #school-managed-schedule{justify-content:center}
+  #school-managed-schedule>div{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+</style>
 <style id="grades-phone-scroll">
 @media (max-width:999px){
   #gradesBody .grade-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
