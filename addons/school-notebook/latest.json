@@ -1,10 +1,10 @@
 {
   "app": "school-notebook",
   "package": "om.school.notebookwidget",
-  "versionCode": 171,
+  "versionCode": 174,
   "versionName": "0.10.73",
   "apkUrl": "school-notebook-latest.apk",
-  "sizeBytes": 9623596,
-  "sha256": "fbae3d18247d6f6677f3f4012b4500de61fc0b997107ff3523b76c2e1b8d5e7d",
-  "publishedAt": "2026-12-20T16:08:00Z"
+  "sizeBytes": 9656364,
+  "sha256": "08aeff387b4a9a741e9a4059fa260f0903ce89141023b54741a8eca0b22469e5",
+  "publishedAt": "2026-12-20T18:02:22Z"
 }
