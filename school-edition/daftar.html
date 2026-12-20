@@ -395,6 +395,7 @@ body.daftar-gated{overflow:hidden}
 <button class="btn btn-ghost btn-sm grades-mini" onclick="saveGradesNow()">حفظ</button>
 <button class="btn btn-ghost btn-sm grades-mini" onclick="exportGradesXlsx()" title="Excel XLSX">تصدير</button>
 <button class="btn btn-ghost btn-sm grades-mini" onclick="openM('importGrades')">استيراد</button>
+<button class="btn btn-ghost btn-sm grades-mini" onclick="anOpen()">تحليل الدرجات</button>
 <button class="btn btn-ghost btn-sm grades-mini" onclick="dpOpen('sendGrades')">تجهيز الدرجات</button>
 <button class="btn btn-primary btn-sm" onclick="openM('addAssess')" data-i18n="addAssess">+ تقييم</button>
 </div></div>
@@ -5460,5 +5461,186 @@ D.sgBuildPayload=function(cid,chosen){
   #gradesBody .grade-table thead th:first-child{background:#eef7f3;z-index:4}
 }
 </style>
+<style id="grades-analysis-css">
+#anWrap{padding:2px 0 10px}
+.an-card{border:1px solid #e3ded0;border-radius:12px;padding:9px 11px;background:#fff;margin-bottom:8px}
+.an-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px;margin-bottom:8px}
+.an-kpi{border:1px solid #cfe3dc;border-radius:12px;padding:6px 9px;background:#f7fbf9}
+.an-kpi .k{font-size:10.5px;color:#5d7268}
+.an-kpi .v{font-size:18px;font-weight:800;color:#075b49;line-height:1.25}
+.an-kpi .v small{font-size:11px;font-weight:700;color:#5d7268}
+.an-sec{font-size:12.5px;font-weight:800;color:#075b49;margin:0 0 5px}
+.an-bars{display:flex;align-items:flex-end;gap:8px;height:84px}
+.an-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%}
+.an-bar .col{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#14b8a6,#075b49);min-height:2px}
+.an-bar .n{font-size:10px;font-weight:800;color:#075b49}
+.an-bar .lb{font-size:9px;color:#5d7268;white-space:nowrap}
+.an-tbl{width:100%;border-collapse:collapse;font-size:10.5px}
+.an-tbl th,.an-tbl td{border:1px solid #e3ded0;padding:3px 5px;text-align:center}
+.an-tbl th{background:#eef7f3;color:#075b49;font-weight:800;font-size:10px}
+.an-tbl th small{display:block;font-size:9px;color:#5d7268}
+.an-tbl td.nm{text-align:start;font-weight:700;white-space:nowrap}
+.an-tbl td.nm .num{font-size:8.5px;color:#8a9a92;font-weight:600;line-height:1.1}
+.an-tag{display:inline-block;padding:1px 7px;border-radius:9px;font-size:9.5px;font-weight:800}
+.an-a{background:#d1fae5;color:#065f46}.an-b{background:#e0f2fe;color:#075985}.an-c{background:#fef3c7;color:#92400e}.an-d{background:#ffedd5;color:#9a3412}.an-e{background:#fee2e2;color:#991b1b}.an-f{background:#fee2e2;color:#991b1b}
+.an-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.an-list{margin:0;padding:0;list-style:none}
+.an-list li{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed #e3ded0;font-size:11px}
+.an-list li:last-child{border:0}
+.an-bar-ui{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:11.5px;color:#075b49}
+.an-bar-ui select{font:inherit;padding:4px 8px;border:1px solid #cfe3dc;border-radius:8px;background:#f7fbf9;color:#075b49}
+.an-note{font-size:10.5px;color:#8a9a92}
+@media print{
+  body *{visibility:hidden}
+  #anWrap,#anWrap *{visibility:visible}
+  #anWrap{position:absolute;inset:0;padding:0;background:#fff}
+  .an-bar-ui,.no-print{display:none!important}
+  .an-card{break-inside:avoid;border-color:#ccc}
+}
+</style>
+<script>
+(function(){
+ var D=window.D||(window.D={});
+ function L(a,e){return (db&&db.lang==='en')?e:a}
+ function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function clsOf(cid){var a=(db.classes||[]);for(var k=0;k<a.length;k++){if(String(a[k].id)===String(cid))return a[k]}return null}
+ function saveNow(){try{if(typeof save==='function')save()}catch(e){}}
+ function note(m){try{if(typeof toast==='function')note(m)}catch(e){}}
+ function cfg(){ db.analysisCfg=db.analysisCfg||{pass:50,pick:'auto'}; if(!db.analysisCfg.pass)db.analysisCfg.pass=50; if(!db.analysisCfg.pick)db.analysisCfg.pick='auto'; return db.analysisCfg }
+ function isExam(a){ return String((a&&a.type)||'').toLowerCase()==='exam' }
+ function pickCid(p){ try{ if(p&&p.cid) return p.cid; var s=document.getElementById('gradeClass'); if(s&&s.value) return s.value }catch(e){} return (db.classes&&db.classes[0]&&db.classes[0].id)||'' }
+ function rowsFor(cid){
+  var sts=(db.students||[]).filter(function(s){return String(s.classId)===String(cid)});
+  var as=(db.assessments||[]).filter(function(a){return String(a.classId)===String(cid)});
+  var cont=as.filter(function(a){return !isExam(a)}), fin=as.filter(isExam);
+  var contMax=cont.reduce(function(s,a){return s+(Number(a.max)||0)},0);
+  var finMax=fin.reduce(function(s,a){return s+(Number(a.max)||0)},0);
+  var total=contMax+finMax;
+  var missing=[];
+  var rows=sts.map(function(st){
+   var c=0,f=0;
+   as.forEach(function(a){
+    var v=(db.grades||{})[a.id+'_'+st.id];
+    if(v===undefined||v===null||String(v).trim()===''){missing.push({student:st.name,item:a.name});return}
+    var n=Number(v)||0; if(isExam(a))f+=n; else c+=n;
+   });
+   var pct=total?((c+f)/total)*100:0;
+   return {name:st.name,num:String(st.studentNumber||''),cont:c,final:f,pct:pct};
+  });
+  return {rows:rows,contMax:contMax,finMax:finMax,total:total,assess:as,missing:missing,students:sts};
+ }
+ function clsGrade(c){
+  try{
+   if(c&&c.grade) return Number(c.grade)||null;
+   var n=String((c&&c.name)||'');
+   var ord=['ثاني عشر','حادي عشر','عاشر','تاسع','ثامن','سابع','سادس','خامس','رابع','ثالث','ثاني','اول'];
+   var norm=n.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+   for(var i=0;i<ord.length;i++){ if(norm.indexOf(ord[i].replace(/[أإآ]/g,'ا'))>=0) return 12-i }
+   var m=norm.match(/(?:grade|صف)\s*(\d{1,2})/i); if(m){var g=Number(m[1]); if(g>=1&&g<=12) return g}
+  }catch(e){}
+  return null;
+ }
+ function band(p,c){ var g=clsGrade(c); return p>=90?'A':p>=80?'B':p>=65?'C':p>=50?'D':((g&&g<=4)?'E':'F') }
+ function bandAr(p,c){ return p>=90?'أ':p>=80?'ب':p>=65?'ج':p>=50?'د':'هـ' }
+ function bandAr(p){ return p>=90?'أ':p>=80?'ب':p>=70?'ج':p>=50?'د':'هـ' }
+ function pickCount(n){
+  var v=cfg().pick;
+  if(v!=='auto') return Math.max(1,Math.min(Number(v)||3,n));
+  return n<=15?3:(n<=20?4:5);
+ }
+ function summary(cid){
+  var R=rowsFor(cid), c=clsOf(cid)||{name:'—',subject:''};
+  var rows=R.rows.slice().sort(function(a,b){return b.pct-a.pct});
+  rows.forEach(function(r,i){r.rank=i+1});
+  var n=rows.length;
+  var avg=n?rows.reduce(function(s,r){return s+r.pct},0)/n:0;
+  var max=n?rows[0].pct:0, min=n?rows[n-1].pct:0;
+  var pass=Number(cfg().pass)||50;
+  var passed=rows.filter(function(r){return r.pct>=pass}).length;
+  var buckets=[['0–49',0,50],['50–64',50,65],['65–79',65,80],['80–89',80,90],['90–100',90,101]];
+  var counts=buckets.map(function(b){return rows.filter(function(r){return r.pct>=b[1]&&r.pct<b[2]}).length});
+  var comps=R.assess.map(function(a){
+   var vals=R.rows.map(function(r){var v=(db.grades||{})[a.id+'_'+r.name];return null}).filter(Boolean);
+   return {name:a.name,max:Number(a.max)||0,weight:R.total?((Number(a.max)||0)/R.total*100):0};
+  });
+  return {cid:cid,cls:c,R:R,rows:rows,n:n,avg:avg,max:max,min:min,pass:pass,passed:passed,failed:n-passed,
+    buckets:buckets,counts:counts,pick:pickCount(n),comps:comps,complete:R.missing.length===0};
+ }
+ D.anSummary=summary;
+ function compAvg(cid,a){
+  var sts=(db.students||[]).filter(function(s){return String(s.classId)===String(cid)});
+  var vals=sts.map(function(s){var v=(db.grades||{})[a.id+'_'+s.id];return (v===undefined||v===null||String(v).trim()==='')?null:Number(v)}).filter(function(v){return v!==null&&!isNaN(v)});
+  return vals.length?vals.reduce(function(x,y){return x+y},0)/vals.length:0;
+ }
+ function html(cid){
+  var S=summary(cid), ar=db.lang!=='en';
+  var h='<div class="an-bar-ui no-print">'+
+    '<span>'+L('عدد الطلاب في أعلى/أضعف المعدلات:','Students in top/bottom averages:')+'</span>'+
+    '<select onchange="D.anSetPick(this.value)">'+['auto','2','3','4','5'].map(function(v){return '<option value="'+v+'"'+(String(cfg().pick)===v?' selected':'')+'>'+(v==='auto'?L('تلقائي','Auto'):v)+'</option>'}).join('')+'</select>'+
+    '<span>'+L('حد النجاح:','Pass mark:')+'</span><select onchange="D.anSetPass(this.value)">'+[40,50,60].map(function(v){return '<option value="'+v+'"'+(Number(cfg().pass)===v?' selected':'')+'>'+v+'%</option>'}).join('')+'</select>'+
+    '<button class="btn btn-primary btn-sm" type="button" onclick="D.anXlsx()">'+L('تصدير Excel','Export Excel')+'</button>'+
+    '<button class="btn btn-outline btn-sm" type="button" onclick="D.anPdf()">'+L('تصدير PDF','Export PDF')+'</button></div>';
+  if(!S.n){ return h+'<div class="an-card">'+L('لا يوجد طلاب في هذا الصف.','No students in this class.')+'</div>' }
+  if(!S.complete){
+   var m=S.R.missing[0];
+   return h+'<div class="an-card"><b>'+L('التقرير ناقص','Report incomplete')+'</b><div class="an-note">'+
+     L('أول خانة ناقصة: '+m.student+' — '+m.item+'. أكمل كل الدرجات (بما فيها الاختبار النهائي) باش يطلع التحليل.','First missing cell: '+m.student+' — '+m.item+'. Fill every mark (final exam included) to unlock the analysis.')+
+     ' ('+S.R.missing.length+' '+L('خانة','cells')+')</div></div>';
+  }
+  h+='<div class="an-card"><div class="an-sec">'+esc(S.cls.name||'')+(S.cls.subject?' · '+esc(S.cls.subject):'')+' · '+S.n+' '+L('طالب','students')+'</div>'+
+   '<div class="an-kpis">'+
+   '<div class="an-kpi"><div class="k">'+L('معدل الصف','Class average')+'</div><div class="v">'+S.avg.toFixed(1)+'<small>%</small></div></div>'+
+   '<div class="an-kpi"><div class="k">'+L('أعلى معدل','Highest')+'</div><div class="v">'+S.max.toFixed(1)+'<small>%</small></div></div>'+
+   '<div class="an-kpi"><div class="k">'+L('أدنى معدل','Lowest')+'</div><div class="v">'+S.min.toFixed(1)+'<small>%</small></div></div>'+
+   '<div class="an-kpi"><div class="k">'+L('نسبة النجاح','Pass rate')+'</div><div class="v">'+Math.round(S.passed/S.n*100)+'<small>%</small></div><div class="k">'+S.passed+' / '+S.n+'</div></div>'+
+   '<div class="an-kpi"><div class="k">'+L('عدد الراسبين','Failures')+'</div><div class="v">'+S.failed+'</div><div class="k">&lt; '+S.pass+'%</div></div>'+
+   '</div></div>';
+  var mx=Math.max.apply(null,S.counts.concat([1]));
+  h+='<div class="an-card"><div class="an-sec">'+L('توزيع الدرجات النهائية','Score distribution')+'</div><div class="an-bars">'+
+   S.buckets.map(function(b,i){return '<div class="an-bar"><div class="n">'+S.counts[i]+'</div><div class="col" style="height:'+(S.counts[i]/mx*78)+'%"></div><div class="lb">'+b[0]+'</div></div>'}).join('')+'</div></div>';
+  h+='<div class="an-card"><div class="an-sec">'+L('متوسط كل مكوّن و وزنه','Component averages')+'</div><table class="an-tbl"><thead><tr><th>'+L('المكوّن','Component')+'</th><th>'+L('الحد الأقصى','Max')+'</th><th>'+L('الوزن','Weight')+'</th><th>'+L('المتوسط','Average')+'</th></tr></thead><tbody>'+
+   S.comps.map(function(a){var m=compAvg(cid,a);return '<tr><td class="nm">'+esc(a.name)+'</td><td>'+a.max+'</td><td>'+a.weight.toFixed(0)+'%</td><td>'+m.toFixed(1)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  h+='<div class="an-card"><div class="an-sec">'+L('ترتيب الطلاب','Students')+'</div><table class="an-tbl"><thead><tr><th>'+L('الرتبة','Rank')+'</th><th>'+L('اسم الطالب','Student')+'</th><th>'+L('التقويم المستمر','Continuous')+'<small>'+L('من','of')+' '+S.R.contMax+'</small></th><th>'+L('الاختبار النهائي','Final')+'<small>'+L('من','of')+' '+S.R.finMax+'</small></th><th>'+L('النسبة من 100','Out of 100')+'</th><th>'+L('التقدير','Grade')+'</th></tr></thead><tbody>'+
+   S.rows.map(function(r){return '<tr><td>'+r.rank+'</td><td class="nm">'+esc(r.name)+(r.num?'<div class="num">'+esc(r.num)+'</div>':'')+'</td><td>'+r.cont.toFixed(1)+'</td><td>'+r.final.toFixed(1)+'</td><td><b>'+r.pct.toFixed(1)+'</b></td><td><span class="an-tag an-'+band(r.pct,S.cls).toLowerCase()+'">'+bandAr(r.pct)+'</span></td></tr>'}).join('')+'</tbody></table></div>';
+  var k=S.pick;
+  h+='<div class="an-two"><div class="an-card"><div class="an-sec">'+L('أعلى المعدلات','Top averages')+'</div><ul class="an-list">'+
+   S.rows.slice(0,k).map(function(r){return '<li><span>'+esc(r.name)+'</span><b>'+r.pct.toFixed(1)+'%</b></li>'}).join('')+'</ul></div>'+
+   '<div class="an-card"><div class="an-sec">'+L('أضعف المعدلات','Lowest averages')+'</div><ul class="an-list">'+
+   S.rows.slice(-k).reverse().map(function(r){return '<li><span>'+esc(r.name)+'</span><b>'+r.pct.toFixed(1)+'%</b></li>'}).join('')+'</ul></div></div>';
+  return h;
+ }
+ D.anSetPick=function(v){cfg().pick=v;saveNow();try{if(window.dpRefresh)window.dpRefresh(true)}catch(e){}};
+ D.anSetPass=function(v){cfg().pass=Number(v)||50;saveNow();try{if(window.dpRefresh)window.dpRefresh(true)}catch(e){}};
+ D.anXlsx=function(){
+  var cid=pickCid({}), S=summary(cid);
+  if(!S.complete){try{note(L('أكمل كل الدرجات أولاً','Fill every mark first'))}catch(e){}return}
+  if(!window.XLSX){try{note(L('قارئ Excel ما تحمّلش','Excel library not loaded'))}catch(e){}return}
+  var wb=XLSX.utils.book_new();
+  var s1=[['الصف',S.cls.name],['المادة',S.cls.subject||''],['عدد الطلاب',S.n],['معدل الصف',Number(S.avg.toFixed(1))],['أعلى معدل',Number(S.max.toFixed(1))],['أدنى معدل',Number(S.min.toFixed(1))],['حد النجاح',S.pass+'%'],['نسبة النجاح',Math.round(S.passed/S.n*100)+'%'],['عدد الراسبين',S.failed]];
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(s1),'الملخص');
+  var s2=[['الفئة','عدد الطلاب']].concat(S.buckets.map(function(b,i){return [b[0],S.counts[i]]}));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(s2),'التوزيع');
+  var s3=[['الرتبة','اسم الطالب','الرقم','التقويم المستمر (من '+S.R.contMax+')','الاختبار النهائي (من '+S.R.finMax+')','النسبة من 100','التقدير']]
+   .concat(S.rows.map(function(r){return [r.rank,r.name,r.num,Number(r.cont.toFixed(1)),Number(r.final.toFixed(1)),Number(r.pct.toFixed(1)),bandAr(r.pct,S.cls)+' / '+band(r.pct,S.cls)]}));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(s3),'الطلاب');
+  var name='تحليل-'+String(S.cls.name||'').replace(/\s+/g,'-')+'.xlsx';
+  XLSX.writeFile(wb,name);
+  try{note(L('تم تصدير Excel','Excel exported'))}catch(e){}
+ };
+ D.anPdf=function(){
+  var cid=pickCid({}), S=summary(cid);
+  if(!S.complete){try{note(L('أكمل كل الدرجات أولاً','Fill every mark first'))}catch(e){}return}
+  try{ if(window.AndroidBridge&&AndroidBridge.printPage){AndroidBridge.printPage();return} }catch(e){}
+  window.print();
+ };
+ try{ var REG=(window.D&&D.PAGES)?D.PAGES:(window.PAGES||null);
+  if(REG) REG.analysis={title:function(){return L('تحليل الدرجات','Grades analysis')},render:function(el,p){
+   var cid=pickCid(p||{});
+   el.innerHTML='<div id="anWrap">'+html(cid)+'</div>';
+  }}; }catch(e){}
+ window.anOpen=function(cid){ try{dpOpen('analysis',{cid:cid||pickCid({})})}catch(e){} };
+})();
+</script>
+
 </body>
 </html>
