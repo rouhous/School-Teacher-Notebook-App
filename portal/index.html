@@ -138,14 +138,17 @@ async function payCard(){
   const L=$('list');L.appendChild(d);L.scrollTop=L.scrollHeight}
 document.querySelectorAll('.chips button[data-q]').forEach(b=>b.onclick=async()=>{const pay=b.dataset.q.startsWith('كيف أدفع');$('t').value=b.dataset.q;$('f').requestSubmit();if(pay)setTimeout(payCard,700)});
 // receipt flow
+// 2.9.51: المبلغ يُملأ من الباقة، والفاصلة العشرية «5,6» تُقرأ 5.6، والأرقام العربية تُقبل.
+const amtVal=()=>{let v=String($('amt').value||'');v=v.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/،/g,',').replace(/,/g,'.').replace(/[^\d.]/g,'');const n=parseFloat(v);return isFinite(n)?n:0};
 $('rc').onclick=async()=>{$('err').textContent='';$('sheet').classList.add('on');
-  try{const j=await call('plans',{});$('plan').innerHTML='<option value="">اختر الباقة</option>'+j.plans.map(p=>`<option value="${p.id}">${p.name_ar} — ${p.price} ر.ع</option>`).join('')}catch(_){}};
+  try{const j=await call('plans',{});$('plan').innerHTML='<option value="">اختر الباقة</option>'+j.plans.map(p=>`<option value="${p.id}" data-price="${p.price}">${p.name_ar} — ${p.price} ر.ع</option>`).join('')}catch(_){}};
+$('plan').onchange=()=>{const o=$('plan').selectedOptions[0];const pr=o&&o.getAttribute('data-price');if(pr!=null&&pr!==''){$('amt').value=String(pr).replace(/\.0+$/,'')}};
 $('cx').onclick=()=>$('sheet').classList.remove('on');
 $('img').onchange=()=>{const f=$('img').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').style.display='block'}};
 $('go').onclick=async()=>{
   const f=$('img').files[0],E=$('err');E.textContent='';
   if(!$('plan').value)return E.textContent='اختر الباقة.';
-  if(!(parseFloat($('amt').value)>0))return E.textContent='اكتب المبلغ.';
+  if(!(amtVal()>0))return E.textContent='اكتب المبلغ.';
   if(!$('snd').value.trim())return E.textContent='اكتب اسم صاحب التحويل.';
   if(!f)return E.textContent='أرفق صورة الإيصال.';
   if(f.size>5*1024*1024)return E.textContent='الصورة أكبر من 5 ميجابايت.';
@@ -153,7 +156,7 @@ $('go').onclick=async()=>{
   try{
     const u=await call('receipt_upload',{mime:f.type});
     if(!DEMO){const up=await fetch(u.upload_url,{method:'PUT',headers:{'content-type':f.type},body:f});if(!up.ok)throw new Error('no_image')}
-    const j=await call('submit_receipt',{path:u.path,plan_id:$('plan').value,amount:parseFloat($('amt').value),method:$('meth').value,sender_name:$('snd').value,ref_no:$('ref').value,after:last});
+    const j=await call('submit_receipt',{path:u.path,plan_id:$('plan').value,amount:amtVal(),method:$('meth').value,sender_name:$('snd').value,ref_no:$('ref').value,after:last});
     add(j.messages);$('sheet').classList.remove('on');
   }catch(e){E.textContent=msg(e)}
   $('go').disabled=false;$('go').textContent='إرسال';
