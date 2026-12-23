@@ -191,19 +191,46 @@ window.sendGradesToNoorExtension=function(payload){
   return body.data;
  }
  function toDb(table,roster){
-  var classes=[],byKey={};
+  var classes=[],byKey={},ckClasses={};
+  /* 23/12 (Houssem 11:18): صف واحد بمادتين كان يطلع صفًّا واحدًا و تقييم واحد.
+     توّا وحدة الصف = الصف + المادة، و الاسم يزيد عليه المادة كان الصف فيه أكثر من مادة. */
+  function sjRaw(v){return String(v==null?'':v).replace(/\s+/g,' ').trim()}
+  function sjShort(v){ try{ return classShortSubject(v)||sjRaw(v) }catch(e){ return sjRaw(v) } }
+  function ckOf(sl){ return String(sl&&sl.schoolId||'')+'|'+String(sl&&sl.classId||'') }
+  var subjPer={};
   (table.slots||[]).forEach(function(sl){
    if(!sl||!sl.classId||sl.dutyPriority)return;
-   var key=String(sl.schoolId||'')+'|'+String(sl.classId);
+   var s=sjRaw(sl.subject); if(!s)return;
+   var ck=ckOf(sl); (subjPer[ck]=subjPer[ck]||{})[s]=1;
+  });
+  function isMulti(ck){ var o=subjPer[ck]; return !!o&&Object.keys(o).length>1 }
+  (table.slots||[]).forEach(function(sl){
+   if(!sl||!sl.classId||sl.dutyPriority)return;
+   var ck=ckOf(sl), sj=sjRaw(sl.subject), multi=isMulti(ck);
+   var key=ck+'|'+sj.toLowerCase();
    if(!byKey[key]){
     /* 1.1.90: كان كل تزامن يزيد صفًّا جديدًا بنفس الاسم (معرّف sc-…) بجنب صف الدفتر،
        فيتخزّن كل صف مرتين. توّا: نستعملو صف الدفتر الموجود بنفس الاسم كان فمّا. */
-    var nm=String(sl.classId||'').replace(/\s+/g,' ').trim(), sj=String(sl.subject||'').trim();
+    var base=String(sl.classId||'').replace(/\s+/g,' ').trim();
+    var nm=(multi&&sj)?(base+' - '+sjShort(sj)):base;
     var ex=null;
-    try{ ex=((typeof db!=='undefined'&&db&&db.classes)||[]).filter(function(c){return c&&String(c.name||'').replace(/\s+/g,' ').trim()===nm})[0]||null; }catch(_e){ ex=null; }
-    if(ex){ if(!String(ex.subject||'').trim()&&sj) ex.subject=sj; byKey[key]=ex; }
-    else { byKey[key]={id:'sc-'+key,name:nm,subject:sj}; classes.push(byKey[key]); }
+    try{
+     var all=((typeof db!=='undefined'&&db&&db.classes)||[]);
+     ex=all.filter(function(c){return c&&String(c.name||'').replace(/\s+/g,' ').trim()===nm})[0]||null;
+     if(!ex&&multi&&sj){
+      ex=all.filter(function(c){
+       if(!c)return false;
+       var cn=String(c.name||'').replace(/\s+/g,' ').trim(); var ix=cn.indexOf(' - ');
+       var cb=ix>0?cn.slice(0,ix).trim():cn;
+       return cb===base&&sjRaw(c.subject)===sj;
+      })[0]||null;
+     }
+    }catch(_e){ ex=null; }
+    if(ex){ if(!sjRaw(ex.subject)&&sj) ex.subject=sj; byKey[key]=ex; }
+    else { byKey[key]={id:(multi?('sc-'+ck+'|'+sj):('sc-'+ck)),name:nm,subject:sj}; classes.push(byKey[key]); }
    }
+   var _cl=byKey[key], _lst=(ckClasses[ck]=ckClasses[ck]||[]);
+   if(_lst.indexOf(_cl)<0)_lst.push(_cl);
   });
   // 0.10.4: الخادم يرقّم الحصص فقط؛ الطابور والفسحة صفوف في التوقيت وليست حصصًا.
   // نبني صفوف اليوم أولًا ثم نربط رقم الحصة بصف الحصة المقابل له.
@@ -235,14 +262,23 @@ window.sendGradesToNoorExtension=function(payload){
    return num;
   }
   var schedule=(table.slots||[]).filter(function(x){return x&&!x.dutyPriority}).map(function(x){
-   var key=String(x.schoolId||'')+'|'+String(x.classId);
+   var key=ckOf(x)+'|'+sjRaw(x.subject).toLowerCase();
    return {day:Number(x.weekday),periodId:rowIdForSlot(x.period),classId:(byKey[key]||{}).id||'',subject:String(x.subject||'')};
   }).filter(function(x){return Number.isInteger(x.day)&&Number.isInteger(x.periodId)&&x.classId});
-  var students=(Array.isArray(roster)?roster:[]).map(function(st,i){
-   return {id:'st-'+(st.id||st.studentId||i),name:String(st.name||st.studentName||''),classId:(function(){
-    var k=String(st.schoolId||'')+'|'+String(st.classId||st.grade||'');return (byKey[k]||{}).id||'';
-   })()};
-  }).filter(function(st){return st.name});
+  /* الطلبة نفسهم في المادتين: ينسجّلو في كل صف-مادة، و الزيادة تتعلّم بـmirrorOf
+     باش قائمة الطلبة تعرض الولد مرة واحدة. */
+  var students=[];
+  (Array.isArray(roster)?roster:[]).forEach(function(st,i){
+   var nmS=String(st.name||st.studentName||''); if(!nmS)return;
+   var sid='st-'+(st.id||st.studentId||i);
+   var ck=String(st.schoolId||'')+'|'+String(st.classId||st.grade||'');
+   var list=ckClasses[ck]||[];
+   if(!list.length){ students.push({id:sid,name:nmS,classId:''}); return; }
+   list.forEach(function(c,ix){
+    if(ix===0) students.push({id:sid,name:nmS,classId:c.id});
+    else students.push({id:sid+'-'+String(c.id).replace(/[^A-Za-z0-9|_-]/g,''),name:nmS,classId:c.id,mirrorOf:sid});
+   });
+  });
   // Return only server-owned fields. Personal notebook records (attendance,
   // grades, notes, behaviour, seating, alarms and local images) must never be
   // replaced by empty defaults during a timetable refresh.
@@ -280,9 +316,21 @@ window.sendGradesToNoorExtension=function(payload){
      var srvCls=(Array.isArray(data.classes)?data.classes:[]).filter(function(x){
        if(!x)return false;
        var nm=String(x.name||'').replace(/\s+/g,' ').trim();
-       var hit=curCls.filter(function(c){return c&&String(c.name||'').replace(/\s+/g,' ').trim()===nm})[0];
+       var hit=curCls.filter(function(c){return c&&String(c.name||'').replace(/\s+/g,' ').trim()===nm})[0]||null;
+       if(!hit){
+        var ix=nm.indexOf(' - '), cb=ix>0?nm.slice(0,ix).trim():nm, sx=String(x.subject||'').replace(/\s+/g,' ').trim();
+        if(sx){
+         hit=curCls.filter(function(c){
+          if(!c)return false;
+          var cn=String(c.name||'').replace(/\s+/g,' ').trim(); var j=cn.indexOf(' - ');
+          var cbase=j>0?cn.slice(0,j).trim():cn;
+          return cbase===cb&&String(c.subject||'').replace(/\s+/g,' ').trim()===sx;
+         })[0]||null;
+        }
+       }
        if(!hit)return true;
        if(!String(hit.subject||'').trim()&&String(x.subject||'').trim())hit.subject=x.subject;
+       if(String(hit.name||'').replace(/\s+/g,' ').trim()!==nm)hit.name=nm;
        return false;
      });
      merged.classes=mergeById(srvCls,curCls);
