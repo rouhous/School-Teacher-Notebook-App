@@ -197,5 +197,10 @@
  "fallbackObjectivesLine": "See lesson procedures (imported from file).",
  "noTextLayerMessage": "هذا الملف PDF بصور فقط ولا يحتوي طبقة نص، لذلك لا يمكن استيراد التحضير منه. صدّره من Word بصيغة .docx أو .txt.",
  "legacyDocMessage": "ملف Word القديم (.doc) لا يمكن قراءته. افتحه في Word واحفظه بصيغة .docx أو .txt ثم أعد الاستيراد.",
- "unsupportedMessage": "تعذر قراءة هذا الملف. استخدم .TXT أو .DOCX أو .PDF."
+ "unsupportedMessage": "تعذر قراءة هذا الملف. استخدم .TXT أو .DOCX أو .PDF.",
+ "bank": {
+  "enabled": true,
+  "manifestUrl": "https://notebook.rouhous.com/bank/manifest.json",
+  "maxBytes": 18874368
+ }
 }
