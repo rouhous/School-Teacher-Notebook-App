@@ -15,6 +15,7 @@ async function schoolNotebookPasskeyToken(){
 /* ===== نسخة الويب من دفتر المعلم: جسر متوافق مع AndroidBridge حتى تعمل صفحة التطبيق في المتصفح ===== */
 (function(){
  if(window.AndroidBridge)return;
+ window.__snWebBridge=1;
  var SUPABASE='https://czljzhwmtqmtmlsbwgyz.supabase.co/';
  function jwt(t){try{return JSON.parse(atob(String(t).split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){return null}}
  function googleCred(){try{return (typeof schoolAuthRestore==='function')?schoolAuthRestore():null}catch(e){return null}}
@@ -701,35 +702,19 @@ if (false) {
 .bottom-nav .nav-btn.active{color:var(--p)}
 </style>
 </head>
-<body data-lang="ar"><div id="schoolAuthCover"><div>جارٍ التحقق من حساب المعلم المدرسي…<p><a href="../">العودة إلى تسجيل الدخول</a></p></div></div><div id="webSchoolPanel" hidden>
- <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-  <strong style="font-size:1rem">المدرسة والجهاز</strong>
-  <button type="button" class="btn btn-ghost btn-sm" onclick="closeWebSchoolPanel()">إغلاق</button>
- </div>
- <button type="button" class="btn btn-primary btn-block" id="teacherActivatePasskey" onclick="activateTeacherPasskeyFromSettings()">تفعيل البصمة / Face ID</button>
- <p id="teacherPasskeySettingsStatus" role="status" aria-live="polite" style="font-size:.72rem;line-height:1.6;margin:6px 0 10px;color:var(--mu)">للتفعيل لأول مرة يجب تسجيل مفتاح مرور على هذا الجهاز.</p>
- <button type="button" class="btn btn-outline btn-block" id="teacherPublishedDocsOpen">وثائق المدير المعتمدة</button>
- <a id="teacherSupervisorSwitch" class="btn btn-outline btn-block" href="founder-dashboard.html" hidden style="margin-top:10px;text-decoration:none">لوحة المدير</a>
- <button type="button" class="btn btn-outline btn-block" id="webEnablePush" style="margin-top:10px" onclick="try{if(typeof schoolEnableWebPush==='function')schoolEnableWebPush()}catch(e){}">تفعيل إشعارات الحصص والمناوبة والاحتياط</button>
- <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px;font-weight:800"><span>تنبيهات الحصص</span><input id="schoolAlarmEnabled" type="checkbox" checked onchange="saveSchoolAlarmSettings()" style="width:22px;height:22px;margin:0"></label>
- <div style="display:flex;gap:8px">
-  <label style="flex:1;font-size:.72rem;color:var(--mu)">قبل البداية (دقائق)<input id="schoolAlarmBefore" type="number" min="0" max="60" value="5" style="width:100%;margin-top:2px" onchange="saveSchoolAlarmSettings()"></label>
-  <label style="flex:1;font-size:.72rem;color:var(--mu)">قبل النهاية (دقائق)<input id="schoolAlarmEnd" type="number" min="0" max="30" value="5" style="width:100%;margin-top:2px" onchange="saveSchoolAlarmSettings()"></label>
- </div>
- <div id="school-managed-status" role="status" style="font-size:.72rem;color:var(--mu);margin-top:10px"></div>
-</div>
-<script>
-window.openWebSchoolPanel=function(){
- var p=document.getElementById('webSchoolPanel');if(!p)return;
+<body data-lang="ar"><script>
+/* 23/12: داخل التطبيق ما نعرضوش غلاف الدخول الويبي — التطبيق عندو دخولو الأصلي.
+   ناخذو الاعتماد من الجسر الأصلي، و نحيّدو الغلاف؛ صفحة التطبيق فيها بوّابة الدخول الخاصة بيها. */
+(function(){
  try{
-  var e=document.getElementById('schoolAlarmEnabled');if(e)e.checked=db.alarmEnabled!==false;
-  var b=document.getElementById('schoolAlarmBefore');if(b)b.value=Number(db.alarmBeforeMin==null?5:db.alarmBeforeMin);
-  var c=document.getElementById('schoolAlarmEnd');if(c)c.value=Number(db.alarmBeforeEndMin==null?5:db.alarmBeforeEndMin);
- }catch(err){}
- p.hidden=false;
- p.style.cssText='position:fixed;inset:auto 0 0 0;z-index:2147483600;background:#fff;color:#0c4a6e;padding:16px 16px 26px;border-radius:18px 18px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.25);max-height:78vh;overflow:auto;direction:rtl;font-family:inherit';
-};
-window.closeWebSchoolPanel=function(){var p=document.getElementById('webSchoolPanel');if(!p)return;p.hidden=true;p.style.cssText=''};
+  if(!window.AndroidBridge||typeof AndroidBridge.getCredential!=='function')return;
+  if(window.__snWebBridge)return;
+  try{var c=AndroidBridge.getCredential();if(c){var pl=JSON.parse(atob(String(c).split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));sessionStorage.setItem('school-notebook-google-session-v1',JSON.stringify({credential:c,exp:pl.exp}));}}catch(e){}
+  var rm=function(){try{var el=document.getElementById('schoolAuthCover');if(el)el.remove();}catch(e){}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rm);else rm();
+  setTimeout(rm,200);setTimeout(rm,900);setTimeout(rm,2200);
+ }catch(e){}
+})();
 </script>
 <div id="appLock" class="app-lock" aria-hidden="false">
   <div class="app-lock-card">
@@ -7404,12 +7389,14 @@ D.sgSaveSnapshot=function(){
     +'<div style="font-size:44px">📚</div>'
     +'<h2 style="margin:10px 0 6px;color:var(--p)">دفتر المعلم المدرسي</h2>'
     +'<p style="color:var(--mu);line-height:1.8;margin:0 0 18px">سجّل الدخول بحساب Google المعتمد للمدرسة لعرض جدولك وطلابك.</p>'
-    +'<button type="button" class="dpb pri" style="width:100%" id="snSignIn">الدخول الآمن بحساب Google</button></div>';
+    +'<button type="button" class="dpb pri" style="width:100%" id="snSignIn">الدخول الآمن بحساب Google</button>'
+    +'<div id="snSignInMsg" style="margin-top:10px;color:#8a1c1c;font-weight:700;font-size:.8rem;line-height:1.7"></div></div>';
    var btn=document.getElementById('snSignIn');
    if(btn)btn.onclick=function(){
     try{if(window.AndroidBridge&&AndroidBridge.signInGoogleNative){AndroidBridge.signInGoogleNative();return}}catch(e){}
     try{if(window.AndroidBridge&&AndroidBridge.openAuth){AndroidBridge.openAuth();return}}catch(e){}
-    location.href='https://rouhous.com/School-Teacher-Notebook-App/school-edition/native-login.html';
+    /* 23/12: صفحة الدخول القديمة (native-login) ما تخدمش — ما نوجّهوش ليها. نبيّنو سبب واضح. */
+    try{var _m=document.getElementById('snSignInMsg');if(_m)_m.textContent='تعذّر بدء الدخول. أعد فتح التطبيق؛ إذا تكرّر، حدّثه من صفحة التنزيلات.';}catch(e){}
    };
   }catch(e){}
  }
@@ -7459,7 +7446,8 @@ D.sgSaveSnapshot=function(){
   if(b)b.onclick=function(){
    try{if(window.AndroidBridge&&AndroidBridge.signInGoogleNative){AndroidBridge.signInGoogleNative();return}}catch(e){}
    try{if(window.AndroidBridge&&AndroidBridge.openAuth){AndroidBridge.openAuth();return}}catch(e){}
-   location.href="https://rouhous.com/School-Teacher-Notebook-App/school-edition/native-login.html";
+   /* 23/12: صفحة الدخول القديمة ما تخدمش — نبيّنو سبب واضح بلا ما نوجّهو ليها. */
+   try{var _n=document.querySelector('#sgGate .sg-note')||document.querySelector('.sg-note');if(_n)_n.textContent='تعذّر بدء الدخول. أعد فتح التطبيق؛ إذا تكرّر، حدّثه من صفحة التنزيلات.';}catch(e){}
   };
  }
  show();
