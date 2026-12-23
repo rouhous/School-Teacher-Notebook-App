@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "lessons": [
   {
    "grade": "1",
@@ -3391,8 +3391,8 @@
    "subject": "English",
    "semester": "2",
    "unit": "Theme1: The Brightest and Best",
-   "lesson": "Unit 4: Nartual Homes",
-   "file": "g11-english-s2-t1/Unit 4： Nartual Homes.docx",
+   "lesson": "Unit 4: Natural Homes",
+   "file": "g11-english-s2-t1/Unit 4： Natural Homes.docx",
    "periods": 3
   },
   {
@@ -3499,8 +3499,8 @@
    "subject": "English",
    "semester": "2",
    "unit": "Theme4: Citizenship",
-   "lesson": "Unit 1: beinga Citizen",
-   "file": "g12-english-s2-t4/Unit 1： beinga Citizen.docx",
+   "lesson": "Unit 1: Being a Citizen",
+   "file": "g12-english-s2-t4/Unit 1： Being a Citizen.docx",
    "periods": 3
   },
   {
@@ -3538,6 +3538,321 @@
    "lesson": "Unit 5: Global Citizenship",
    "file": "g12-english-s2-t4/Unit 5： Global Citizenship.docx",
    "periods": 3
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Sources of Inspiration",
+   "lesson": "Unit 1: House of Musical Drama",
+   "file": "g11-english-s2-t2/Unit 1： House of Musical Drama.docx",
+   "periods": 1
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Sources of Inspiration",
+   "lesson": "Unit 2: Musical Genius",
+   "file": "g11-english-s2-t2/Unit 2： Musical Genius.docx",
+   "periods": 1
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Sources of Inspiration",
+   "lesson": "Unit 3: A Jewel of a Ship",
+   "file": "g11-english-s2-t2/Unit 3： A Jewel of a Ship.docx",
+   "periods": 1
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Sources of Inspiration",
+   "lesson": "Unit 4: Couch Potatoes",
+   "file": "g11-english-s2-t2/Unit 4： Couch Potatoes.docx",
+   "periods": 1
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Sources of Inspiration",
+   "lesson": "Unit 5: Great Stories",
+   "file": "g11-english-s2-t2/Unit 5： Great Stories.docx",
+   "periods": 1
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Connections",
+   "lesson": "Unit 1: No Man Is An Island",
+   "file": "g11-english-s2-t3/Unit 1： No Man Is An Island.docx",
+   "periods": 1
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Connections",
+   "lesson": "Unit 2: Social Networking",
+   "file": "g11-english-s2-t3/Unit 2： Social Networking.docx",
+   "periods": 1
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Connections",
+   "lesson": "Unit 3: Remembering and Forgetting",
+   "file": "g11-english-s2-t3/Unit 3： Remembering and Forgetting.docx",
+   "periods": 1
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Connections",
+   "lesson": "Unit 4: Dramatic Connections",
+   "file": "g11-english-s2-t3/Unit 4： Dramatic Connections.docx",
+   "periods": 1
+  },
+  {
+   "grade": "11",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Connections",
+   "lesson": "Unit 5: Volunteers",
+   "file": "g11-english-s2-t3/Unit 5： Volunteers.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Work and Careers",
+   "lesson": "Unit 1: Which Career?",
+   "file": "g12-english-s2-t2/Unit 1： Which Career?.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Work and Careers",
+   "lesson": "Unit 2: Job Interviews",
+   "file": "g12-english-s2-t2/Unit 2： Job Interviews.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Work and Careers",
+   "lesson": "Unit 3: More about Jobs",
+   "file": "g12-english-s2-t2/Unit 3： More about Jobs.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Work and Careers",
+   "lesson": "Unit 4: Working In A Team",
+   "file": "g12-english-s2-t2/Unit 4： Working In A Team.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme2: Work and Careers",
+   "lesson": "Unit 5: Applying for a Job",
+   "file": "g12-english-s2-t2/Unit 5： Applying for a Job.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Health and Safety",
+   "lesson": "Unit 1: Healthy Living",
+   "file": "g12-english-s2-t3/Unit 1： Healthy Living.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Health and Safety",
+   "lesson": "Unit 2: Safety in and around the Home",
+   "file": "g12-english-s2-t3/Unit 2： Safety in and around the Home.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Health and Safety",
+   "lesson": "Unit 3: Be Prepared!",
+   "file": "g12-english-s2-t3/Unit 3： Be Prepared!.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Health and Safety",
+   "lesson": "Unit 4: Sport and Health",
+   "file": "g12-english-s2-t3/Unit 4： Sport and Health.docx",
+   "periods": 1
+  },
+  {
+   "grade": "12",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Theme3: Health and Safety",
+   "lesson": "Unit 5: What Do You Think?",
+   "file": "g12-english-s2-t3/Unit 5： What Do You Think?.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson1",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson1.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson2",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson2.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson3",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson3.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson4",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson4.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson5",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson5.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson6",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson6.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson7",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson7.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson8",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson8.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson9",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson9.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson10",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson10.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson11",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson11.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson12",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson12.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson13",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson13.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson14",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson14.docx",
+   "periods": 1
+  },
+  {
+   "grade": "10",
+   "subject": "English",
+   "semester": "2",
+   "unit": "Unit2: Healthy Lifestyle",
+   "lesson": "Unit2: Healthy Lifestyle: Lesson15",
+   "file": "g10-english-s2-u2/Unit2： Healthy Lifestyle： Lesson15.docx",
+   "periods": 1
   }
  ]
 }
