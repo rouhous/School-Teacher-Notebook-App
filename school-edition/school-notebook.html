@@ -60,13 +60,17 @@ async function schoolNotebookPasskeyToken(){
   savePdfTable:function(){return 'err:pdf-web'},
   printPage:function(){setTimeout(function(){window.print()},50)},
   openLink:function(url){try{window.open(url,'_blank','noopener')}catch(e){}},
-  openMarksFill:function(){try{if(typeof sendGradesToNoorExtension==='function')return sendGradesToNoorExtension()}catch(e){}return null},
   openAuth:function(){location.href='../'},
   openAuthInBrowser:function(){location.href='../'},
   signInGoogleNative:function(){location.href='../'},
   setBiometricEnabled:function(){},
   setDialogOpen:function(){},
   saveGradesSnapshot:function(json){try{localStorage.setItem('sn-grades-snapshot',json||'')}catch(e){}},
+  /* 23/12: الصفحة تحتاج جسر تخزين مفتاح/قيمة (snStoreSelected) — في الويب نخزّنو في localStorage. */
+  kvSet:function(k,v){try{localStorage.setItem('sn-kv:'+k,String(v));return true}catch(e){return false}},
+  kvGet:function(k){try{return localStorage.getItem('sn-kv:'+k)}catch(e){return null}},
+  kvRemove:function(k){try{localStorage.removeItem('sn-kv:'+k)}catch(e){}},
+  kvKeys:function(){try{return JSON.stringify(Object.keys(localStorage).filter(function(x){return x.indexOf('sn-kv:')===0}).map(function(x){return x.slice(6)}))}catch(e){return '[]'}},
   getGradesSnapshot:function(){try{return localStorage.getItem('sn-grades-snapshot')||''}catch(e){return ''}},
   getCrashLog:function(){try{return localStorage.getItem('sn-crash-log')||''}catch(e){return ''}},
   clearCrashLog:function(){try{localStorage.removeItem('sn-crash-log')}catch(e){}},
@@ -226,7 +230,23 @@ window.sendGradesToNoorExtension=function(payload){
       })[0]||null;
      }
     }catch(_e){ ex=null; }
-    if(ex){ if(!sjRaw(ex.subject)&&sj) ex.subject=sj; byKey[key]=ex; }
+    if(!ex&&sj){
+     /* 23/12: صف قديم بنفس الصف و المادة لكن باسم مختلف («12 إنجليزي» مقابل «12 - اللغة الإنجليزية»)
+        يتستعمل بدل ما نخلقو صفًّا جديدًا يظهر مكرّر. */
+     try{
+      var allx=((typeof db!=='undefined'&&db&&db.classes)||[]);
+      function keyOfClass(c){
+       var cn=String((c&&c.name)||'').replace(/\s+/g,' ').trim();
+       var g=(cn.match(/\d{1,2}/)||[])[0]||'';
+       var sb=sjShort((c&&c.subject)||cn.replace(/[0-9٠-٩]+/g,''));
+       return g+'|'+sb;
+      }
+      var wantKey=(base.match(/\d{1,2}/)||[])[0]||'';
+      wantKey=wantKey+'|'+sjShort(sj);
+      ex=allx.filter(function(c){return c&&keyOfClass(c)===wantKey})[0]||null;
+     }catch(_e2){}
+    }
+    if(ex){ if(!sjRaw(ex.subject)&&sj) ex.subject=sj; if(multi&&nm!==String(ex.name||'')) ex.name=nm; byKey[key]=ex; }
     else { byKey[key]={id:(multi?('sc-'+ck+'|'+sj):('sc-'+ck)),name:nm,subject:sj}; classes.push(byKey[key]); }
    }
    var _cl=byKey[key], _lst=(ckClasses[ck]=ckClasses[ck]||[]);
@@ -344,6 +364,20 @@ window.sendGradesToNoorExtension=function(payload){
     });
    if(!data.periods&&cur.periods)merged.periods=cur.periods;
    localStorage.setItem('tnb_v4',JSON.stringify(merged));
+   /* 23/12: كان الصف الجديد يتزاد في التخزين و الصفحة تعرض القديم حتى إعادة التحميل،
+      فتبان صفوف مكرّرة. تو نحدّثو الذاكرة و ندمجو المكرر و نعاودو نرسم، بلا إعادة تحميل. */
+   try{
+    db.classes=merged.classes; db.students=merged.students;
+    if(merged.assessments)db.assessments=merged.assessments;
+    if(merged.grades)db.grades=merged.grades;
+    if(merged.schedule)db.schedule=merged.schedule;
+    if(merged.attendance)db.attendance=merged.attendance;
+    if(merged.periods)db.periods=merged.periods;
+    if(mergeClassDuplicates()){ merged.classes=db.classes; merged.students=db.students; localStorage.setItem('tnb_v4',JSON.stringify(merged)); }
+    try{ renderClasses(); }catch(e){}
+    try{ loadStudents(); }catch(e){}
+    try{ fillGrade(); }catch(e){}
+   }catch(_u){}
    window.__schoolBootstrapError='';
    window.__schoolBootstrapAt=Date.now();
    return true;
@@ -6614,7 +6648,7 @@ D.sgBuildPayload=function(chosen){
   return {payload:{multiClass:true,classes:groups,columnLabel:L('التقويم المستمر','Continuous assessment'),targetMax:null,finalColumnLabel:finalColumnLabel()},noData:allNoData,count:groups.reduce(function(n,g){return n+g.expectCount},0),items:groups.reduce(function(n,g){return n+g.items.length},0)};
 };
 D.sgSend=function(){
-  if(!(window.AndroidBridge&&AndroidBridge.openMarksFill)){try{toast(L('هذه الميزة في تطبيق أندرويد فقط','Android app only'))}catch(e){}return}
+  if(!(window.AndroidBridge&&AndroidBridge.openMarksFill)){try{toast(L('هذه الميزة تعمل في تطبيق أندرويد. في المتصفح استعمل إضافة «دفتر نور».','This works in the Android app. In the browser use the «Daftar Noor» extension.'))}catch(e){}return}
   var ids={};
   [].slice.call(document.querySelectorAll('.sg-item')).filter(function(x){return x.checked}).forEach(function(x){ids[x.value]=1});
   var chosen=(db.assessments||[]).filter(function(a){return ids[a.id]&&a.type!=='exam'});
@@ -6637,7 +6671,7 @@ D.grSend=function(){
   if(!_st||!_st.ok){ try{toast((_st&&_st.message)||L('ما تجهّز الصف','This class could not be prepared'))}catch(e){} return; }
   try{ if(_st.message) toast(_st.message); }catch(e){}
 
-  if(!(window.AndroidBridge&&AndroidBridge.openMarksFill)){try{toast(L('هذه الميزة في تطبيق أندرويد فقط','Android app only'))}catch(e){}return}
+  if(!(window.AndroidBridge&&AndroidBridge.openMarksFill)){try{toast(L('هذه الميزة تعمل في تطبيق أندرويد. في المتصفح استعمل إضافة «دفتر نور».','This works in the Android app. In the browser use the «Daftar Noor» extension.'))}catch(e){}return}
   var miss=[];
   try{
     (db.classes||[]).forEach(function(c){
@@ -6667,7 +6701,7 @@ D.grSendNoor=function(){
   if(!_st||!_st.ok){ try{toast((_st&&_st.message)||L('ما تجهّز الصف','This class could not be prepared'))}catch(e){} return; }
   try{ if(_st.message) toast(_st.message); }catch(e){}
 
-  if(!(window.AndroidBridge&&AndroidBridge.openNoorFill)){try{toast(L('هذه الميزة في تطبيق أندرويد فقط','Android app only'))}catch(e){}return}
+  if(!(window.AndroidBridge&&AndroidBridge.openNoorFill)){try{toast(L('هذه الميزة تعمل في تطبيق أندرويد. في المتصفح استعمل إضافة «دفتر نور».','This works in the Android app. In the browser use the «Daftar Noor» extension.'))}catch(e){}return}
   try{ D.sgSaveSnapshot(); }catch(e){}
   try{ AndroidBridge.openNoorFill(''); }catch(e){}
 };
