@@ -8024,7 +8024,22 @@ window.schoolPrepareOffline=async function(){
  function rowsFor(cid){
   var sts=(db.students||[]).filter(function(s){return String(s.classId)===String(cid)});
   var as=(db.assessments||[]).filter(function(a){return String(a.classId)===String(cid)});
-  var cont=as.filter(function(a){return !isExam(a)}), fin=as.filter(isExam);
+  /* 23/12: سطور المجموع («المجموع»، «التقويم المستمر» بسقف = مجموع الباقي) ما تتحسبش مع المكوّنات. */
+  function maxOf(a){return Number(a&&a.max)||0}
+  function sumMax(l){return l.reduce(function(s,a){return s+maxOf(a)},0)}
+  function isAggName(a){var n=String((a&&a.name)||'');return /المجموع|الإجمالي|الاجمالي|مجموع|\btotal\b/i.test(n)}
+  function dropAgg(l){
+   var arr=l.filter(function(a){return a&&!isAggName(a)});
+   for(var g=0;g<arr.length;g++){
+    if(arr.length<3)break;
+    var sum=sumMax(arr), hit=-1;
+    for(var i=0;i<arr.length;i++){var mx=maxOf(arr[i]);if(mx>0&&Math.abs(mx-(sum-mx))<0.01){hit=i;break}}
+    if(hit<0)break;
+    arr.splice(hit,1);
+   }
+   return arr;
+  }
+  var cont=dropAgg(as.filter(function(a){return !isExam(a)})), fin=dropAgg(as.filter(isExam));
   var contMax=cont.reduce(function(s,a){return s+(Number(a.max)||0)},0);
   var finMax=fin.reduce(function(s,a){return s+(Number(a.max)||0)},0);
   var total=contMax+finMax;
