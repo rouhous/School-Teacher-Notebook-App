@@ -2604,7 +2604,7 @@
     const s = bankNormTitle(v);
     if (!s) return '';
     if (/math/.test(s) || /رياض/.test(s)) return 'Math';
-    if (/physics/.test(s) || /فيزياء|فيزيا/.test(s)) return 'Physics';
+    if (/physics/.test(s) || /فيزيا/.test(s)) return 'Physics';
     if (/chemistry/.test(s) || /كيميا/.test(s)) return 'Chemistry';
     if (/biology/.test(s) || /احيا/.test(s)) return 'Biology';
     if (/islamic/.test(s) || /اسلام/.test(s)) return 'Islamic';
@@ -2633,8 +2633,14 @@
     const eu = bankNum(entry.unit_no), el = bankNum(entry.lesson_no);
     const wu = bankNum(want.unitNo), wl = bankNum(want.lessonNo);
     // أرقام الوحدة و الدرس ما تكفيش بوحدها: لازم عنوان الوحدة ما يكونش مختلفًا تمامًا.
-    if (eu && el && wu && wl && eu === wu && el === wl && bankUnitOk(entry, want))
-      return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed, subjectUnconfirmed };
+    if (eu && el && wu && wl && eu === wu && el === wl && bankUnitOk(entry, want)) {
+      // درجة الأرقام: الوحدة لازم تكون واضحة (0.75) و عنوان الدرس كذلك (0.60)، و إلا نسألو المعلم.
+      const unitSim = bankSimilarity(bankNormTitle(entry.unit), bankNormTitle(want.unit));
+      const lessonSim = bankSimilarity(ne, nw);
+      const weak = (unitSim < 0.75) || (lessonSim < 0.6);
+      return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed, subjectUnconfirmed,
+        weak, unitSim: Math.round(unitSim * 100) / 100, lessonSim: Math.round(lessonSim * 100) / 100 };
+    }
     if (!ne || !nw) return null;
     const sim = bankSimilarity(ne, nw);
     const inside = ne.includes(nw) || nw.includes(ne);
@@ -2685,6 +2691,10 @@
     // مسار مخالف موجود و أحسن مطابقة عندنا ضعيفة (ماهيش عنوان حرفي): ما نختاروش درسًا آخر بالسكات.
     if (trackClashes.length && best.score < 900 && !(wantTrack && String(best.entry.track || '') === wantTrack))
       return { status: 'confirm', entry: trackClashes[0].entry, level: best.level, reason: 'track', sim: 0, alternatives: alts(trackClashes) };
+    // درجة الأرقام و الوحدة أو عنوان الدرس ماهوش واضح: نعرضو الاسم للمعلم قبل ما نكتب.
+    if (best.level === 'numbers' && best.weak)
+      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'weak', sim: 0,
+        unitSim: best.unitSim || 0, lessonSim: best.lessonSim || 0, alternatives: alts(list) };
     if (best.level === 'similar')
       return { status: 'confirm', entry: best.entry, level: best.level, sim: best.sim || 0, alternatives: alts(list) };
     return { status: 'ok', entry: best.entry, level: best.level, sim: best.sim || 0 };

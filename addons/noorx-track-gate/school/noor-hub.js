@@ -1663,8 +1663,8 @@ function clearSelectionError(){try{const st=$('stnHubStatus');if(st&&/^توقف:
    }else if(hit&&hit.status==='confirm'){
     // 2.9.52: تشابه ضعيف — ما نختاروش تلقائيًا، نعرضوه كتأكيد.
     const pct=Math.round(Number(hit.sim||0)*100);
-    // تعادل المسارين (أساسي/متقدم) أو مسار غير واضح: نبيّنو السبب للمعلم قبل ما نختارو.
-    const trackNote=hit.reason==='track'?' — أكثر من مسار (أساسي/متقدم) فيه نفس الدرس':(hit.reason==='track-unknown'?' — المسار غير واضح من الصفحة':'');
+    // سبب التأكيد: مسار / مسار غير واضح / مادة غير واضحة / وحدة أو درس غير واضح.
+    const trackNote=hit.reason==='track'?' — أكثر من مسار (أساسي/متقدم) فيه نفس الدرس':(hit.reason==='track-unknown'?' — المسار غير واضح من الصفحة':(hit.reason==='subject-unknown'?' — المادة غير واضحة من الصفحة':(hit.reason==='weak'?' — الوحدة أو عنوان الدرس ما تطابقوش بالضبط':'')));
     if(window.confirm('أقرب تحضير في بنك التحاضير: «'+String(hit.entry.lesson||'')+'»'+(pct?(' — تشابه '+pct+'%'):'')+trackNote+'.\nهذا هو درسك؟'))bankEntry=hit.entry;
    }
     // مادة مختلفة أو مادة غير معروفة: رسالة مختلفة، بلا «أقرب درس».
