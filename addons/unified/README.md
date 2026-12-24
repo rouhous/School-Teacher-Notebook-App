@@ -1,3 +1,11 @@
+# Noor Unified — release notes
+
+**علامة المصدر (platform + version):** كل بناء رسمي من الأرشيف يمرّ على
+`addons/incoming/source-marker/stage-noorx.py` قبل الـzip: ينسخ ملفات الأرشيف، يشغّل
+`apply-source-marker.py` (علامة `app`/`firefox`/`edge`/`chrome` + الإصدار في `noor-license.js`
+و `noor-teacher-store.js`)، و يصلّح كشف Edge على أندرويد (`EdgA/`). النسخة المدرسية ما تُوسَمش في
+`noor-license.js` لأنها ما تستعملش `jn-usage`.
+
 # Noor Unified 2.8.106 — Mozilla signing release
 
 - Builds from the supplied and approved 2.8.64 source lineage, preserving the 2.8.105 fixes for SCORM class-card recognition, verified course selection, safe pause/resume, and prevention of duplicate Save submissions.

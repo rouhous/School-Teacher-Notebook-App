@@ -1,0 +1,45 @@
+VERIFY — source marker, 25 Dec 2026 00:13 +04
+
+1) Delivered artifacts inspected
+   jahez-linoor-2.9.51-test-unsigned.xpi   943,671 bytes  sha256 24f5a837d3f008308b7d693a626c619d9003e495de4fe17f0ba81fe0f60dc8f5
+   jahez-linoor-2.9.51-test-chromium.zip   943,685 bytes  sha256 5aff789dbd92e223df50ab75bcbb52b3641c6dea084eeb6bb2d15b820e4435c1
+   both: manifest version 2.9.51, manifest_version 2
+
+2) Tree diff against the live 2.9.50 from AMO (noor-prep-filler, 1,006,514 bytes)
+   Only in base: META-INF (AMO signature, absent in an unsigned build)
+   Differ: manifest.json, noor-license.js, noor-teacher-store.js
+   xpi vs chromium zip: manifest.json only (browser-shim.js + persistent:true)
+
+3) Marker present in the shipped files
+   noor-license.js        '...PLAT' x3  (status/allow/claim/prepmark, restore, install)
+   noor-teacher-store.js  'platform:PLATFORM,version:VERSION' x1 (post)
+   node --check: both OK
+
+4) Detection tested by running the shipped PLATFORM block in node (vm), not by reading it
+   Firefox Android  -> firefox
+   Firefox desktop  -> firefox
+   Edge desktop     -> edge
+   Edge Android     -> chrome        <-- caveat 1 in README
+   Chrome desktop   -> chrome
+   Chrome Android   -> chrome
+   Orion / Safari   -> unknown
+   no UA            -> unknown
+   In-app (AndroidBridge + spoofed desktop Chrome UA) -> app
+
+5) Reproduction: apply the patch to a clean 2.9.50 extract
+   patch -p1: 3 files patched, no rejects
+   noor-license.js        IDENTICAL 732e5c536ce965b40598119b108f7076b6ad99956c8fba0177bd8c1422962329
+   noor-teacher-store.js  IDENTICAL f8b6d5fd01896b1f23681035cbd81b912f9740e1611d55f465f62d8cc1790249
+   manifest.json          semantically equal
+   applier route: same result, and a second run reports 'already applied' with no change
+
+6) Cross-version check: school edition 2.9.29 (addons/files/Noor-Unified-v2.9.29-signed.xpi)
+   noor-license.js -> SKIPPED (licenses via noor-addon-license, no jn-usage, no quota)
+   noor-teacher-store.js -> patched
+
+7) Not done here: nothing was signed, uploaded to a store, published, or uploaded to the Drive archive.
+
+8) Deliverables in this folder (sha256)
+0a45b6f660b69be57a44ba4baed403136707aa458e56692b987bf7d839e4e9d2  apply-source-marker.py
+2afe536569062f8f099d455971b1cb7da933dab5ba68f25f57e2703fd5fff01d  source-marker-v2.9.51.patch
+57409a12bda31d738d8222560376599fe73116aa7bb0f711cc4f8493344bf00c  source-marker-README.md
