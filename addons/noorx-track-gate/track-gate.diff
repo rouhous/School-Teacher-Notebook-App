@@ -1,0 +1,174 @@
+--- a/school/content.js
++++ b/school/content.js
+@@ -2587,6 +2587,18 @@
+     if (ne === nw || ne.includes(nw) || nw.includes(ne)) return true;
+     return bankSimilarity(ne, nw) >= 0.45;
+   }
++  // المسار (أساسي/متقدم): من حقل track في المانيفست، و من نص المادة أو الوحدة في صفحة نور.
++  function bankTrackKey(v) {
++    const s = String(v == null ? '' : v);
++    if (/أساسي|اساسي|basic/i.test(s)) return 'basic';
++    if (/متقدم|advanced/i.test(s)) return 'advanced';
++    return '';
++  }
++  function bankWantTrack(want) {
++    const own = String((want && want.track) || '').toLowerCase();
++    if (own === 'basic' || own === 'advanced') return own;
++    return bankTrackKey(want && want.subject) || bankTrackKey(want && want.unit) || '';
++  }
+   function bankCandidate(entry, want) {
+     if (!entry || !bankHardOk(entry, want)) return null;
+     const sub = bankSubjectBonus(entry, want) + bankUnitBonus(entry, want);
+@@ -2594,11 +2606,17 @@
+     if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub };
+     const ne = bankNormTitle(rawE), nw = bankNormTitle(rawW);
+     if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub };
++    // المسار بوابة إضافية قبل المطابقة بأرقام الوحدة و الدرس.
++    // المسار المخالف ما ينحذفش بالسكات: يرجع مرشحًا مميزًا باش نعرضوه للمعلم بدل ما نطيحو على درس آخر.
++    const et = bankTrackKey(entry.track) || String(entry.track || '').toLowerCase();
++    const wt = bankWantTrack(want);
++    if (et && wt && et !== wt) return { entry, level: 'track-clash', score: 800 + sub };
++    const trackUnconfirmed = Boolean(et && !wt);
+     const eu = bankNum(entry.unit_no), el = bankNum(entry.lesson_no);
+     const wu = bankNum(want.unitNo), wl = bankNum(want.lessonNo);
+     // أرقام الوحدة و الدرس ما تكفيش بوحدها: لازم عنوان الوحدة ما يكونش مختلفًا تمامًا.
+     if (eu && el && wu && wl && eu === wu && el === wl && bankUnitOk(entry, want))
+-      return { entry, level: 'numbers', score: 800 + sub };
++      return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed };
+     if (!ne || !nw) return null;
+     const sim = bankSimilarity(ne, nw);
+     const inside = ne.includes(nw) || nw.includes(ne);
+@@ -2617,11 +2635,32 @@
+     if (!list.length && Date.now() - bankManifestAt > 5 * 6e4) {
+       try { data = await bankManifest(true); list = pick(data); } catch (_) {}
+     }
+-    if (!list.length) return { status: 'none' };
++    const wantTrack = bankWantTrack(want);
++    const clashes = list.filter(x => x.level === 'track-clash');
++    list = list.filter(x => x.level !== 'track-clash');
++    if (!list.length) {
++      if (clashes.length)
++        return { status: 'confirm', entry: clashes[0].entry, level: 'numbers', reason: 'track', sim: 0,
++          alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++      return { status: 'none' };
++    }
+     const best = list[0];
+     const tie = list[1] && list[1].score === best.score;
+     if (tie && (best.level === 'exact' || best.level === 'normalized'))
+       throw Error('أكثر من درس في البنك بنفس العنوان «' + String(want.lesson) + '»؛ لازم تمييز الصف أو المادة أو الفصل في الفهرس.');
++    // تعادل بين مسارين مختلفين: تأكيد المعلم، لا اختيار تلقائي.
++    if (tie && String(best.entry.track || '') !== String(list[1].entry.track || ''))
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track', sim: 0,
++        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++    // مسار الصفحة غير واضح و في البنك مسار آخر لنفس الدرس: تأكيد المعلم.
++    if (best.level === 'numbers' && best.trackUnconfirmed &&
++        list.some(x => x.entry !== best.entry && String(x.entry.track || '') && String(x.entry.track || '') !== String(best.entry.track || '')))
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track-unknown', sim: 0,
++        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++    // مسار مخالف موجود و أحسن مطابقة عندنا ضعيفة (ماهيش عنوان حرفي): ما نختاروش درسًا آخر بالسكات.
++    if (clashes.length && best.score < 900 && !(wantTrack && String(best.entry.track || '') === wantTrack))
++      return { status: 'confirm', entry: clashes[0].entry, level: best.level, reason: 'track', sim: 0,
++        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
+     if (best.level === 'similar')
+       return { status: 'confirm', entry: best.entry, level: best.level, sim: best.sim || 0,
+         alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || '') })) };
+--- a/school/noor-hub.js
++++ b/school/noor-hub.js
+@@ -1663,7 +1663,9 @@
+    }else if(hit&&hit.status==='confirm'){
+     // 2.9.52: تشابه ضعيف — ما نختاروش تلقائيًا، نعرضوه كتأكيد.
+     const pct=Math.round(Number(hit.sim||0)*100);
+-    if(window.confirm('أقرب تحضير في بنك التحاضير: «'+String(hit.entry.lesson||'')+'»'+(pct?(' — تشابه '+pct+'%'):'')+'.\nهذا هو درسك؟'))bankEntry=hit.entry;
++    // تعادل المسارين (أساسي/متقدم) أو مسار غير واضح: نبيّنو السبب للمعلم قبل ما نختارو.
++    const trackNote=hit.reason==='track'?' — أكثر من مسار (أساسي/متقدم) فيه نفس الدرس':(hit.reason==='track-unknown'?' — المسار غير واضح من الصفحة':'');
++    if(window.confirm('أقرب تحضير في بنك التحاضير: «'+String(hit.entry.lesson||'')+'»'+(pct?(' — تشابه '+pct+'%'):'')+trackNote+'.\nهذا هو درسك؟'))bankEntry=hit.entry;
+    }
+    if(!bankEntry&&!keyReady)throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
+    if(!bankEntry)status('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير — نولّد بـ Gemini.');
+--- a/daftar/content.js
++++ b/daftar/content.js
+@@ -2587,6 +2587,18 @@
+     if (ne === nw || ne.includes(nw) || nw.includes(ne)) return true;
+     return bankSimilarity(ne, nw) >= 0.45;
+   }
++  // المسار (أساسي/متقدم): من حقل track في المانيفست، و من نص المادة أو الوحدة في صفحة نور.
++  function bankTrackKey(v) {
++    const s = String(v == null ? '' : v);
++    if (/أساسي|اساسي|basic/i.test(s)) return 'basic';
++    if (/متقدم|advanced/i.test(s)) return 'advanced';
++    return '';
++  }
++  function bankWantTrack(want) {
++    const own = String((want && want.track) || '').toLowerCase();
++    if (own === 'basic' || own === 'advanced') return own;
++    return bankTrackKey(want && want.subject) || bankTrackKey(want && want.unit) || '';
++  }
+   function bankCandidate(entry, want) {
+     if (!entry || !bankHardOk(entry, want)) return null;
+     const sub = bankSubjectBonus(entry, want) + bankUnitBonus(entry, want);
+@@ -2594,11 +2606,17 @@
+     if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub };
+     const ne = bankNormTitle(rawE), nw = bankNormTitle(rawW);
+     if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub };
++    // المسار بوابة إضافية قبل المطابقة بأرقام الوحدة و الدرس.
++    // المسار المخالف ما ينحذفش بالسكات: يرجع مرشحًا مميزًا باش نعرضوه للمعلم بدل ما نطيحو على درس آخر.
++    const et = bankTrackKey(entry.track) || String(entry.track || '').toLowerCase();
++    const wt = bankWantTrack(want);
++    if (et && wt && et !== wt) return { entry, level: 'track-clash', score: 800 + sub };
++    const trackUnconfirmed = Boolean(et && !wt);
+     const eu = bankNum(entry.unit_no), el = bankNum(entry.lesson_no);
+     const wu = bankNum(want.unitNo), wl = bankNum(want.lessonNo);
+     // أرقام الوحدة و الدرس ما تكفيش بوحدها: لازم عنوان الوحدة ما يكونش مختلفًا تمامًا.
+     if (eu && el && wu && wl && eu === wu && el === wl && bankUnitOk(entry, want))
+-      return { entry, level: 'numbers', score: 800 + sub };
++      return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed };
+     if (!ne || !nw) return null;
+     const sim = bankSimilarity(ne, nw);
+     const inside = ne.includes(nw) || nw.includes(ne);
+@@ -2617,11 +2635,32 @@
+     if (!list.length && Date.now() - bankManifestAt > 5 * 6e4) {
+       try { data = await bankManifest(true); list = pick(data); } catch (_) {}
+     }
+-    if (!list.length) return { status: 'none' };
++    const wantTrack = bankWantTrack(want);
++    const clashes = list.filter(x => x.level === 'track-clash');
++    list = list.filter(x => x.level !== 'track-clash');
++    if (!list.length) {
++      if (clashes.length)
++        return { status: 'confirm', entry: clashes[0].entry, level: 'numbers', reason: 'track', sim: 0,
++          alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++      return { status: 'none' };
++    }
+     const best = list[0];
+     const tie = list[1] && list[1].score === best.score;
+     if (tie && (best.level === 'exact' || best.level === 'normalized'))
+       throw Error('أكثر من درس في البنك بنفس العنوان «' + String(want.lesson) + '»؛ لازم تمييز الصف أو المادة أو الفصل في الفهرس.');
++    // تعادل بين مسارين مختلفين: تأكيد المعلم، لا اختيار تلقائي.
++    if (tie && String(best.entry.track || '') !== String(list[1].entry.track || ''))
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track', sim: 0,
++        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++    // مسار الصفحة غير واضح و في البنك مسار آخر لنفس الدرس: تأكيد المعلم.
++    if (best.level === 'numbers' && best.trackUnconfirmed &&
++        list.some(x => x.entry !== best.entry && String(x.entry.track || '') && String(x.entry.track || '') !== String(best.entry.track || '')))
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track-unknown', sim: 0,
++        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++    // مسار مخالف موجود و أحسن مطابقة عندنا ضعيفة (ماهيش عنوان حرفي): ما نختاروش درسًا آخر بالسكات.
++    if (clashes.length && best.score < 900 && !(wantTrack && String(best.entry.track || '') === wantTrack))
++      return { status: 'confirm', entry: clashes[0].entry, level: best.level, reason: 'track', sim: 0,
++        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
+     if (best.level === 'similar')
+       return { status: 'confirm', entry: best.entry, level: best.level, sim: best.sim || 0,
+         alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || '') })) };
+--- a/daftar/noor-hub.js
++++ b/daftar/noor-hub.js
+@@ -1628,7 +1628,9 @@
+    }else if(hit&&hit.status==='confirm'){
+     // 2.9.52: تشابه ضعيف — ما نختاروش تلقائيًا، نعرضوه كتأكيد.
+     const pct=Math.round(Number(hit.sim||0)*100);
+-    const ok=window.confirm('أقرب تحضير في بنك التحاضير: «'+String(hit.entry.lesson||'')+'»'+(pct?(' — تشابه '+pct+'%'):'')+'.\nهذا هو درسك؟');
++    // تعادل المسارين (أساسي/متقدم) أو مسار غير واضح: نبيّنو السبب للمعلم قبل ما نختارو.
++    const trackNote=hit.reason==='track'?' — أكثر من مسار (أساسي/متقدم) فيه نفس الدرس':(hit.reason==='track-unknown'?' — المسار غير واضح من الصفحة':'');
++    const ok=window.confirm('أقرب تحضير في بنك التحاضير: «'+String(hit.entry.lesson||'')+'»'+(pct?(' — تشابه '+pct+'%'):'')+trackNote+'.\nهذا هو درسك؟');
+     if(ok)entry=hit.entry;
+    }
+    if(entry){
