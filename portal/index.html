@@ -64,12 +64,12 @@ form.c textarea{flex:1;min-height:42px;max-height:110px;border:1px solid #b9d6c5
  <p class="hint">الخطة المجانية فيها حد يومي يتجدد كل يوم (حوالي 11 صباحًا بتوقيت عُمان في الشتاء). لا تضع بيانات شخصية للطلبة في المحتوى المرسل في الخطة المجانية.</p>
  </details>
  <div id="list"></div>
- <div class="chips"><button data-q="كيف أدفع وأفعّل اشتراكي؟">كيف أدفع؟</button><button data-q="ما أسعار الباقات؟">الأسعار</button><button data-q="عندي مشكلة في الإضافة">مشكلة في الإضافة</button><button id="rc">إرسال إيصال دفع</button></div>
+ <div class="chips"><button data-q="كيف أدفع وأفعّل اشتراكي؟">كيف أدفع؟</button><button data-q="ما هي الأسعار؟">الأسعار</button><button data-q="عندي مشكلة في الإضافة">مشكلة في الإضافة</button><button id="rc">إرسال إيصال دفع</button></div>
  <form class="c" id="f"><textarea id="t" rows="1" placeholder="اكتب سؤالك هنا…"></textarea><button class="btn ic" type="submit" aria-label="إرسال">➤</button></form>
 </div>
 <div id="sheet"><div class="box">
  <h3>إرسال إيصال الدفع</h3>
- <label>الباقة</label><select id="plan"></select>
+ <label>الاشتراك</label><select id="plan"></select>
  <label>المبلغ المحوَّل (ر.ع)</label><input id="amt" inputmode="decimal">
  <label>طريقة الدفع</label><input id="meth" placeholder="مثال: تحويل بنكي">
  <label>اسم صاحب التحويل</label><input id="snd">
@@ -96,7 +96,7 @@ async function call(action,extra){
   const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,noor_id:NID,token:TOK,...extra})});
   const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j;
 }
-const AR={bad_identity:'افتح هذه النافذة من زر «تواصل معنا» داخل الإضافة.',rate_limited:'رسائل كثيرة في وقت قصير. حاول بعد قليل.',too_many_devices:'تعذر فتح محادثة جديدة. راسلنا من الجهاز الأول.',bad_amount:'المبلغ غير صحيح.',bad_plan:'اختر الباقة.',bad_mime:'اختر صورة JPG أو PNG.',no_image:'لم تصل الصورة، أعد المحاولة.'};
+const AR={bad_identity:'افتح هذه النافذة من زر «تواصل معنا» داخل الإضافة.',rate_limited:'رسائل كثيرة في وقت قصير. حاول بعد قليل.',too_many_devices:'تعذر فتح محادثة جديدة. راسلنا من الجهاز الأول.',bad_amount:'المبلغ غير صحيح.',bad_plan:'اختر الاشتراك.',bad_mime:'اختر صورة JPG أو PNG.',no_image:'لم تصل الصورة، أعد المحاولة.'};
 const msg=e=>AR[e.message]||'حدث خطأ. حاول مرة أخرى.';
 function el(m){
   const d=document.createElement('div');
@@ -134,20 +134,20 @@ $('t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Android
 async function payCard(){
   let rows='';try{const j=await call('plans',{});rows=j.plans.map(p=>`<div>${p.name_ar}: <b>${p.price} ر.ع</b></div>`).join('')}catch(_){}
   const d=document.createElement('div');d.className='m support';d.style.textAlign='center';
-  d.innerHTML=`<div style="font-weight:800;margin-bottom:6px">طريقة الدفع</div>${rows}<div style="font-size:12px;color:#5b2a86;font-weight:700;line-height:1.6">عرض الإطلاق: هذه الأسعار المخفّضة لأول 30 مشتركًا فقط، بعدها تصبح الباقة الأساسية 5 ومهمتان 1 وكل شيء 7 ر.ع. الاشتراك صالح للفصل الثاني.</div><img src="pay-qr.png" onload="document.getElementById('list').scrollTop=1e9" alt="رمز التحويل" style="width:100%;max-width:300px;margin:8px auto;display:block;border-radius:12px"><div style="margin-top:6px;font-size:12px;line-height:1.7">بعد التحويل اضغط «إرسال إيصال دفع» وأرفق الصورة.</div>`;
+  d.innerHTML=`<div style="font-weight:800;margin-bottom:6px">طريقة الدفع</div>${rows}<div style="font-size:12px;color:#5b2a86;font-weight:700;line-height:1.6">هذه هي الأسعار الحالية. ويصلك كود التفعيل في المحادثة بعد التحقق من الإيصال.</div><img src="pay-qr.png" onload="document.getElementById('list').scrollTop=1e9" alt="رمز التحويل" style="width:100%;max-width:300px;margin:8px auto;display:block;border-radius:12px"><div style="margin-top:6px;font-size:12px;line-height:1.7">بعد التحويل اضغط «إرسال إيصال دفع» وأرفق الصورة.</div>`;
   const L=$('list');L.appendChild(d);L.scrollTop=L.scrollHeight}
 document.querySelectorAll('.chips button[data-q]').forEach(b=>b.onclick=async()=>{const pay=b.dataset.q.startsWith('كيف أدفع');$('t').value=b.dataset.q;$('f').requestSubmit();if(pay)setTimeout(payCard,700)});
 // receipt flow
 // 2.9.51: المبلغ يُملأ من الباقة، والفاصلة العشرية «5,6» تُقرأ 5.6، والأرقام العربية تُقبل.
 const amtVal=()=>{let v=String($('amt').value||'');v=v.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/،/g,',').replace(/,/g,'.').replace(/[^\d.]/g,'');const n=parseFloat(v);return isFinite(n)?n:0};
 $('rc').onclick=async()=>{$('err').textContent='';$('sheet').classList.add('on');
-  try{const j=await call('plans',{});$('plan').innerHTML='<option value="">اختر الباقة</option>'+j.plans.map(p=>`<option value="${p.id}" data-price="${p.price}">${p.name_ar} — ${p.price} ر.ع</option>`).join('')}catch(_){}};
+  try{const j=await call('plans',{});$('plan').innerHTML='<option value="">اختر الاشتراك</option>'+j.plans.map(p=>`<option value="${p.id}" data-price="${p.price}">${p.name_ar} — ${p.price} ر.ع</option>`).join('')}catch(_){}};
 $('plan').onchange=()=>{const o=$('plan').selectedOptions[0];const pr=o&&o.getAttribute('data-price');if(pr!=null&&pr!==''){$('amt').value=String(pr).replace(/\.0+$/,'')}};
 $('cx').onclick=()=>$('sheet').classList.remove('on');
 $('img').onchange=()=>{const f=$('img').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').style.display='block'}};
 $('go').onclick=async()=>{
   const f=$('img').files[0],E=$('err');E.textContent='';
-  if(!$('plan').value)return E.textContent='اختر الباقة.';
+  if(!$('plan').value)return E.textContent='اختر الاشتراك.';
   if(!(amtVal()>0))return E.textContent='اكتب المبلغ.';
   if(!$('snd').value.trim())return E.textContent='اكتب اسم صاحب التحويل.';
   if(!f)return E.textContent='أرفق صورة الإيصال.';
@@ -172,7 +172,7 @@ if(DEMO){const n=Date.now();D=[
  {id:1,sender:'support',kind:'text',body:'أهلاً بك في جاهز لِنور  اكتب سؤالك هنا أو أرسل إيصال الدفع، ونرد عليك في هذه النافذة.',created_at:n-600000},
  {id:2,sender:'teacher',kind:'text',body:'السلام عليكم، كيف أفعّل الاشتراك بعد الدفع؟',created_at:n-500000},
  {id:3,sender:'support',kind:'text',body:'وعليكم السلام. حوّل المبلغ ثم اضغط «إرسال إيصال دفع» وأرفق الصورة. بعد المراجعة يصلك الكود هنا.',created_at:n-420000},
- {id:4,sender:'teacher',kind:'receipt',body:'إيصال دفع: 12 ر.ع، الباقة p10',created_at:n-300000},
+ {id:4,sender:'teacher',kind:'receipt',body:'إيصال دفع: 4 ر.ع، اشتراك سنة كاملة',created_at:n-300000},
  {id:5,sender:'system',kind:'text',body:'وصلنا الإيصال. نراجعه وسيصلك الكود هنا في هذه النافذة بعد الموافقة.',created_at:n-299000},
  {id:6,sender:'support',kind:'code',body:'JN1.eyJ2IjoxLCJuIjoiMTIzNDU2NzgiLCJwIjoicDEwIiwibCI6MTAsImkiOjIwNjcyLCJlIjoyMDc5MiwiYyI6MTAwMX0.DEMO-SIGNATURE-NOT-REAL-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',created_at:n-60000}];}
 tick();
