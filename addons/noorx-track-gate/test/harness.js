@@ -15571,6 +15571,114 @@ const MANIFEST = {
       "lesson": "الوحدة السادسة: الأسس واللوغاريتمات: مراجعة الوحدة السادسة",
       "file": "g11-math-basic-s2-u6/05-11-رياضيات-أساسية-الوحدة6-05-مراجعة-الوحدة6.docx",
       "periods": 3
+    },
+    {
+      "grade": "9",
+      "subject": "LifeSkills",
+      "semester": "2",
+      "unit": "الوحدة الأولى: الانتخاب وممارسة الأنشطة في المدرسة وفي مؤسسات المجتمع",
+      "unit_no": 1,
+      "lesson_no": 1,
+      "title": "المهارة الأولى: الانتخابات المدرسية",
+      "lesson": "الوحدة الأولى: الانتخاب وممارسة الأنشطة في المدرسة وفي مؤسسات المجتمع: المهارة الأولى: الانتخابات المدرسية",
+      "file": "g9-lifeskills-s2-u1/الوحدة الأولى： الانتخاب وممارسة الأنشطة في المدرسة وفي مؤسسات المجتمع： المهارة الأولى： الانتخابات المدرسية.docx",
+      "periods": 3
+    },
+    {
+      "grade": "9",
+      "subject": "LifeSkills",
+      "semester": "2",
+      "unit": "الوحدة الأولى: الانتخاب وممارسة الأنشطة في المدرسة وفي مؤسسات المجتمع",
+      "unit_no": 1,
+      "lesson_no": 2,
+      "title": "المهارة الثانية: ممارسة الانتخابات في بعض مؤسسات المجتمع",
+      "lesson": "الوحدة الأولى: الانتخاب وممارسة الأنشطة في المدرسة وفي مؤسسات المجتمع: المهارة الثانية: ممارسة الانتخابات في بعض مؤسسات المجتمع",
+      "file": "g9-lifeskills-s2-u1/الوحدة الأولى： الانتخاب وممارسة الأنشطة في المدرسة وفي مؤسسات المجتمع： المهارة الثانية： ممارسة الانتخابات في بعض مؤسسات المجتمع.docx",
+      "periods": 3
+    },
+    {
+      "grade": "9",
+      "subject": "LifeSkills",
+      "semester": "2",
+      "unit": "الوحدة الثانية: الإسعافات الأولية",
+      "unit_no": 2,
+      "lesson_no": 1,
+      "title": "المهارة الأولى: التصرف الصحيح عند رؤية حادث",
+      "lesson": "الوحدة الثانية: الإسعافات الأولية: المهارة الأولى: التصرف الصحيح عند رؤية حادث",
+      "file": "g9-lifeskills-s2-u2/الوحدة الثانية： الإسعافات الأولية： المهارة الأولى： التصرف الصحيح عند رؤية حادث.docx",
+      "periods": 3
+    },
+    {
+      "grade": "9",
+      "subject": "LifeSkills",
+      "semester": "2",
+      "unit": "الوحدة الثانية: الإسعافات الأولية",
+      "unit_no": 2,
+      "lesson_no": 2,
+      "title": "المهارة الثانية: إسعاف إصابات العضلات والمفاصل",
+      "lesson": "الوحدة الثانية: الإسعافات الأولية: المهارة الثانية: إسعاف إصابات العضلات والمفاصل",
+      "file": "g9-lifeskills-s2-u2/الوحدة الثانية： الإسعافات الأولية： المهارة الثانية： إسعاف إصابات العضلات والمفاصل.docx",
+      "periods": 4
+    },
+    {
+      "grade": "9",
+      "subject": "LifeSkills",
+      "semester": "2",
+      "unit": "الوحدة الثانية: الإسعافات الأولية",
+      "unit_no": 2,
+      "lesson_no": 3,
+      "title": "المهارة الثالثة: نقل المصاب",
+      "lesson": "الوحدة الثانية: الإسعافات الأولية: المهارة الثالثة: نقل المصاب",
+      "file": "g9-lifeskills-s2-u2/الوحدة الثانية： الإسعافات الأولية： المهارة الثالثة： نقل المصاب.docx",
+      "periods": 3
+    },
+    {
+      "grade": "9",
+      "subject": "LifeSkills",
+      "semester": "2",
+      "unit": "الوحدة الثالثة: التفكير الناقد",
+      "unit_no": 3,
+      "lesson_no": 1,
+      "title": "المهارة الأولى: تعرّف التفكير الناقد",
+      "lesson": "الوحدة الثالثة: التفكير الناقد: المهارة الأولى: تعرّف التفكير الناقد",
+      "file": "g9-lifeskills-s2-u3/الوحدة الثالثة： التفكير الناقد： المهارة الأولى： تعرّف التفكير الناقد.docx",
+      "periods": 5
+    },
+    {
+      "grade": "9",
+      "subject": "LifeSkills",
+      "semester": "2",
+      "unit": "الوحدة الثالثة: التفكير الناقد",
+      "unit_no": 3,
+      "lesson_no": 2,
+      "title": "المهارة الثانية: تطبيقات على التفكير الناقد",
+      "lesson": "الوحدة الثالثة: التفكير الناقد: المهارة الثانية: تطبيقات على التفكير الناقد",
+      "file": "g9-lifeskills-s2-u3/الوحدة الثالثة： التفكير الناقد： المهارة الثانية： تطبيقات على التفكير الناقد.docx",
+      "periods": 4
+    },
+    {
+      "grade": "9",
+      "subject": "LifeSkills",
+      "semester": "2",
+      "unit": "الوحدة الرابعة: إدارة الدخل الأسري",
+      "unit_no": 4,
+      "lesson_no": 1,
+      "title": "المهارة الأولى: تنظيم ميزانية الأسرة",
+      "lesson": "الوحدة الرابعة: إدارة الدخل الأسري: المهارة الأولى: تنظيم ميزانية الأسرة",
+      "file": "g9-lifeskills-s2-u4/الوحدة الرابعة： إدارة الدخل الأسري： المهارة الأولى： تنظيم ميزانية الأسرة.docx",
+      "periods": 4
+    },
+    {
+      "grade": "9",
+      "subject": "LifeSkills",
+      "semester": "2",
+      "unit": "الوحدة الرابعة: إدارة الدخل الأسري",
+      "unit_no": 4,
+      "lesson_no": 2,
+      "title": "المهارة الثانية: تطبيق أسس الشراء",
+      "lesson": "الوحدة الرابعة: إدارة الدخل الأسري: المهارة الثانية: تطبيق أسس الشراء",
+      "file": "g9-lifeskills-s2-u4/الوحدة الرابعة： إدارة الدخل الأسري： المهارة الثانية： تطبيق أسس الشراء.docx",
+      "periods": 3
     }
   ]
 }
@@ -15654,6 +15762,17 @@ async function bankManifest(){ return MANIFEST; }
     if (own === 'basic' || own === 'advanced') return own;
     return bankTrackKey(want && want.subject) || bankTrackKey(want && want.unit) || '';
   }
+  // بادئات الأرقام: «6-3 »، «١٢-١ »، «3-1-»، «الدرس 3:» — تُحذف من الطرفين قبل المقارنة.
+  function bankStripNum(v) {
+    let s = String(v == null ? '' : v);
+    const pat = /^\s*(?:الدرس|الوحدة|الحصة)?\s*[٠-٩۰-۹\d]+\s*(?:[-–_.]\s*[٠-٩۰-۹\d]+\s*)*(?:[-–_.:]\s*)?/;
+    for (let i = 0; i < 3; i++) {
+      const t = s.replace(pat, '').trim();
+      if (t === s.trim()) break;
+      s = t;
+    }
+    return s;
+  }
   // المادة: مفتاح واحد من نص الصفحة العربية أو من مفتاح المانيفست الإنجليزي.
   function bankSubjectKey(v) {
     const s = bankNormTitle(v);
@@ -15678,7 +15797,8 @@ async function bankManifest(){ return MANIFEST; }
     const rawE = String(entry.lesson || '').trim(), rawW = String(want.lesson || '').trim();
     if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub, subjectUnconfirmed };
     const ne = bankNormTitle(rawE), nw = bankNormTitle(rawW);
-    if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub, subjectUnconfirmed };
+    const neS = bankStripNum(ne), nwS = bankStripNum(nw);
+    if (ne && nw && (ne === nw || (neS && nwS && neS === nwS))) return { entry, level: 'normalized', score: 900 + sub, subjectUnconfirmed };
     // المسار بوابة إضافية قبل المطابقة بأرقام الوحدة و الدرس.
     // المسار المخالف ما ينحذفش بالسكات: يرجع مرشحًا مميزًا باش نعرضوه للمعلم بدل ما نطيحو على درس آخر.
     const et = bankTrackKey(entry.track) || String(entry.track || '').toLowerCase();
@@ -15691,7 +15811,10 @@ async function bankManifest(){ return MANIFEST; }
     if (eu && el && wu && wl && eu === wu && el === wl && bankUnitOk(entry, want)) {
       // درجة الأرقام: الوحدة لازم تكون واضحة (0.75) و عنوان الدرس كذلك (0.60)، و إلا نسألو المعلم.
       const unitSim = bankSimilarity(bankNormTitle(entry.unit), bankNormTitle(want.unit));
-      const lessonSim = bankSimilarity(ne, nw);
+      const nt = bankNormTitle(entry.title), ntS = bankStripNum(nt);
+      const lessonSim = Math.max(bankSimilarity(ne, nw), bankSimilarity(neS, nwS), bankSimilarity(nt, nw), bankSimilarity(ntS, nwS));
+      // الوحدة و الدرس بلا أي تشابه: الأرقام بوحدها ما تكفيش — ما فماش مطابقة أصلًا.
+      if (unitSim < 0.75 && lessonSim < 0.6) return null;
       const weak = (unitSim < 0.75) || (lessonSim < 0.6);
       return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed, subjectUnconfirmed,
         weak, unitSim: Math.round(unitSim * 100) / 100, lessonSim: Math.round(lessonSim * 100) / 100 };
@@ -15761,24 +15884,25 @@ async function bankManifest2(){ const m = JSON.parse(JSON.stringify(MANIFEST)); 
 const U = 'الوحدة السادسة: الأسس واللوغاريتمات';
 const L3 = '6-3 قوانين اللوغاريتمات';
 const cases = [
- ['1 عنوان حرفي، رياضيات', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:U+': '+L3}],
- ['2 أرقام، وحدة و درس مطابقين', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:L3,unitNo:'6',lessonNo:'3'}],
- ['3 أرقام، وحدة مطابقة و عنوان درس مختلف', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:'درس مختلف تماما',unitNo:'6',lessonNo:'3'}],
- ['4 أرقام، وحدة مختصرة', {grade:'11',subject:'الرياضيات',semester:'2',unit:'الوحدة السادسة',lesson:L3,unitNo:'6',lessonNo:'3'}],
- ['5 أرقام، رقم وحدة مختلف', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:L3,unitNo:'7',lessonNo:'3'}],
- ['6 رياضيات أساسية', {grade:'11',subject:'رياضيات أساسية',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
- ['7 رياضيات متقدمة بلا مدخل', {grade:'11',subject:'رياضيات متقدمة',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
- ['8 مادة إسلامية على وحدة رياضيات', {grade:'11',subject:'التربية الإسلامية',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
- ['9 مادة غير معروفة', {grade:'11',subject:'العلوم',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
- ['10 مادة فارغة', {grade:'11',subject:'',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
- ['11 صف 10 على وحدة رياضيات 11', {grade:'10',subject:'الرياضيات',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
- ['12 درس 6 الرسمي (المراجعة 7)', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:'درس 6 الرسمي',unitNo:'6',lessonNo:'6'}],
+ ['1 عنوان حرفي كامل', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:U+': '+L3}],
+ ['2 وحدة و درس بالعنوان الكامل', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:L3,unitNo:'6',lessonNo:'3'}],
+ ['3 عنوان صفحة بلا بادئة الرقم', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:'قوانين اللوغاريتمات',unitNo:'6',lessonNo:'3'}],
+ ['4 وحدة مطابقة، عنوان درس مختلف', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:'درس مختلف تماما',unitNo:'6',lessonNo:'3'}],
+ ['5 وحدة مختصرة', {grade:'11',subject:'الرياضيات',semester:'2',unit:'الوحدة السادسة',lesson:L3,unitNo:'6',lessonNo:'3'}],
+ ['6 رقم وحدة مختلف', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:L3,unitNo:'7',lessonNo:'3'}],
+ ['7 رياضيات أساسية', {grade:'11',subject:'رياضيات أساسية',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
+ ['8 رياضيات متقدمة بلا مدخل', {grade:'11',subject:'رياضيات متقدمة',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
+ ['9 صفحة إسلامية على وحدة رياضيات', {grade:'11',subject:'التربية الإسلامية',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
+ ['10 مادة غير معروفة', {grade:'11',subject:'العلوم',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
+ ['11 مادة فارغة', {grade:'11',subject:'',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
+ ['12 صف 10 على وحدة رياضيات 11', {grade:'10',subject:'الرياضيات',semester:'2',unit:U,lesson:'درس مختلف',unitNo:'6',lessonNo:'2'}],
+ ['13 درس 6 الرسمي (المراجعة 7)', {grade:'11',subject:'الرياضيات',semester:'2',unit:U,lesson:'درس 6 الرسمي',unitNo:'6',lessonNo:'6'}],
 ];
 (async () => {
-  const show=(n,r)=>console.log(n,'=>',r.status,r.level||'',r.reason||'',r.entry?(r.entry.file.split('/')[0]+' l'+r.entry.lesson_no):'', (r.unitSim!==undefined?('| unit '+r.unitSim+' lesson '+r.lessonSim):''));
-  console.log('--- المنشور (1349 درسًا)');
+  const show=(n,r)=>console.log(n,'=>',r.status,r.level||'',r.reason||'',r.entry?(r.entry.file.split('/')[0]+' l'+r.entry.lesson_no):'', (r.unitSim!==undefined?('| u '+r.unitSim+' l '+r.lessonSim):''));
+  console.log('--- المنشور (1358)');
   for (const [n,w] of cases){ try{ show(n, await bankResolve(w)); }catch(e){ console.log(n,'=> THROW',String(e.message).slice(0,45)); } }
   bankManifest = bankManifest2;
   console.log('--- و فيه مدخل متقدم');
-  for (const [n,w] of [cases[5],cases[6]]){ try{ show(n, await bankResolve(w)); }catch(e){ console.log(n,'=> THROW'); } }
+  for (const [n,w] of [cases[6],cases[7]]){ try{ show(n, await bankResolve(w)); }catch(e){ console.log(n,'=> THROW'); } }
 })();

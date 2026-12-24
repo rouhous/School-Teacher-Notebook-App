@@ -2599,6 +2599,17 @@
     if (own === 'basic' || own === 'advanced') return own;
     return bankTrackKey(want && want.subject) || bankTrackKey(want && want.unit) || '';
   }
+  // بادئات الأرقام: «6-3 »، «١٢-١ »، «3-1-»، «الدرس 3:» — تُحذف من الطرفين قبل المقارنة.
+  function bankStripNum(v) {
+    let s = String(v == null ? '' : v);
+    const pat = /^\s*(?:الدرس|الوحدة|الحصة)?\s*[٠-٩۰-۹\d]+\s*(?:[-–_.]\s*[٠-٩۰-۹\d]+\s*)*(?:[-–_.:]\s*)?/;
+    for (let i = 0; i < 3; i++) {
+      const t = s.replace(pat, '').trim();
+      if (t === s.trim()) break;
+      s = t;
+    }
+    return s;
+  }
   // المادة: مفتاح واحد من نص الصفحة العربية أو من مفتاح المانيفست الإنجليزي.
   function bankSubjectKey(v) {
     const s = bankNormTitle(v);
@@ -2623,7 +2634,8 @@
     const rawE = String(entry.lesson || '').trim(), rawW = String(want.lesson || '').trim();
     if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub, subjectUnconfirmed };
     const ne = bankNormTitle(rawE), nw = bankNormTitle(rawW);
-    if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub, subjectUnconfirmed };
+    const neS = bankStripNum(ne), nwS = bankStripNum(nw);
+    if (ne && nw && (ne === nw || (neS && nwS && neS === nwS))) return { entry, level: 'normalized', score: 900 + sub, subjectUnconfirmed };
     // المسار بوابة إضافية قبل المطابقة بأرقام الوحدة و الدرس.
     // المسار المخالف ما ينحذفش بالسكات: يرجع مرشحًا مميزًا باش نعرضوه للمعلم بدل ما نطيحو على درس آخر.
     const et = bankTrackKey(entry.track) || String(entry.track || '').toLowerCase();
@@ -2636,7 +2648,10 @@
     if (eu && el && wu && wl && eu === wu && el === wl && bankUnitOk(entry, want)) {
       // درجة الأرقام: الوحدة لازم تكون واضحة (0.75) و عنوان الدرس كذلك (0.60)، و إلا نسألو المعلم.
       const unitSim = bankSimilarity(bankNormTitle(entry.unit), bankNormTitle(want.unit));
-      const lessonSim = bankSimilarity(ne, nw);
+      const nt = bankNormTitle(entry.title), ntS = bankStripNum(nt);
+      const lessonSim = Math.max(bankSimilarity(ne, nw), bankSimilarity(neS, nwS), bankSimilarity(nt, nw), bankSimilarity(ntS, nwS));
+      // الوحدة و الدرس بلا أي تشابه: الأرقام بوحدها ما تكفيش — ما فماش مطابقة أصلًا.
+      if (unitSim < 0.75 && lessonSim < 0.6) return null;
       const weak = (unitSim < 0.75) || (lessonSim < 0.6);
       return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed, subjectUnconfirmed,
         weak, unitSim: Math.round(unitSim * 100) / 100, lessonSim: Math.round(lessonSim * 100) / 100 };
