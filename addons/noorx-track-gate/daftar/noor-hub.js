@@ -1633,6 +1633,9 @@ function clearSelectionError(){try{const st=$('stnHubStatus');if(st&&/^توقف:
     const ok=window.confirm('أقرب تحضير في بنك التحاضير: «'+String(hit.entry.lesson||'')+'»'+(pct?(' — تشابه '+pct+'%'):'')+trackNote+'.\nهذا هو درسك؟');
     if(ok)entry=hit.entry;
    }
+    // مادة مختلفة أو مادة غير معروفة: رسالة مختلفة، بلا «أقرب درس».
+    const subjectMiss=Boolean(hit&&hit.status==='none'&&hit.reason==='subject');
+    const missWhat=subjectMiss&&opts.subject?(' في مادة «'+String(opts.subject)+'»'):'';
    if(entry){
     await bankLicenseGate();
     status('جارٍ تنزيل تحضير «'+String(mapped.title)+'» من بنك التحاضير…');
@@ -1647,9 +1650,9 @@ function clearSelectionError(){try{const st=$('stnHubStatus');if(st&&/^توقف:
      status('عدد الحصص من الفهرس: '+bankPeriods+'.');
     }
    }else if(!keyReady){
-    throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
+    throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس'+missWhat+' في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
    }else{
-    status('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير — نولّد بـ Gemini.');
+    status('لم أجد تحضيرًا مطابقًا لهذا الدرس'+missWhat+' في بنك التحاضير — نولّد بـ Gemini.');
    }
   }
   if(file){

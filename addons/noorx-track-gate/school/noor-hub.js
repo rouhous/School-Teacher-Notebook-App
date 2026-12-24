@@ -1667,8 +1667,11 @@ function clearSelectionError(){try{const st=$('stnHubStatus');if(st&&/^توقف:
     const trackNote=hit.reason==='track'?' — أكثر من مسار (أساسي/متقدم) فيه نفس الدرس':(hit.reason==='track-unknown'?' — المسار غير واضح من الصفحة':'');
     if(window.confirm('أقرب تحضير في بنك التحاضير: «'+String(hit.entry.lesson||'')+'»'+(pct?(' — تشابه '+pct+'%'):'')+trackNote+'.\nهذا هو درسك؟'))bankEntry=hit.entry;
    }
-   if(!bankEntry&&!keyReady)throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
-   if(!bankEntry)status('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير — نولّد بـ Gemini.');
+    // مادة مختلفة أو مادة غير معروفة: رسالة مختلفة، بلا «أقرب درس».
+    const subjectMiss=Boolean(hit&&hit.status==='none'&&hit.reason==='subject');
+    const missWhat=subjectMiss&&opts.subject?(' في مادة «'+String(opts.subject)+'»'):'';
+   if(!bankEntry&&!keyReady)throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس'+missWhat+' في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
+   if(!bankEntry)status('لم أجد تحضيرًا مطابقًا لهذا الدرس'+missWhat+' في بنك التحاضير — نولّد بـ Gemini.');
   }
   if(!file&&bankEntry){
    sourceKind='bank';

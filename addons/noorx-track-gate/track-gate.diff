@@ -1,6 +1,6 @@
 --- a/school/content.js
 +++ b/school/content.js
-@@ -2587,6 +2587,18 @@
+@@ -2587,25 +2587,61 @@
      if (ne === nw || ne.includes(nw) || nw.includes(ne)) return true;
      return bankSimilarity(ne, nw) >= 0.45;
    }
@@ -16,13 +16,33 @@
 +    if (own === 'basic' || own === 'advanced') return own;
 +    return bankTrackKey(want && want.subject) || bankTrackKey(want && want.unit) || '';
 +  }
++  // المادة: مفتاح واحد من نص الصفحة العربية أو من مفتاح المانيفست الإنجليزي.
++  function bankSubjectKey(v) {
++    const s = bankNormTitle(v);
++    if (!s) return '';
++    if (/math/.test(s) || /رياض/.test(s)) return 'Math';
++    if (/physics/.test(s) || /فيزياء|فيزيا/.test(s)) return 'Physics';
++    if (/chemistry/.test(s) || /كيميا/.test(s)) return 'Chemistry';
++    if (/biology/.test(s) || /احيا/.test(s)) return 'Biology';
++    if (/islamic/.test(s) || /اسلام/.test(s)) return 'Islamic';
++    if (/social/.test(s) || /اجتماع/.test(s)) return 'SocialStudies';
++    if (/arabic/.test(s) || /عربي/.test(s)) return 'Arabic';
++    if (/english/.test(s) || /انجليز/.test(s)) return 'English';
++    return '';
++  }
    function bankCandidate(entry, want) {
      if (!entry || !bankHardOk(entry, want)) return null;
      const sub = bankSubjectBonus(entry, want) + bankUnitBonus(entry, want);
-@@ -2594,11 +2606,17 @@
-     if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub };
++    // المادة بوابة إلزامية، ماهيش ترجيح: مادة مختلفة = ما فماش مطابقة.
++    const es = bankSubjectKey(entry.subject), ws = bankSubjectKey(want.subject);
++    if (es && ws && es !== ws) return { entry, level: 'subject-clash', score: 800 + sub };
++    const subjectUnconfirmed = Boolean(es && !ws);
+     const rawE = String(entry.lesson || '').trim(), rawW = String(want.lesson || '').trim();
+-    if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub };
++    if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub, subjectUnconfirmed };
      const ne = bankNormTitle(rawE), nw = bankNormTitle(rawW);
-     if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub };
+-    if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub };
++    if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub, subjectUnconfirmed };
 +    // المسار بوابة إضافية قبل المطابقة بأرقام الوحدة و الدرس.
 +    // المسار المخالف ما ينحذفش بالسكات: يرجع مرشحًا مميزًا باش نعرضوه للمعلم بدل ما نطيحو على درس آخر.
 +    const et = bankTrackKey(entry.track) || String(entry.track || '').toLowerCase();
@@ -34,47 +54,68 @@
      // أرقام الوحدة و الدرس ما تكفيش بوحدها: لازم عنوان الوحدة ما يكونش مختلفًا تمامًا.
      if (eu && el && wu && wl && eu === wu && el === wl && bankUnitOk(entry, want))
 -      return { entry, level: 'numbers', score: 800 + sub };
-+      return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed };
++      return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed, subjectUnconfirmed };
      if (!ne || !nw) return null;
      const sim = bankSimilarity(ne, nw);
      const inside = ne.includes(nw) || nw.includes(ne);
-@@ -2617,11 +2635,32 @@
+-    if (inside && sim >= 0.85) return { entry, level: 'partial', score: 700 + sub + Math.round(sim * 50), sim };
+-    if (inside && sim >= 0.6) return { entry, level: 'similar', score: 600 + sub + Math.round(sim * 50), sim };
+-    if (!inside && sim >= 0.9) return { entry, level: 'partial', score: 690 + sub + Math.round(sim * 50), sim };
+-    if (!inside && sim >= 0.78) return { entry, level: 'similar', score: 590 + sub + Math.round(sim * 50), sim };
++    if (inside && sim >= 0.85) return { entry, level: 'partial', score: 700 + sub + Math.round(sim * 50), sim, subjectUnconfirmed };
++    if (inside && sim >= 0.6) return { entry, level: 'similar', score: 600 + sub + Math.round(sim * 50), sim, subjectUnconfirmed };
++    if (!inside && sim >= 0.9) return { entry, level: 'partial', score: 690 + sub + Math.round(sim * 50), sim, subjectUnconfirmed };
++    if (!inside && sim >= 0.78) return { entry, level: 'similar', score: 590 + sub + Math.round(sim * 50), sim, subjectUnconfirmed };
+     return null;
+   }
+   async function bankResolve(want) {
+@@ -2617,14 +2653,40 @@
      if (!list.length && Date.now() - bankManifestAt > 5 * 6e4) {
        try { data = await bankManifest(true); list = pick(data); } catch (_) {}
      }
 -    if (!list.length) return { status: 'none' };
 +    const wantTrack = bankWantTrack(want);
-+    const clashes = list.filter(x => x.level === 'track-clash');
-+    list = list.filter(x => x.level !== 'track-clash');
++    const wantSubject = bankSubjectKey(want.subject);
++    const alts = arr => arr.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') }));
++    const subjectClashes = list.filter(x => x.level === 'subject-clash');
++    const trackClashes = list.filter(x => x.level === 'track-clash');
++    list = list.filter(x => x.level !== 'subject-clash' && x.level !== 'track-clash');
 +    if (!list.length) {
-+      if (clashes.length)
-+        return { status: 'confirm', entry: clashes[0].entry, level: 'numbers', reason: 'track', sim: 0,
-+          alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++      // مسار مخالف لنفس المادة: نسأل المعلم قبل أي حكم آخر.
++      const trackHit = trackClashes.find(x => !wantSubject || bankSubjectKey(x.entry.subject) === wantSubject);
++      if (trackHit)
++        return { status: 'confirm', entry: trackHit.entry, level: 'numbers', reason: 'track', sim: 0, alternatives: alts(trackClashes) };
++      // مادة مختلفة: لا مطابقة و لا «أقرب درس» — الرسالة تقول «لم أجد الدرس في هذه المادة».
++      if (subjectClashes.length && wantSubject) return { status: 'none', reason: 'subject', subject: wantSubject };
 +      return { status: 'none' };
 +    }
      const best = list[0];
      const tie = list[1] && list[1].score === best.score;
      if (tie && (best.level === 'exact' || best.level === 'normalized'))
        throw Error('أكثر من درس في البنك بنفس العنوان «' + String(want.lesson) + '»؛ لازم تمييز الصف أو المادة أو الفصل في الفهرس.');
++    // مادة الصفحة غير معروفة: ما نختاروش تلقائيًا.
++    if (best.subjectUnconfirmed)
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'subject-unknown', sim: 0, alternatives: alts(list) };
 +    // تعادل بين مسارين مختلفين: تأكيد المعلم، لا اختيار تلقائي.
 +    if (tie && String(best.entry.track || '') !== String(list[1].entry.track || ''))
-+      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track', sim: 0,
-+        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track', sim: 0, alternatives: alts(list) };
 +    // مسار الصفحة غير واضح و في البنك مسار آخر لنفس الدرس: تأكيد المعلم.
 +    if (best.level === 'numbers' && best.trackUnconfirmed &&
 +        list.some(x => x.entry !== best.entry && String(x.entry.track || '') && String(x.entry.track || '') !== String(best.entry.track || '')))
-+      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track-unknown', sim: 0,
-+        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track-unknown', sim: 0, alternatives: alts(list) };
 +    // مسار مخالف موجود و أحسن مطابقة عندنا ضعيفة (ماهيش عنوان حرفي): ما نختاروش درسًا آخر بالسكات.
-+    if (clashes.length && best.score < 900 && !(wantTrack && String(best.entry.track || '') === wantTrack))
-+      return { status: 'confirm', entry: clashes[0].entry, level: best.level, reason: 'track', sim: 0,
-+        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++    if (trackClashes.length && best.score < 900 && !(wantTrack && String(best.entry.track || '') === wantTrack))
++      return { status: 'confirm', entry: trackClashes[0].entry, level: best.level, reason: 'track', sim: 0, alternatives: alts(trackClashes) };
      if (best.level === 'similar')
-       return { status: 'confirm', entry: best.entry, level: best.level, sim: best.sim || 0,
-         alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || '') })) };
+-      return { status: 'confirm', entry: best.entry, level: best.level, sim: best.sim || 0,
+-        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || '') })) };
++      return { status: 'confirm', entry: best.entry, level: best.level, sim: best.sim || 0, alternatives: alts(list) };
+     return { status: 'ok', entry: best.entry, level: best.level, sim: best.sim || 0 };
+   }
+   async function bankFindLesson(want) {
 --- a/school/noor-hub.js
 +++ b/school/noor-hub.js
-@@ -1663,7 +1663,9 @@
+@@ -1663,10 +1663,15 @@
     }else if(hit&&hit.status==='confirm'){
      // 2.9.52: تشابه ضعيف — ما نختاروش تلقائيًا، نعرضوه كتأكيد.
      const pct=Math.round(Number(hit.sim||0)*100);
@@ -83,11 +124,19 @@
 +    const trackNote=hit.reason==='track'?' — أكثر من مسار (أساسي/متقدم) فيه نفس الدرس':(hit.reason==='track-unknown'?' — المسار غير واضح من الصفحة':'');
 +    if(window.confirm('أقرب تحضير في بنك التحاضير: «'+String(hit.entry.lesson||'')+'»'+(pct?(' — تشابه '+pct+'%'):'')+trackNote+'.\nهذا هو درسك؟'))bankEntry=hit.entry;
     }
-    if(!bankEntry&&!keyReady)throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
-    if(!bankEntry)status('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير — نولّد بـ Gemini.');
+-   if(!bankEntry&&!keyReady)throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
+-   if(!bankEntry)status('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير — نولّد بـ Gemini.');
++    // مادة مختلفة أو مادة غير معروفة: رسالة مختلفة، بلا «أقرب درس».
++    const subjectMiss=Boolean(hit&&hit.status==='none'&&hit.reason==='subject');
++    const missWhat=subjectMiss&&opts.subject?(' في مادة «'+String(opts.subject)+'»'):'';
++   if(!bankEntry&&!keyReady)throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس'+missWhat+' في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
++   if(!bankEntry)status('لم أجد تحضيرًا مطابقًا لهذا الدرس'+missWhat+' في بنك التحاضير — نولّد بـ Gemini.');
+   }
+   if(!file&&bankEntry){
+    sourceKind='bank';
 --- a/daftar/content.js
 +++ b/daftar/content.js
-@@ -2587,6 +2587,18 @@
+@@ -2587,25 +2587,61 @@
      if (ne === nw || ne.includes(nw) || nw.includes(ne)) return true;
      return bankSimilarity(ne, nw) >= 0.45;
    }
@@ -103,13 +152,33 @@
 +    if (own === 'basic' || own === 'advanced') return own;
 +    return bankTrackKey(want && want.subject) || bankTrackKey(want && want.unit) || '';
 +  }
++  // المادة: مفتاح واحد من نص الصفحة العربية أو من مفتاح المانيفست الإنجليزي.
++  function bankSubjectKey(v) {
++    const s = bankNormTitle(v);
++    if (!s) return '';
++    if (/math/.test(s) || /رياض/.test(s)) return 'Math';
++    if (/physics/.test(s) || /فيزياء|فيزيا/.test(s)) return 'Physics';
++    if (/chemistry/.test(s) || /كيميا/.test(s)) return 'Chemistry';
++    if (/biology/.test(s) || /احيا/.test(s)) return 'Biology';
++    if (/islamic/.test(s) || /اسلام/.test(s)) return 'Islamic';
++    if (/social/.test(s) || /اجتماع/.test(s)) return 'SocialStudies';
++    if (/arabic/.test(s) || /عربي/.test(s)) return 'Arabic';
++    if (/english/.test(s) || /انجليز/.test(s)) return 'English';
++    return '';
++  }
    function bankCandidate(entry, want) {
      if (!entry || !bankHardOk(entry, want)) return null;
      const sub = bankSubjectBonus(entry, want) + bankUnitBonus(entry, want);
-@@ -2594,11 +2606,17 @@
-     if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub };
++    // المادة بوابة إلزامية، ماهيش ترجيح: مادة مختلفة = ما فماش مطابقة.
++    const es = bankSubjectKey(entry.subject), ws = bankSubjectKey(want.subject);
++    if (es && ws && es !== ws) return { entry, level: 'subject-clash', score: 800 + sub };
++    const subjectUnconfirmed = Boolean(es && !ws);
+     const rawE = String(entry.lesson || '').trim(), rawW = String(want.lesson || '').trim();
+-    if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub };
++    if (rawE && rawW && rawE === rawW) return { entry, level: 'exact', score: 1000 + sub, subjectUnconfirmed };
      const ne = bankNormTitle(rawE), nw = bankNormTitle(rawW);
-     if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub };
+-    if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub };
++    if (ne && nw && ne === nw) return { entry, level: 'normalized', score: 900 + sub, subjectUnconfirmed };
 +    // المسار بوابة إضافية قبل المطابقة بأرقام الوحدة و الدرس.
 +    // المسار المخالف ما ينحذفش بالسكات: يرجع مرشحًا مميزًا باش نعرضوه للمعلم بدل ما نطيحو على درس آخر.
 +    const et = bankTrackKey(entry.track) || String(entry.track || '').toLowerCase();
@@ -121,47 +190,68 @@
      // أرقام الوحدة و الدرس ما تكفيش بوحدها: لازم عنوان الوحدة ما يكونش مختلفًا تمامًا.
      if (eu && el && wu && wl && eu === wu && el === wl && bankUnitOk(entry, want))
 -      return { entry, level: 'numbers', score: 800 + sub };
-+      return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed };
++      return { entry, level: 'numbers', score: 800 + sub, trackUnconfirmed, subjectUnconfirmed };
      if (!ne || !nw) return null;
      const sim = bankSimilarity(ne, nw);
      const inside = ne.includes(nw) || nw.includes(ne);
-@@ -2617,11 +2635,32 @@
+-    if (inside && sim >= 0.85) return { entry, level: 'partial', score: 700 + sub + Math.round(sim * 50), sim };
+-    if (inside && sim >= 0.6) return { entry, level: 'similar', score: 600 + sub + Math.round(sim * 50), sim };
+-    if (!inside && sim >= 0.9) return { entry, level: 'partial', score: 690 + sub + Math.round(sim * 50), sim };
+-    if (!inside && sim >= 0.78) return { entry, level: 'similar', score: 590 + sub + Math.round(sim * 50), sim };
++    if (inside && sim >= 0.85) return { entry, level: 'partial', score: 700 + sub + Math.round(sim * 50), sim, subjectUnconfirmed };
++    if (inside && sim >= 0.6) return { entry, level: 'similar', score: 600 + sub + Math.round(sim * 50), sim, subjectUnconfirmed };
++    if (!inside && sim >= 0.9) return { entry, level: 'partial', score: 690 + sub + Math.round(sim * 50), sim, subjectUnconfirmed };
++    if (!inside && sim >= 0.78) return { entry, level: 'similar', score: 590 + sub + Math.round(sim * 50), sim, subjectUnconfirmed };
+     return null;
+   }
+   async function bankResolve(want) {
+@@ -2617,14 +2653,40 @@
      if (!list.length && Date.now() - bankManifestAt > 5 * 6e4) {
        try { data = await bankManifest(true); list = pick(data); } catch (_) {}
      }
 -    if (!list.length) return { status: 'none' };
 +    const wantTrack = bankWantTrack(want);
-+    const clashes = list.filter(x => x.level === 'track-clash');
-+    list = list.filter(x => x.level !== 'track-clash');
++    const wantSubject = bankSubjectKey(want.subject);
++    const alts = arr => arr.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') }));
++    const subjectClashes = list.filter(x => x.level === 'subject-clash');
++    const trackClashes = list.filter(x => x.level === 'track-clash');
++    list = list.filter(x => x.level !== 'subject-clash' && x.level !== 'track-clash');
 +    if (!list.length) {
-+      if (clashes.length)
-+        return { status: 'confirm', entry: clashes[0].entry, level: 'numbers', reason: 'track', sim: 0,
-+          alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++      // مسار مخالف لنفس المادة: نسأل المعلم قبل أي حكم آخر.
++      const trackHit = trackClashes.find(x => !wantSubject || bankSubjectKey(x.entry.subject) === wantSubject);
++      if (trackHit)
++        return { status: 'confirm', entry: trackHit.entry, level: 'numbers', reason: 'track', sim: 0, alternatives: alts(trackClashes) };
++      // مادة مختلفة: لا مطابقة و لا «أقرب درس» — الرسالة تقول «لم أجد الدرس في هذه المادة».
++      if (subjectClashes.length && wantSubject) return { status: 'none', reason: 'subject', subject: wantSubject };
 +      return { status: 'none' };
 +    }
      const best = list[0];
      const tie = list[1] && list[1].score === best.score;
      if (tie && (best.level === 'exact' || best.level === 'normalized'))
        throw Error('أكثر من درس في البنك بنفس العنوان «' + String(want.lesson) + '»؛ لازم تمييز الصف أو المادة أو الفصل في الفهرس.');
++    // مادة الصفحة غير معروفة: ما نختاروش تلقائيًا.
++    if (best.subjectUnconfirmed)
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'subject-unknown', sim: 0, alternatives: alts(list) };
 +    // تعادل بين مسارين مختلفين: تأكيد المعلم، لا اختيار تلقائي.
 +    if (tie && String(best.entry.track || '') !== String(list[1].entry.track || ''))
-+      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track', sim: 0,
-+        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track', sim: 0, alternatives: alts(list) };
 +    // مسار الصفحة غير واضح و في البنك مسار آخر لنفس الدرس: تأكيد المعلم.
 +    if (best.level === 'numbers' && best.trackUnconfirmed &&
 +        list.some(x => x.entry !== best.entry && String(x.entry.track || '') && String(x.entry.track || '') !== String(best.entry.track || '')))
-+      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track-unknown', sim: 0,
-+        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++      return { status: 'confirm', entry: best.entry, level: best.level, reason: 'track-unknown', sim: 0, alternatives: alts(list) };
 +    // مسار مخالف موجود و أحسن مطابقة عندنا ضعيفة (ماهيش عنوان حرفي): ما نختاروش درسًا آخر بالسكات.
-+    if (clashes.length && best.score < 900 && !(wantTrack && String(best.entry.track || '') === wantTrack))
-+      return { status: 'confirm', entry: clashes[0].entry, level: best.level, reason: 'track', sim: 0,
-+        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || ''), track: String(x.entry.track || '') })) };
++    if (trackClashes.length && best.score < 900 && !(wantTrack && String(best.entry.track || '') === wantTrack))
++      return { status: 'confirm', entry: trackClashes[0].entry, level: best.level, reason: 'track', sim: 0, alternatives: alts(trackClashes) };
      if (best.level === 'similar')
-       return { status: 'confirm', entry: best.entry, level: best.level, sim: best.sim || 0,
-         alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || '') })) };
+-      return { status: 'confirm', entry: best.entry, level: best.level, sim: best.sim || 0,
+-        alternatives: list.slice(0, 3).map(x => ({ lesson: String(x.entry.lesson || ''), grade: String(x.entry.grade || ''), subject: String(x.entry.subject || '') })) };
++      return { status: 'confirm', entry: best.entry, level: best.level, sim: best.sim || 0, alternatives: alts(list) };
+     return { status: 'ok', entry: best.entry, level: best.level, sim: best.sim || 0 };
+   }
+   async function bankFindLesson(want) {
 --- a/daftar/noor-hub.js
 +++ b/daftar/noor-hub.js
-@@ -1628,7 +1628,9 @@
+@@ -1628,9 +1628,14 @@
     }else if(hit&&hit.status==='confirm'){
      // 2.9.52: تشابه ضعيف — ما نختاروش تلقائيًا، نعرضوه كتأكيد.
      const pct=Math.round(Number(hit.sim||0)*100);
@@ -171,4 +261,21 @@
 +    const ok=window.confirm('أقرب تحضير في بنك التحاضير: «'+String(hit.entry.lesson||'')+'»'+(pct?(' — تشابه '+pct+'%'):'')+trackNote+'.\nهذا هو درسك؟');
      if(ok)entry=hit.entry;
     }
++    // مادة مختلفة أو مادة غير معروفة: رسالة مختلفة، بلا «أقرب درس».
++    const subjectMiss=Boolean(hit&&hit.status==='none'&&hit.reason==='subject');
++    const missWhat=subjectMiss&&opts.subject?(' في مادة «'+String(opts.subject)+'»'):'';
     if(entry){
+     await bankLicenseGate();
+     status('جارٍ تنزيل تحضير «'+String(mapped.title)+'» من بنك التحاضير…');
+@@ -1645,9 +1650,9 @@
+      status('عدد الحصص من الفهرس: '+bankPeriods+'.');
+     }
+    }else if(!keyReady){
+-    throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
++    throw Error('لم أجد تحضيرًا مطابقًا لهذا الدرس'+missWhat+' في بنك التحاضير، و مفتاح Gemini غير جاهز. أضف مفتاح Gemini من إعدادات الإضافة، أو انتظر إضافة الدرس إلى البنك.');
+    }else{
+-    status('لم أجد تحضيرًا مطابقًا لهذا الدرس في بنك التحاضير — نولّد بـ Gemini.');
++    status('لم أجد تحضيرًا مطابقًا لهذا الدرس'+missWhat+' في بنك التحاضير — نولّد بـ Gemini.');
+    }
+   }
+   if(file){
