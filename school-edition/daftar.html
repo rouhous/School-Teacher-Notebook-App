@@ -469,7 +469,7 @@ function load(){
   setTimeout(applyStaticSchoolIcon,20); setTimeout(setupAppIconsFromBanner,80);
   setTimeout(gateAppOnBoot,0);
 }
-function save(){try{localStorage.setItem('tnb_v4',JSON.stringify(db));if(window.cloudMarkDirty)cloudMarkDirty();return true}catch(e){try{toast(db.lang==='ar'?'تعذر الحفظ؛ قد تكون مساحة التخزين ممتلئة. صدّر نسخة احتياطية واحذف صورة الجدول الكبيرة.':'Save failed; storage may be full. Export a backup and remove a large schedule image.')}catch(_){}return false}}
+function save(){try{localStorage.setItem('tnb_v4',JSON.stringify(db));if(window.cloudMarkDirty)cloudMarkDirty();if(window.widgetDirty)window.widgetDirty();return true}catch(e){try{toast(db.lang==='ar'?'تعذر الحفظ؛ قد تكون مساحة التخزين ممتلئة. صدّر نسخة احتياطية واحذف صورة الجدول الكبيرة.':'Save failed; storage may be full. Export a backup and remove a large schedule image.')}catch(_){}return false}}
 function subjectsForClass(classId){
   const map={};
   (db.schedule||[]).forEach(s=>{
@@ -3634,10 +3634,20 @@ scheduleAlarmChecker();
       beforeEnd:on?Number(db.alarmBeforeEndMin==null?5:db.alarmBeforeEndMin):0};
   };
   var t=null,last='';
+  /* The native side reads the timetable by calling one of these two names (school app: schoolWidgetSnapshot,
+     جاهز للدفتر: daftarWidgetSnapshot). Neither app has a setSnapshot bridge method, so without these the widget
+     kept whatever snapshot an older build had written. */
+  window.schoolWidgetSnapshot=function(){try{return buildSnapshot()}catch(e){return null}};
+  window.daftarWidgetSnapshot=window.schoolWidgetSnapshot;
   function push(){
-    try{var j=JSON.stringify(buildSnapshot()); if(j===last) return; last=j; B.setSnapshot(j)}catch(e){console.warn(e)}
+    try{
+      var j=JSON.stringify(buildSnapshot()); if(j===last) return; last=j;
+      if(typeof B.setSnapshot==='function') B.setSnapshot(j);
+      else if(typeof B.pushWidget==='function') B.pushWidget();
+    }catch(e){console.warn(e)}
   }
   window.pushSnapshotNow=push;
+  window.widgetDirty=function(){try{clearTimeout(t);t=setTimeout(push,400)}catch(e){}};
   var _save=window.save;
   window.save=function(){var r=_save.apply(this,arguments);clearTimeout(t);t=setTimeout(push,500);return r};
   // The native side owns lesson alerts; stop the in-page timer so nothing rings twice.
