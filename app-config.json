@@ -1,0 +1,10 @@
+{
+  "min_version": 0,
+  "latest_version": 0,
+  "update_url": "https://notebook.rouhous.com/",
+  "message": "",
+  "features": {
+    "ocr_local": true
+  },
+  "disabled": false
+}
