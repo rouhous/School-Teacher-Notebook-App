@@ -19,7 +19,68 @@
     { key: 'settings', name: 'الإعدادات', desc: 'المفتاح واللغة والمدرسة ونظام الحصص.',
       svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' }
   ];
-  const state = { ext: false, version: '', data: null, license: null, open: Object.create(null) };
+  const state = { ext: false, version: '', data: null, license: null, open: Object.create(null), pick: null, bank: null, suggest: null };
+  // فهرس البنك: عدد الحصص لكل درس حسب نظام المدرسة (النشرة) أو دليل المعلم.
+  const GRADES = { 'الأول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10, 'الحادي عشر': 11, 'الثاني عشر': 12, 'ثاني عشر': 12, 'حادي عشر': 11 };
+  const SUBJECTS = [
+    [/english|الإنجليزية|الانجليزية/i, 'English'], [/رياضيات/i, 'Math'], [/علوم بيئية|العلوم\b/i, 'Science'],
+    [/فيزياء/i, 'Physics'], [/كيمياء/i, 'Chemistry'], [/أحياء|احياء/i, 'Biology'],
+    [/اجتماعيات|الدراسات الاجتماعية/i, 'SocialStudies'], [/إسلامية|اسلامية/i, 'Islamic'],
+    [/حياة|المهارات الحياتية/i, 'LifeSkills'], [/العربية\b|لغة عربية/i, 'Arabic']
+  ];
+  const norm = t => String(t == null ? '' : t).replace(/[\u064b-\u065f\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').trim().toLowerCase();
+  function classInfo(label) {
+    const text = String(label || '');
+    let grade = 0;
+    for (const key of Object.keys(GRADES).sort((x, y) => y.length - x.length)) if (text.indexOf(key) >= 0) { grade = GRADES[key]; break; }
+    let subject = '';
+    for (const [re, key] of SUBJECTS) if (re.test(text)) { subject = key; break; }
+    return { grade, subject };
+  }
+  function termIndex(cid, termId) {
+    const tree = state.data && state.data.trees ? state.data.trees[cid] : null;
+    if (!tree || !Array.isArray(tree.units)) return 1;
+    const order = [];
+    tree.units.forEach(u => { const k = String(u.termId || ''); if (order.indexOf(k) < 0) order.push(k); });
+    const i = order.indexOf(String(termId));
+    return i < 0 ? 1 : i + 1;
+  }
+  const bankKey = 'ptBank:v1';
+  async function bank() {
+    if (state.bank) return state.bank;
+    try {
+      const cached = JSON.parse(localStorage.getItem(bankKey) || 'null');
+      if (cached && cached.at && Date.now() - cached.at < 86400000 && cached.data) { state.bank = cached.data; return state.bank; }
+    } catch (_) { }
+    try {
+      const r = await fetch('https://notebook.rouhous.com/bank/manifest.json', { cache: 'no-cache' });
+      if (!r.ok) return null;
+      const data = await r.json();
+      state.bank = data;
+      try { localStorage.setItem(bankKey, JSON.stringify({ at: Date.now(), data })); } catch (_) { }
+      return data;
+    } catch (_) { return null; }
+  }
+  function shift() { return localStorage.getItem('ptShift') === '2' ? '2' : '1'; }
+  function editKey(cid, lessonId) { return 'ptPeriods:' + (state.data && state.data.teacher ? state.data.teacher : '') + ':' + cid + ':' + lessonId; }
+  async function suggestPeriods(pick) {
+    const info = classInfo((state.data && state.data.classes || []).find(c => String(c.cid) === String(pick.cid))?.label || '');
+    const semester = String(termIndex(pick.cid, pick.termId));
+    const data = await bank();
+    if (!data || !Array.isArray(data.lessons) || !info.grade || !info.subject) return { periods: null, src: '' };
+    const rows = data.lessons.filter(x => String(x.grade) === String(info.grade) && x.subject === info.subject && String(x.semester) === semester);
+    if (!rows.length) return { periods: null, src: '' };
+    const unit = rows.filter(x => norm(x.unit) === norm(pick.unitTitle));
+    const pool = unit.length ? unit : rows;
+    const index = Number(pick.lessonNo) || 0;
+    let row = pool.find(x => Number(x.lesson_no) === index);
+    if (!row) row = pool.find(x => norm(x.title) === norm(pick.title)) || null;
+    if (!row) return { periods: null, src: '' };
+    const byShift = row.periods_by_shift || null;
+    const periods = byShift ? Number(byShift[shift() === '2' ? 'two' : 'one']) : Number(row.periods);
+    return { periods: Number.isInteger(periods) && periods > 0 ? periods : null, src: String(row.periods_src || ''), title: row.title || '' };
+  }
+
   const waiting = new Map();
   let seq = 0;
 
@@ -101,7 +162,7 @@
       const units = term.units.map(unit => {
         const lessons = (unit.lessons || []).map((lesson, index) => {
           const picked = state.pick && String(state.pick.lessonId) === String(lesson.id) && String(state.pick.cid) === String(classItem.cid);
-          return '<button class="lesson' + (picked ? ' pick' : '') + '" type="button" data-pick="' + esc([classItem.cid, unit.termId, unit.unitId, lesson.id].join('|')) + '" data-title="' + esc(lesson.title) + '" data-unit="' + esc(unit.unit || '') + '">' +
+          return '<button class="lesson' + (picked ? ' pick' : '') + '" type="button" data-pick="' + esc([classItem.cid, unit.termId, unit.unitId, lesson.id].join('|')) + '" data-title="' + esc(lesson.title) + '" data-unit="' + esc(unit.unit || '') + '" data-no="' + (index + 1) + '">' +
             '<span class="n">' + (index + 1) + '</span><span>' + esc(lesson.title) + '</span></button>';
         }).join('');
         return '<div class="unit"><h5>' + esc(unit.unit || '') + '</h5><div class="lessons">' + lessons + '</div></div>';
@@ -136,6 +197,30 @@
     }).join('') + '</div>';
   }
 
+  async function applyPeriods() {
+    if (!state.pick) return;
+    const key = editKey(state.pick.cid, state.pick.lessonId);
+    const saved = localStorage.getItem(key);
+    if (saved) { $('wkPeriods').value = saved; state.suggest = { periods: Number(saved), src: 'manual' }; renderWork(); return; }
+    const found = await suggestPeriods(state.pick);
+    state.suggest = found;
+    if (state.pick && found.periods) $('wkPeriods').value = String(found.periods);
+    renderWork();
+  }
+  function savePeriods(value) {
+    if (!state.pick) return;
+    const n = Number(value);
+    if (!Number.isInteger(n) || n < 1 || n > 12) return;
+    try { localStorage.setItem(editKey(state.pick.cid, state.pick.lessonId), String(n)); } catch (_) { }
+  }
+  function sourceLabel() {
+    const s = state.suggest;
+    if (!s) return '';
+    if (s.src === 'manual') return 'العدد من تعديلك السابق.';
+    if (s.src === 'bulletin') return 'العدد من نشرة توزيع المنهج (عمود ' + (shift() === '2' ? 'مدارس الفترتين' : 'مدارس الفترة الواحدة') + ').';
+    if (s.src === 'guide') return 'العدد من دليل المعلم (لا توجد حصة في النشرة لهذا الدرس).';
+    return '';
+  }
   function renderWork() {
     const bar = $('work');
     if (!state.pick) { bar.hidden = true; return; }
@@ -149,7 +234,7 @@
     if (!state.ext) $('wkNote').textContent = 'ثبّت إضافة دفتر نور لتوليد التحضير وتعبئته في نور.';
     else if (!licenseOk()) $('wkNote').textContent = licenseText();
     else if (caps.prepare !== true) $('wkNote').textContent = 'الإضافة المثبتة قديمة ولا تعرف التحضير من البوابة. حدّثها.';
-    else $('wkNote').textContent = 'سيُولّد التحضير ويُعبّأ في نور لهذا الدرس فقط.';
+    else $('wkNote').textContent = (state.suggest && state.suggest.periods ? sourceLabel() + ' ' : 'عدد الحصص غير معروف لهذه المادة، عدّله يدويًا. ') + 'ثم يُولّد التحضير ويُعبّأ في نور لهذا الدرس فقط.';
   }
 
   async function generate() {
@@ -255,11 +340,13 @@
     const picker = event.target.closest('[data-pick]');
     if (picker) {
       const parts = String(picker.getAttribute('data-pick')).split('|');
-      state.pick = { cid: parts[0], termId: parts[1], unitId: parts[2], lessonId: parts[3], title: picker.getAttribute('data-title') || '', unitTitle: picker.getAttribute('data-unit') || '' };
+      state.pick = { cid: parts[0], termId: parts[1], unitId: parts[2], lessonId: parts[3], title: picker.getAttribute('data-title') || '', unitTitle: picker.getAttribute('data-unit') || '', lessonNo: Number(picker.getAttribute('data-no')) || 0 };
+      state.suggest = null;
       render();
+      applyPeriods();
       return;
     }
-    if (event.target.closest('#wkClose')) { state.pick = null; render(); return; }
+    if (event.target.closest('#wkClose')) { state.pick = null; state.suggest = null; render(); return; }
     if (event.target.closest('#wkGo')) { generate(); return; }
     const collector = event.target.closest('[data-collect]');
     if (collector) { collect(collector.getAttribute('data-collect')); return; }
@@ -271,6 +358,16 @@
       });
     }
   });
+
+  document.addEventListener('change', event => {
+    if (event.target.id === 'wkShift') {
+      try { localStorage.setItem('ptShift', event.target.value); } catch (_) { }
+      if (state.pick) { localStorage.removeItem(editKey(state.pick.cid, state.pick.lessonId)); state.suggest = null; applyPeriods(); }
+      return;
+    }
+    if (event.target.id === 'wkPeriods') { savePeriods(event.target.value); state.suggest = { periods: Number(event.target.value), src: 'manual' }; renderWork(); }
+  });
+  try { $('wkShift').value = shift(); } catch (_) { }
 
   render();
   setBar('', 'جارٍ الاتصال بإضافة دفتر نور…');
