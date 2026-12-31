@@ -6,12 +6,18 @@
   const PAGE_TAG = 'noor-portal-teacher';
   const $ = id => document.getElementById(id);
   const SERVICES = [
-    { key: 'prep', ico: '📘', name: 'التحضير', desc: 'تحضير الدروس من كتاب المادة، وتعبئته في نور وحفظه.' },
-    { key: 'act', ico: '🧩', name: 'الأنشطة', desc: 'أنشطة مجموعة أو نشاط منفرد مع الأسئلة والنقاط.' },
-    { key: 'scorm', ico: '🎮', name: 'الدرس التفاعلي', desc: 'درس تفاعلي SCORM يُبنى ويُنشر على فصلك.' },
-    { key: 'exam', ico: '📝', name: 'الاختبارات', desc: 'اختبار لدرس أو عدة دروس، بنماذج الأسئلة والدرجات.' },
-    { key: 'attach', ico: '📎', name: 'المرفقات', desc: 'ملفات PowerPoint وPDF وHTML تُرفع إلى درسك.' },
-    { key: 'settings', ico: '⚙️', name: 'الإعدادات', desc: 'المفتاح واللغة والمدرسة ونظام الحصص.' }
+    { key: 'prep', name: 'التحضير', desc: 'تحضير الدروس من كتاب المادة، وتعبئته في نور وحفظه.',
+      svg: '<svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h7M8 12h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' },
+    { key: 'act', name: 'الأنشطة', desc: 'أنشطة مجموعة أو نشاط منفرد مع الأسئلة والنقاط.',
+      svg: '<svg viewBox="0 0 24 24"><path d="M10 4h4v2.5a2 2 0 1 0 4 0V4h2v6h-2.5a2 2 0 1 0 0 4H20v6h-6v-2.5a2 2 0 1 0-4 0V20H4v-6h2.5a2 2 0 1 0 0-4H4V4h6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>' },
+    { key: 'scorm', name: 'الدرس التفاعلي', desc: 'درس تفاعلي SCORM يُبنى ويُنشر على فصلك.',
+      svg: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10v4M6 12h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="11" r="1.2" fill="currentColor"/><circle cx="18" cy="13.5" r="1.2" fill="currentColor"/></svg>' },
+    { key: 'exam', name: 'الاختبارات', desc: 'اختبار لدرس أو عدة دروس، بنماذج الأسئلة والدرجات.',
+      svg: '<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 7l4 4" stroke="currentColor" stroke-width="1.6"/></svg>' },
+    { key: 'attach', name: 'المرفقات', desc: 'ملفات PowerPoint وPDF وHTML تُرفع إلى درسك.',
+      svg: '<svg viewBox="0 0 24 24"><path d="M9 12l5-5a3 3 0 0 1 4 4l-7 7a5 5 0 0 1-7-7l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+    { key: 'settings', name: 'الإعدادات', desc: 'المفتاح واللغة والمدرسة ونظام الحصص.',
+      svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' }
   ];
   const state = { ext: false, version: '', data: null, license: null, open: Object.create(null) };
   const waiting = new Map();
@@ -60,7 +66,7 @@
   function renderServices() {
     const action = actionState();
     $('services').innerHTML = SERVICES.map(item =>
-      '<div class="svc"><span class="ico">' + item.ico + '</span>' +
+      '<div class="svc"><span class="ico">' + item.svg + '</span>' +
       '<span class="txt"><span class="nm">' + item.name + '</span><span class="ds">' + item.desc + '</span></span>' +
       '<button class="btn" type="button" disabled data-svc="' + item.key + '">' + action.label + '</button></div>').join('');
   }
