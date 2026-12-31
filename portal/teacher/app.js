@@ -99,8 +99,11 @@
     return order.map(key => {
       const term = byTerm.get(key);
       const units = term.units.map(unit => {
-        const lessons = (unit.lessons || []).map((lesson, index) =>
-          '<div class="lesson"><span class="n">' + (index + 1) + '</span><span>' + esc(lesson.title) + '</span></div>').join('');
+        const lessons = (unit.lessons || []).map((lesson, index) => {
+          const picked = state.pick && String(state.pick.lessonId) === String(lesson.id) && String(state.pick.cid) === String(classItem.cid);
+          return '<button class="lesson' + (picked ? ' pick' : '') + '" type="button" data-pick="' + esc([classItem.cid, unit.termId, unit.unitId, lesson.id].join('|')) + '" data-title="' + esc(lesson.title) + '" data-unit="' + esc(unit.unit || '') + '">' +
+            '<span class="n">' + (index + 1) + '</span><span>' + esc(lesson.title) + '</span></button>';
+        }).join('');
         return '<div class="unit"><h5>' + esc(unit.unit || '') + '</h5><div class="lessons">' + lessons + '</div></div>';
       }).join('');
       return '<div class="term"><h4>' + esc(term.title || 'الفصل') + '</h4>' + units + '</div>';
@@ -133,7 +136,48 @@
     }).join('') + '</div>';
   }
 
-  function render() { renderGate(); renderServices(); renderClasses(); }
+  function renderWork() {
+    const bar = $('work');
+    if (!state.pick) { bar.hidden = true; return; }
+    bar.hidden = false;
+    const item = state.data && Array.isArray(state.data.classes) ? state.data.classes.find(c => String(c.cid) === String(state.pick.cid)) : null;
+    $('wkTitle').textContent = (item ? item.label + ' — ' : '') + (state.pick.unitTitle ? state.pick.unitTitle + ' — ' : '') + (state.pick.title || '');
+    const go = $('wkGo');
+    const caps = (state.data && state.data.capabilities) || {};
+    const ready = state.ext && licenseOk() && caps.prepare === true;
+    go.disabled = !ready;
+    if (!state.ext) $('wkNote').textContent = 'ثبّت إضافة دفتر نور لتوليد التحضير وتعبئته في نور.';
+    else if (!licenseOk()) $('wkNote').textContent = licenseText();
+    else if (caps.prepare !== true) $('wkNote').textContent = 'الإضافة المثبتة قديمة ولا تعرف التحضير من البوابة. حدّثها.';
+    else $('wkNote').textContent = 'سيُولّد التحضير ويُعبّأ في نور لهذا الدرس فقط.';
+  }
+
+  async function generate() {
+    if (!state.pick) return;
+    const plan = {
+      cid: state.pick.cid,
+      termId: state.pick.termId,
+      unitId: state.pick.unitId,
+      lessonId: state.pick.lessonId,
+      periods: Number($('wkPeriods').value) || 2,
+      date: $('wkDate').value || '',
+      saveMode: $('wkSave').value || 'review',
+      shift: $('wkShift').value || '1'
+    };
+    $('wkGo').disabled = true;
+    $('wkNote').textContent = 'أُرسل الطلب إلى الإضافة…';
+    const reply = unpack(await toExtension({ kind: 'prepare', plan }, 120000));
+    const result = reply && reply.prepare ? reply.prepare : null;
+    if (result && result.ok) {
+      $('wkNote').textContent = result.started === 'navigating' ? 'الإضافة تفتح صفحة التحضير في نور وستكمل هناك.' : 'بدأ التحضير في نور. تابع الحالة على أيقونة دفتر نور.';
+    } else {
+      const reason = result && result.error ? result.error : (reply && reply.error) || 'unknown';
+      $('wkNote').textContent = 'تعذّر البدء: ' + reason;
+      $('wkGo').disabled = false;
+    }
+  }
+
+  function render() { renderGate(); renderServices(); renderClasses(); renderWork(); }
 
   async function load() {
     if (!state.ext) { render(); return; }
@@ -208,6 +252,15 @@
       render();
       return;
     }
+    const picker = event.target.closest('[data-pick]');
+    if (picker) {
+      const parts = String(picker.getAttribute('data-pick')).split('|');
+      state.pick = { cid: parts[0], termId: parts[1], unitId: parts[2], lessonId: parts[3], title: picker.getAttribute('data-title') || '', unitTitle: picker.getAttribute('data-unit') || '' };
+      render();
+      return;
+    }
+    if (event.target.closest('#wkClose')) { state.pick = null; render(); return; }
+    if (event.target.closest('#wkGo')) { generate(); return; }
     const collector = event.target.closest('[data-collect]');
     if (collector) { collect(collector.getAttribute('data-collect')); return; }
     if (event.target.closest('#refresh')) { load(); return; }
