@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>بوابة المعلم | دفتر نور</title>
+<style>
+ *{box-sizing:border-box;margin:0;padding:0}
+ :root{
+  --green:#075b49;--green2:#0a765d;--ink:#214b3e;--soft:#f3f8f5;
+  --gold:#c9a227;--unit:#0d6b53;--lesson:#7b5bb0;--line:#cfe3d7;
+ }
+ body{font-family:'Noto Sans Arabic',Tahoma,Arial,sans-serif;background:#e6f0ea;color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+ .app{width:100%;max-width:760px;display:flex;flex-direction:column;background:#f7fcf9;min-height:100vh;box-shadow:0 0 30px #082c2030}
+ header{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;background:linear-gradient(115deg,var(--green),var(--green2));position:sticky;top:0;z-index:4}
+ header img{width:40px;height:40px;border-radius:10px;background:#ffffff22;padding:3px}
+ header .t{font-size:17px;font-weight:800;line-height:1.25}
+ header .t small{display:block;font-size:11px;font-weight:400;opacity:.92}
+ header .sp{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
+ .iconbtn{border:1px solid #ffffff55;background:#ffffff1f;color:#fff;border-radius:10px;min-width:38px;height:38px;font-size:16px;cursor:pointer}
+ .iconbtn:active{transform:translateY(1px)}
+ .bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700}
+ .dot{width:9px;height:9px;border-radius:50%;background:#c9a227;flex:none}
+ .bar.on .dot{background:#1a9c6b}
+ .bar.off .dot{background:#b3261e}
+ .bar .who{margin-inline-start:auto;font-weight:400;color:#5b6b62;font-size:11.5px;direction:ltr}
+ main{flex:1;padding:12px 12px 90px}
+ .hint{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.8;color:#3d5a4d}
+ .hint b{color:var(--green)}
+ .grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+ @media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+ .card{background:#eef1ef;border:1px solid #d8e0da;border-radius:16px;box-shadow:0 2px 0 #d3ded7;overflow:hidden}
+ .card.open{border-color:var(--green2);box-shadow:0 2px 0 #bcd3c8}
+ .card>button.head{display:flex;width:100%;align-items:center;gap:10px;background:transparent;border:0;padding:12px 13px;text-align:start;cursor:pointer;font-family:inherit}
+ .card .name{font-size:14.5px;font-weight:800;color:#2b3d34;line-height:1.4}
+ .card .meta{display:block;font-size:11.5px;font-weight:400;color:#65756c;margin-top:3px}
+ .card .caret{margin-inline-start:auto;color:#7d8d84;font-size:13px;flex:none}
+ .tree{border-top:1px solid #dbe4de;padding:8px 10px 12px;background:#fbfdfb}
+ .term{margin:8px 0 4px}
+ .term h4{display:inline-block;background:linear-gradient(#e8c65a,#c9a227);color:#3d2f05;font-size:12px;font-weight:800;padding:4px 10px;border-radius:9px}
+ .unit{margin:7px 0 3px;padding-inline-start:6px}
+ .unit h5{color:var(--unit);font-size:12.5px;font-weight:800;margin-bottom:3px}
+ .lessons{display:flex;flex-direction:column;gap:4px}
+ .lesson{display:flex;gap:7px;align-items:baseline;background:#f0eafb;border:1px solid #ded1f4;color:#4b3a72;border-radius:9px;padding:5px 9px;font-size:12.5px;line-height:1.5}
+ .lesson .n{font-weight:800;color:var(--lesson);font-size:11.5px;min-width:16px}
+ .empty{padding:12px;text-align:center;font-size:12.5px;color:#65756c;line-height:1.8}
+ .btn{border:1px solid #b9ccbf;border-bottom:3px solid #a9bfb2;background:#fff;color:#31503f;border-radius:11px;padding:7px 14px;font:800 12.5px inherit;font-family:inherit;cursor:pointer;margin-top:8px}
+ .btn:active{transform:translateY(1px);border-bottom-width:1px}
+ .btn.g{background:linear-gradient(#0a765d,#075b49);color:#fff;border-color:#054d3e;border-bottom-color:#043d31}
+ footer{position:fixed;bottom:0;inset-inline:0;max-width:760px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fffffff2;border-top:1px solid var(--line);font-size:11.5px;color:#65756c;backdrop-filter:blur(4px)}
+ footer .v{margin-inline-start:auto;direction:ltr}
+ .spin{display:inline-block;width:12px;height:12px;border:2px solid #cfe3d7;border-top-color:var(--green2);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+ @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header>
+  <img src="../../school-edition/app-icon.svg" alt="">
+  <div class="t">بوابة المعلم<small>دفتر نور — المرحلة ١ (عرض الفصول والدروس)</small></div>
+  <div class="sp">
+   <button class="iconbtn" id="refresh" type="button" title="تحديث">↻</button>
+  </div>
+ </header>
+ <div class="bar" id="bar"><span class="dot"></span><span id="state">جارٍ الاتصال بنور…</span><span class="who" id="who"></span></div>
+ <main>
+  <div id="notice"></div>
+  <div class="grid" id="classes"></div>
+ </main>
+ <footer>
+  <button class="btn" id="legacy" type="button">اللوحة القديمة</button>
+  <span class="v" id="ver"></span>
+ </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
