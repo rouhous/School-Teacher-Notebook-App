@@ -1,6 +1,14 @@
 /school-edition/*
   X-Robots-Tag: noindex, nofollow
-/portal/*
+/portal/
+  X-Robots-Tag: noindex, nofollow
+/portal/index.html
+  X-Robots-Tag: noindex, nofollow
+/portal/privacy*
+  X-Robots-Tag: noindex, nofollow
+/portal/2-privacy*
+  X-Robots-Tag: noindex, nofollow
+/portal/approve*
   X-Robots-Tag: noindex, nofollow
 /principal/*
   X-Robots-Tag: noindex, nofollow
