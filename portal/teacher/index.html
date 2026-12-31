@@ -55,7 +55,17 @@
  .unit{margin:7px 0 3px;padding-inline-start:6px}
  .unit h5{color:var(--unit);font-size:12.5px;font-weight:800;margin-bottom:3px}
  .lessons{display:flex;flex-direction:column;gap:4px}
- .lesson{display:flex;gap:7px;align-items:baseline;background:#f0eafb;border:1px solid #ded1f4;color:#4b3a72;border-radius:9px;padding:5px 9px;font-size:12.5px;line-height:1.5}
+ .lesson{display:flex;gap:7px;align-items:baseline;background:#f0eafb;border:1px solid #ded1f4;color:#4b3a72;border-radius:9px;padding:5px 9px;font-size:12.5px;line-height:1.5;width:100%;text-align:start;font-family:inherit;cursor:pointer}
+ .lesson.pick{background:#e2d6f8;border-color:#7b5bb0;box-shadow:0 0 0 2px #7b5bb055}
+ .work{position:fixed;inset-inline:0;bottom:52px;max-width:760px;margin:auto;background:#fff;border-top:2px solid var(--green2);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #082c2022;padding:10px 12px 12px;z-index:6}
+ .work .wk-head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--green);margin-bottom:8px}
+ .work .wk-head span{flex:1;min-width:0;font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .work .x{border:1px solid #d8e0da;background:#f4f7f5;border-radius:9px;width:30px;height:30px;cursor:pointer;color:#5b6b62}
+ .work .wk-row{display:flex;gap:8px;margin-bottom:8px}
+ .work label{flex:1;font-size:11px;font-weight:800;color:#4a6355;display:flex;flex-direction:column;gap:3px}
+ .work input,.work select{border:1px solid #c6d8cc;border-radius:9px;padding:7px 8px;font:13px inherit;font-family:inherit;background:#fff;color:var(--ink);min-height:36px}
+ .work .wide{width:100%;padding:10px;font-size:13.5px}
+ .work .wk-note{font-size:11.5px;color:#65756c;margin-top:6px;line-height:1.7;min-height:16px}
  .lesson .n{font-weight:800;color:var(--lesson);font-size:11.5px;min-width:16px}
  .empty{padding:12px;text-align:center;font-size:12.5px;color:#65756c;line-height:1.9}
  .empty .btn{margin-top:8px}
@@ -85,7 +95,20 @@
   <div id="notice"></div>
   <div id="mine"></div>
  </main>
- <footer>
+ <div class="work" id="work" hidden>
+  <div class="wk-head"><span id="wkTitle"></span><button class="x" id="wkClose" type="button">✕</button></div>
+  <div class="wk-row">
+   <label>عدد الحصص<input id="wkPeriods" type="number" min="1" max="12" value="2"></label>
+   <label>تاريخ البداية<input id="wkDate" type="date"></label>
+  </div>
+  <div class="wk-row">
+   <label>نظام المدرسة<select id="wkShift"><option value="1">فترة واحدة</option><option value="2">فترتان</option></select></label>
+   <label>الحفظ<select id="wkSave"><option value="review">مراجعة قبل الحفظ</option><option value="auto">حفظ تلقائي</option></select></label>
+  </div>
+  <button class="btn g wide" id="wkGo" type="button">توليد التحضير</button>
+  <div class="wk-note" id="wkNote"></div>
+</div>
+<footer>
   <button class="btn" id="legacy" type="button" hidden>اللوحة القديمة</button>
   <a href="https://notebook.rouhous.com/addons/" target="_blank" rel="noopener">مكتبة الإضافات</a>
   <span class="v" id="ver"></span>
