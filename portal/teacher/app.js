@@ -1,11 +1,19 @@
 /* بوابة المعلم — المرحلة الأولى.
- * الصفحة لا تعرف نور ولا تفتحه: تقرأ الفصول وأشجار الدروس من إضافة دفتر نور عبر جسر
- * الرسائل، وتعرضها فقط. لا تعبئة ولا حفظ في هذه المرحلة. */
+ * الصفحة عامة: تعرض الخدمات لأي معلم. البيانات والأزرار لا تعمل إلا مع إضافة دفتر نور
+ * ومع اعتماد المعلم. لا تُقرأ بيانات فصل من دون الإضافة، ولا يُعبّأ شيء في نور بعد. */
 (function () {
   'use strict';
   const PAGE_TAG = 'noor-portal-teacher';
   const $ = id => document.getElementById(id);
-  const state = { ext: false, version: '', data: null, open: Object.create(null) };
+  const SERVICES = [
+    { key: 'prep', ico: '📘', name: 'التحضير', desc: 'تحضير الدروس من كتاب المادة، وتعبئته في نور وحفظه.' },
+    { key: 'act', ico: '🧩', name: 'الأنشطة', desc: 'أنشطة مجموعة أو نشاط منفرد مع الأسئلة والنقاط.' },
+    { key: 'scorm', ico: '🎮', name: 'الدرس التفاعلي', desc: 'درس تفاعلي SCORM يُبنى ويُنشر على فصلك.' },
+    { key: 'exam', ico: '📝', name: 'الاختبارات', desc: 'اختبار لدرس أو عدة دروس، بنماذج الأسئلة والدرجات.' },
+    { key: 'attach', ico: '📎', name: 'المرفقات', desc: 'ملفات PowerPoint وPDF وHTML تُرفع إلى درسك.' },
+    { key: 'settings', ico: '⚙️', name: 'الإعدادات', desc: 'المفتاح واللغة والمدرسة ونظام الحصص.' }
+  ];
+  const state = { ext: false, version: '', data: null, license: null, open: Object.create(null) };
   const waiting = new Map();
   let seq = 0;
 
@@ -18,20 +26,55 @@
       catch (_) { clearTimeout(timer); waiting.delete(id); resolve({ ok: false, error: 'post_failed' }); }
     });
   }
-
-  function setBar(kind, text, who) {
-    const bar = $('bar');
-    bar.className = 'bar' + (kind ? ' ' + kind : '');
-    $('state').textContent = text;
-    $('who').textContent = who || '';
-  }
-  function notice(html) { $('notice').innerHTML = html ? '<div class="hint">' + html + '</div>' : ''; }
   const esc = text => String(text == null ? '' : text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
   function unpack(result) {
     if (!result) return { ok: false, error: 'empty' };
     if (result.ok === true && result.reply && typeof result.reply === 'object') return result.reply;
     return result;
+  }
+  function setBar(kind, text, who) {
+    $('bar').className = 'bar' + (kind ? ' ' + kind : '');
+    $('state').textContent = text;
+    $('who').textContent = who || '';
+  }
+  function notice(html) { $('notice').innerHTML = html ? '<div class="hint warn">' + html + '</div>' : ''; }
+
+  function licenseOk() { return Boolean(state.license && state.license.ok); }
+  function licenseText() {
+    const reason = state.license && state.license.reason;
+    if (licenseOk()) return 'اعتمادك فعّال';
+    if (!reason) return 'لم يصل رد الاعتماد من الإضافة';
+    if (reason === 'OPEN_NOOR_LOGGED_IN_TO_VERIFY' || reason === 'OPEN_NOTEBOOK_TO_VERIFY') return 'سجّل الدخول في نور وافتح دفتر المعلم مرة للتحقق من اعتمادك';
+    if (reason === 'NOOR_NOT_REGISTERED') return 'حساب نور هذا غير مسجّل في دفتر نور. سجّل مرة واحدة من دفتر المعلم';
+    if (reason === 'NOOR_BIND_PENDING') return 'تعذّر الوصول لخدمة التحقق الآن. أعد المحاولة بعد قليل';
+    if (reason === 'RATE_LIMITED') return 'طلبات كثيرة على التحقق. انتظر قليلًا ثم أعد المحاولة';
+    if (reason === 'NOOR_ACCOUNT_NOT_REGISTERED') return 'حساب نور المفتوح غير مرتبط باعتمادك';
+    return 'اعتمادك غير مفعّل: ' + reason;
+  }
+
+  function actionState() {
+    if (!state.ext) return { disabled: true, label: 'يتطلب الإضافة', why: 'install' };
+    if (!licenseOk()) return { disabled: true, label: 'اعتمادك موقوف', why: 'license' };
+    return { disabled: true, label: 'المرحلة ٢', why: 'phase2' };
+  }
+  function renderServices() {
+    const action = actionState();
+    $('services').innerHTML = SERVICES.map(item =>
+      '<div class="svc"><span class="ico">' + item.ico + '</span>' +
+      '<span class="txt"><span class="nm">' + item.name + '</span><span class="ds">' + item.desc + '</span></span>' +
+      '<button class="btn" type="button" disabled data-svc="' + item.key + '">' + action.label + '</button></div>').join('');
+  }
+  function renderGate() {
+    if (!state.ext) {
+      $('gate').innerHTML = '<div class="hint warn"><b>الإضافة غير مثبتة في هذا المتصفح.</b> البوابة تعرض الخدمات لأي معلم، لكن أنشئ وأرسل إلى نور يعملان من داخل إضافة <b>دفتر نور</b>. ' +
+        'ثبّت الإضافة ثم افتح صفحة نور واضغط أيقونتها.</div>';
+      return;
+    }
+    if (!licenseOk()) {
+      $('gate').innerHTML = '<div class="hint warn"><b>الإضافة مثبتة، والاعتماد غير مفعّل.</b> ' + esc(licenseText()) + '</div>';
+      return;
+    }
+    $('gate').innerHTML = '';
   }
 
   function renderTree(classItem) {
@@ -40,14 +83,14 @@
       return '<div class="empty">لم تُقرأ دروس هذا الصف بعد.<br>افتح صفحة نور مرة واحدة لتُقرأ الأشجار، أو اضغط «قراءة الدروس».' +
         '<br><button class="btn" type="button" data-collect="' + esc(classItem.cid) + '">قراءة الدروس</button></div>';
     }
-    const terms = [];
+    const order = [];
     const byTerm = new Map();
     tree.units.forEach(unit => {
       const key = String(unit.termId || unit.term || '');
-      if (!byTerm.has(key)) { byTerm.set(key, { title: unit.term || '', units: [] }); terms.push(key); }
+      if (!byTerm.has(key)) { byTerm.set(key, { title: unit.term || '', units: [] }); order.push(key); }
       byTerm.get(key).units.push(unit);
     });
-    return terms.map(key => {
+    return order.map(key => {
       const term = byTerm.get(key);
       const units = term.units.map(unit => {
         const lessons = (unit.lessons || []).map((lesson, index) =>
@@ -58,31 +101,39 @@
     }).join('');
   }
 
-  function render() {
-    const box = $('classes');
-    const data = state.data;
-    if (!data || !Array.isArray(data.classes) || !data.classes.length) {
-      box.innerHTML = '';
+  function renderClasses() {
+    const box = $('mine');
+    if (!state.ext) {
+      box.innerHTML = '<div class="locked">🔒 بيانات الفصول والدروس لا تظهر بدون إضافة دفتر نور.<br>الصفحة لا تفتح نور ولا تسجّل الدخول بدلًا عنك.</div>';
       return;
     }
-    box.innerHTML = data.classes.map(item => {
+    const data = state.data;
+    if (!data || !Array.isArray(data.classes) || !data.classes.length) {
+      box.innerHTML = '<div class="locked">لم تُقرأ فصولك بعد. افتح <b>صفحة نور</b> في تبويب آخر ثم اضغط ⟳ أعلى الصفحة.</div>';
+      return;
+    }
+    box.innerHTML = '<div class="grid">' + data.classes.map(item => {
       const tree = data.trees ? data.trees[item.cid] : null;
       const units = tree && Array.isArray(tree.units) ? tree.units.length : 0;
       const lessons = tree && Array.isArray(tree.units) ? tree.units.reduce((sum, unit) => sum + (unit.lessons || []).length, 0) : 0;
       const open = Boolean(state.open[item.cid]);
       const meta = units ? (units + ' وحدة، ' + lessons + ' درسًا') : 'الدروس غير مقروءة';
-      return '<div class="card' + (open ? ' open' : '') + '" data-cid="' + esc(item.cid) + '">' +
+      return '<div class="card' + (open ? ' open' : '') + '">' +
         '<button class="head" type="button" data-toggle="' + esc(item.cid) + '">' +
         '<span><span class="name">' + esc(item.label) + '</span><span class="meta">' + esc(meta) + '</span></span>' +
         '<span class="caret">' + (open ? '▲' : '▼') + '</span></button>' +
         (open ? '<div class="tree">' + renderTree(item) + '</div>' : '') +
         '</div>';
-    }).join('');
+    }).join('') + '</div>';
   }
 
-  async function load(reason) {
+  function render() { renderGate(); renderServices(); renderClasses(); }
+
+  async function load() {
+    if (!state.ext) { render(); return; }
     setBar('', 'جارٍ قراءة فصولك من نور…');
     const reply = unpack(await toExtension({ kind: 'snapshot' }, 30000));
+    state.license = reply && reply.license ? reply.license : state.license;
     if (!reply || reply.ok !== true) {
       state.data = null;
       render();
@@ -90,7 +141,7 @@
         setBar('off', 'صفحة نور غير مفتوحة');
         notice('افتح <b>صفحة نور</b> في تبويب آخر، ثم اضغط أيقونة <b>دفتر نور</b> مرة واحدة. البوابة تقرأ فصولك ودروسك من هناك، ولا تسجّل الدخول بدلًا عنك.');
       } else if (reply && reply.error === 'not_ready') {
-        setBar('off', 'الإضافة لم تجهّز القراءة');
+        setBar('off', 'الإضافة لم تجهّز القراءة بعد');
         notice('افتح صفحة نور وانتظر ثوانٍ حتى تظهر أيقونة دفتر نور، ثم اضغط ⟳ أعلى الصفحة.');
       } else {
         setBar('off', 'تعذّر الاتصال بنور');
@@ -101,7 +152,7 @@
     state.data = reply;
     const classes = Array.isArray(reply.classes) ? reply.classes.length : 0;
     const trees = reply.trees ? Object.keys(reply.trees).length : 0;
-    setBar('on', classes + ' فصول · ' + trees + ' أشجار دروس', reply.teacher ? 'المعلم ' + String(reply.teacher).slice(-6) : '');
+    setBar(licenseOk() ? 'on' : '', classes + ' فصول · ' + trees + ' أشجار دروس', reply.teacher ? 'المعلم ' + String(reply.teacher).slice(-6) : '');
     notice('');
     render();
   }
@@ -129,17 +180,17 @@
       state.ext = true;
       state.version = String(data.version || '');
       $('ver').textContent = state.version ? 'الإضافة ' + state.version : '';
-      load('ready');
+      $('legacy').hidden = false;
+      load();
       return;
     }
     if (data.type === 'PT_REPLY' && data.id && waiting.has(data.id)) {
-      const resolve = waiting.get(data.id);
-      resolve(data.result);
+      waiting.get(data.id)(data.result);
       return;
     }
     if (data.type === 'PT_EVENT' && data.payload) {
       const payload = data.payload;
-      if (payload.kind === 'refresh' || payload.kind === 'teacherChanged') load('event');
+      if (payload.kind === 'refresh' || payload.kind === 'teacherChanged' || payload.kind === 'license') load();
     }
   });
 
@@ -153,7 +204,7 @@
     }
     const collector = event.target.closest('[data-collect]');
     if (collector) { collect(collector.getAttribute('data-collect')); return; }
-    if (event.target.closest('#refresh')) { load('manual'); return; }
+    if (event.target.closest('#refresh')) { load(); return; }
     if (event.target.closest('#legacy')) {
       toExtension({ kind: 'openPanel' }, 8000).then(reply => {
         const inner = unpack(reply);
@@ -162,13 +213,11 @@
     }
   });
 
+  render();
+  setBar('', 'جارٍ الاتصال بإضافة دفتر نور…');
   setTimeout(() => {
     if (state.ext) return;
-    setBar('off', 'إضافة دفتر نور غير مثبتة في هذا المتصفح');
-    const legacy = $('legacy');
-    if (legacy) legacy.hidden = true;
-    notice('هذه الصفحة تعمل مع <b>إضافة دفتر نور</b>. ثبّت الإضافة ثم افتح صفحة نور واضغط أيقونتها، أو ثبّت الإضافة وأعد تحميل هذه الصفحة.');
+    setBar('off', 'الإضافة غير مثبتة في هذا المتصفح');
+    render();
   }, 2500);
-
-  setBar('', 'جارٍ الاتصال بإضافة دفتر نور…');
 })();
