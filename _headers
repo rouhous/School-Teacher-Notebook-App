@@ -1,3 +1,5 @@
+/bank/*
+  Access-Control-Allow-Origin: *
 /school-edition/*
   X-Robots-Tag: noindex, nofollow
 /portal/
