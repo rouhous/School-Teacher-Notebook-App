@@ -397,7 +397,8 @@
   function bridgeLogLine(rows) {
     return (rows || []).slice(-8).map(row => {
       const t = new Date(row.t).toLocaleTimeString('ar-OM', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      return t + ' · ' + row.kind + ' · ' + (row.ok ? 'تم' : 'رُفض:' + (row.err || '')) + (row.ms != null ? ' · ' + row.ms + 'ms' : '');
+      const field = row.detail && row.detail.field ? ' · ' + row.detail.field + ': ' + (row.detail.before == null ? '—' : esc(row.detail.before)) + ' ← ' + (row.detail.after == null ? '—' : esc(row.detail.after)) : '';
+      return t + ' · ' + row.kind + field + ' · ' + (row.ok ? 'تم' : 'رُفض:' + (row.err || '')) + (row.ms != null ? ' · ' + row.ms + 'ms' : '');
     }).join('<br>');
   }
   function mountSelfTest() {
@@ -436,6 +437,10 @@
         'قراءة أخيرة: ' + esc(value(final)),
         '<b>' + (ok ? 'النتيجة: الجسر يعمل والحقل رجع إلى قيمته' : 'النتيجة: لم تكتمل الدورة') + '</b>'
       ].join('<br>');
+      const logReply = unpack(await toExtension({ kind: 'bridgeLog' }, 10000));
+      const logRows = logReply && logReply.reply && logReply.reply.log ? logReply.reply.log : (logReply && logReply.log) || [];
+      const fieldRows = logRows.filter(row => row.kind === 'field');
+      if (fieldRows.length) out().innerHTML += '<div style="margin-top:8px"><b>سجل الإرسال (آخر عمليات الحقل):</b><br>' + bridgeLogLine(fieldRows) + '</div>';
     });
     document.getElementById('stLog').addEventListener('click', async () => {
       out().textContent = 'جارٍ قراءة السجل…';
