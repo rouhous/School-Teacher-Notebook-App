@@ -1,3 +1,5 @@
+/addons/files/*.xpi
+  Content-Type: application/x-xpinstall
 /bank/*
   Access-Control-Allow-Origin: *
 /school-edition/*
