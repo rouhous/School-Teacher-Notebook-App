@@ -19,7 +19,7 @@
     { key: 'settings', name: 'الإعدادات', desc: 'المفتاح واللغة والمدرسة ونظام الحصص.',
       svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' }
   ];
-  const state = { ext: false, version: '', data: null, license: null, open: Object.create(null), pick: null, bank: null, suggest: null };
+  const state = { ext: false, version: '', data: null, license: null, open: Object.create(null), pick: null, bank: null, suggest: null, task: 'preparation' };
   // فهرس البنك: عدد الحصص لكل درس حسب نظام المدرسة (النشرة) أو دليل المعلم.
   const GRADES = { 'الأول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10, 'الحادي عشر': 11, 'الثاني عشر': 12, 'ثاني عشر': 12, 'حادي عشر': 11 };
   const SUBJECTS = [
@@ -221,10 +221,21 @@
     if (s.src === 'guide') return 'العدد من دليل المعلم (لا توجد حصة في النشرة لهذا الدرس).';
     return '';
   }
+  const TASK_LABEL = { preparation: 'توليد التحضير', activities: 'توليد النشاط', scorm: 'إنشاء الدرس التفاعلي', exam: 'توليد الاختبار', attachments: 'توليد المرفقات' };
+  function syncTaskFields() {
+    const t = state.task;
+    $('wkPeriodsWrap').hidden = t !== 'preparation';
+    $('wkSaveWrap').hidden = t !== 'preparation';
+    $('wkCountWrap').hidden = !(t === 'activities' || t === 'exam' || t === 'scorm');
+    $('wkDateWrap').hidden = t === 'exam' || t === 'attachments';
+    $('wkGo').textContent = TASK_LABEL[t] || 'ابدأ';
+    [...document.querySelectorAll('#wkTasks .chip')].forEach(chip => chip.classList.toggle('on', chip.getAttribute('data-task') === t));
+  }
   function renderWork() {
     const bar = $('work');
     if (!state.pick) { bar.hidden = true; return; }
     bar.hidden = false;
+    syncTaskFields();
     const item = state.data && Array.isArray(state.data.classes) ? state.data.classes.find(c => String(c.cid) === String(state.pick.cid)) : null;
     $('wkTitle').textContent = (item ? item.label + ' — ' : '') + (state.pick.unitTitle ? state.pick.unitTitle + ' — ' : '') + (state.pick.title || '');
     const go = $('wkGo');
@@ -234,7 +245,8 @@
     if (!state.ext) $('wkNote').textContent = 'ثبّت إضافة دفتر نور لتوليد التحضير وتعبئته في نور.';
     else if (!licenseOk()) $('wkNote').textContent = licenseText();
     else if (caps.prepare !== true) $('wkNote').textContent = 'الإضافة المثبتة قديمة ولا تعرف التحضير من البوابة. حدّثها.';
-    else $('wkNote').textContent = (state.suggest && state.suggest.periods ? sourceLabel() + ' ' : 'عدد الحصص غير معروف لهذه المادة، عدّله يدويًا. ') + 'ثم يُولّد التحضير ويُعبّأ في نور لهذا الدرس فقط.';
+    else if (state.task === 'preparation') $('wkNote').textContent = (state.suggest && state.suggest.periods ? sourceLabel() + ' ' : 'عدد الحصص غير معروف لهذه المادة، عدّله يدويًا. ') + 'ثم يُولّد التحضير ويُعبّأ في نور لهذا الدرس فقط.';
+    else $('wkNote').textContent = 'يُنفَّذ في نور على هذا الدرس فقط، بنفس خيارات الإضافة.';
   }
 
   async function generate() {
@@ -245,19 +257,22 @@
       unitId: state.pick.unitId,
       lessonId: state.pick.lessonId,
       periods: Number($('wkPeriods').value) || 2,
+      count: Number($('wkCount').value) || 10,
       date: $('wkDate').value || '',
       saveMode: $('wkSave').value || 'review',
       shift: $('wkShift').value || '1'
     };
     $('wkGo').disabled = true;
     $('wkNote').textContent = 'أُرسل الطلب إلى الإضافة…';
-    const reply = unpack(await toExtension({ kind: 'prepare', plan }, 120000));
-    const result = reply && reply.prepare ? reply.prepare : null;
+    const request = state.task === 'preparation' ? { kind: 'prepare', plan } : { kind: 'run', task: state.task, plan };
+    const reply = unpack(await toExtension(request, 180000));
+    const result = reply && (reply.run || reply.prepare) ? (reply.run || reply.prepare) : null;
     if (result && result.ok) {
-      $('wkNote').textContent = result.started === 'navigating' ? 'الإضافة تفتح صفحة التحضير في نور وستكمل هناك.' : 'بدأ التحضير في نور. تابع الحالة على أيقونة دفتر نور.';
+      $('wkNote').textContent = result.started === 'navigating' ? 'الإضافة تفتح الصفحة المطلوبة في نور وستكمل هناك.' : 'بدأ التنفيذ في نور. تابع الحالة على أيقونة دفتر نور.';
     } else {
-      const reason = result && result.error ? result.error : (reply && reply.error) || 'unknown';
-      $('wkNote').textContent = 'تعذّر البدء: ' + reason;
+      const reason = result && result.error ? result.error : (reply && reply.error) || '';
+      if (!result && !reason) $('wkNote').textContent = 'الإضافة المثبتة لا تعرف هذه المهمة بعد. حدّث الإضافة.';
+      else $('wkNote').textContent = 'تعذّر البدء: ' + (reason || 'سبب غير معروف');
       $('wkGo').disabled = false;
     }
   }
@@ -346,6 +361,8 @@
       applyPeriods();
       return;
     }
+    const chip = event.target.closest('[data-task]');
+    if (chip) { state.task = chip.getAttribute('data-task'); renderWork(); return; }
     if (event.target.closest('#wkClose')) { state.pick = null; state.suggest = null; render(); return; }
     if (event.target.closest('#wkGo')) { generate(); return; }
     const collector = event.target.closest('[data-collect]');
