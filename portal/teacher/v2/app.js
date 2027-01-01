@@ -19,7 +19,7 @@
     { key: 'settings', name: 'الإعدادات', desc: 'المفتاح واللغة والمدرسة ونظام الحصص.',
       svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' }
   ];
-  const state = { ext: false, version: '', protocol: 0, token: '', expiresAt: 0, kinds: [], data: null, license: null, open: Object.create(null), pick: null, bank: null, suggest: null, task: 'preparation' };
+  const state = { ext: false, version: '', protocol: 0, sent: false, token: '', expiresAt: 0, kinds: [], data: null, license: null, open: Object.create(null), pick: null, bank: null, suggest: null, task: 'preparation' };
   // فهرس البنك: عدد الحصص لكل درس حسب نظام المدرسة (النشرة) أو دليل المعلم.
   const GRADES = { 'الأول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10, 'الحادي عشر': 11, 'الثاني عشر': 12, 'ثاني عشر': 12, 'حادي عشر': 11 };
   const SUBJECTS = [
@@ -268,6 +268,8 @@
     const reply = unpack(await toExtension(request, 180000));
     const result = reply && (reply.run || reply.prepare) ? (reply.run || reply.prepare) : null;
     if (result && result.ok) {
+      state.sent = true;
+      renderSteps();
       $('wkNote').textContent = result.started === 'navigating' ? 'الإضافة تفتح الصفحة المطلوبة في نور وستكمل هناك.' : 'بدأ التنفيذ في نور. تابع الحالة على أيقونة دفتر نور.';
     } else {
       const reason = result && result.error ? result.error : (reply && reply.error) || '';
@@ -277,7 +279,63 @@
     }
   }
 
-  function render() { renderGate(); renderServices(); renderClasses(); renderWork(); }
+  function render() { renderGate(); renderServices(); renderClasses(); renderWork(); renderSteps(); renderTable(); }
+
+  const TASK_NAMES = { preparation: 'التحضير', activities: 'النشاط', scorm: 'الدرس التفاعلي', exam: 'الاختبارات', attachments: 'المرفقات' };
+  function taskName(key) { return TASK_NAMES[key] || TASK_NAMES.preparation; }
+
+  function renderSteps() {
+    const host = $('steps');
+    if (!host) return;
+    const pick = state.pick;
+    const periods = $('wkPeriods') ? Number($('wkPeriods').value) : 0;
+    const steps = [
+      { text: 'اختر الصف من فصولك', done: Boolean(pick && pick.cid) },
+      { text: 'اختر الوحدة والدرس', done: Boolean(pick && pick.lessonId) },
+      { text: 'اضبط المهمة وعدد الحصص', done: Boolean(pick && periods > 0) },
+      { text: 'أرسل إلى نور', done: Boolean(state.sent) }
+    ];
+    const firstOpen = steps.findIndex(step => !step.done);
+    host.innerHTML = '<b style="display:block;font-size:12.5px;color:var(--green);margin-bottom:8px">خطوات العمل</b><ol>' +
+      steps.map((step, index) => '<li class="' + (step.done ? 'done' : index === firstOpen ? 'now' : '') + '">' +
+        '<span class="num"><span>' + (index + 1) + '</span></span><span>' + esc(step.text) + '</span></li>').join('') +
+      '</ol>';
+  }
+
+  function draftKey() { return state.pick ? 'ptDraft:' + state.pick.cid + ':' + state.pick.lessonId : 'ptDraft:free'; }
+  function renderPreview() {
+    const box = $('edPreview');
+    if (!box) return;
+    const text = String($('edText').value || '').trim();
+    box.innerHTML = text ? esc(text) : '<span class="ph">المعاينة تظهر هنا.</span>';
+  }
+  function loadDraft() {
+    try { $('edText').value = localStorage.getItem(draftKey()) || ''; } catch (_) { }
+    renderPreview();
+  }
+
+  function renderTable() {
+    const host = $('noorTable');
+    if (!host) return;
+    const pick = state.pick;
+    const tree = pick && state.data && state.data.trees ? state.data.trees[pick.cid] : null;
+    const units = tree && Array.isArray(tree.units) ? tree.units : [];
+    const rows = [];
+    units.forEach(unit => (unit.lessons || []).forEach(lesson => rows.push({ unit: unit.unit || '', term: unit.term || '', lesson: lesson.title || '', id: lesson.id })));
+    if (!rows.length) {
+      host.innerHTML = '<div class="hint">لا توجد دروس مقروءة بعد. افتح صفحة نور واضغط ↻ لتُقرأ فصولك ودروسك.</div>';
+      return;
+    }
+    const periods = state.suggest && state.suggest.periods ? String(state.suggest.periods) : '';
+    host.innerHTML = '<table class="tbl"><thead><tr><th>الوحدة</th><th>الدرس</th><th>الحصص</th><th>المهمة</th><th>الحالة</th></tr></thead><tbody>' +
+      rows.slice(0, 300).map(row => {
+        const picked = String(row.id) === String(pick && pick.lessonId);
+        return '<tr><td>' + esc(row.unit) + '</td><td>' + esc(row.lesson) + '</td>' +
+          '<td class="num">' + (picked && periods ? esc(periods) : '—') + '</td>' +
+          '<td>' + esc(taskName(state.task)) + '</td>' +
+          '<td>' + (picked ? '<b style="color:#075b49">المحدد الآن</b>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
 
   async function load() {
     if (!state.ext) { render(); return; }
@@ -364,6 +422,8 @@
       const parts = String(picker.getAttribute('data-pick')).split('|');
       state.pick = { cid: parts[0], termId: parts[1], unitId: parts[2], lessonId: parts[3], title: picker.getAttribute('data-title') || '', unitTitle: picker.getAttribute('data-unit') || '', lessonNo: Number(picker.getAttribute('data-no')) || 0 };
       state.suggest = null;
+      state.sent = false;
+      loadDraft();
       render();
       applyPeriods();
       return;
@@ -418,8 +478,9 @@
       '<button class="btn" id="stLog" type="button">اعرض سجل الإرسال</button>' +
       '</div>' +
       '<div id="stOut">لم يُشغَّل بعد.</div>';
-    const host = document.querySelector('footer') || document.body;
-    host.parentNode.insertBefore(box, host);
+    const host = document.getElementById('stBoxHost');
+    if (host) host.appendChild(box);
+    else { const f = document.querySelector('footer') || document.body; f.parentNode.insertBefore(box, f); }
     const stateLine = () => {
       const line = document.getElementById('stState');
       const run = document.getElementById('stRun');
@@ -475,6 +536,14 @@
     });
   }
   mountSelfTest();
+
+  try {
+    $('edText').addEventListener('input', () => {
+      try { localStorage.setItem(draftKey(), $('edText').value); } catch (_) { }
+      renderPreview();
+    });
+    loadDraft();
+  } catch (_) { }
 
   render();
   setBar('', 'جارٍ الاتصال بإضافة دفتر نور…');
