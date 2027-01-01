@@ -403,14 +403,39 @@
   }
   function mountSelfTest() {
     if (!/[?&]selftest=1/.test(location.search)) return;
-    const box = document.createElement('div');
+    const style = document.createElement('style');
+    style.textContent = '#stBox{margin:14px 0 104px}#stBox .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
+      '#stBox .row .btn{white-space:normal;flex:1 1 45%;min-width:150px;padding:10px 12px;font-size:13px}' +
+      '#stState{margin-top:8px;font-weight:700}#stOut{margin-top:10px;line-height:1.9}';
+    document.head.appendChild(style);
+    const box = document.createElement('section');
     box.className = 'hint';
-    box.style.marginTop = '12px';
-    box.innerHTML = '<b>اختبار الجسر</b><div id="stOut" style="margin:8px 0;line-height:1.9">لم يُشغَّل بعد.</div>' +
-      '<button class="btn" id="stRun" type="button">اقرأ حقل الحصص، اكتبه، أرجعه</button> ' +
-      '<button class="btn" id="stLog" type="button">سجل الإرسال</button>';
+    box.id = 'stBox';
+    box.innerHTML = '<b>اختبار الجسر</b>' +
+      '<div id="stState">جارٍ فحص الإضافة…</div>' +
+      '<div class="row">' +
+      '<button class="btn" id="stRun" type="button">اقرأ حقل الحصص، اكتبه، أرجعه</button>' +
+      '<button class="btn" id="stLog" type="button">اعرض سجل الإرسال</button>' +
+      '</div>' +
+      '<div id="stOut">لم يُشغَّل بعد.</div>';
     const host = document.querySelector('footer') || document.body;
     host.parentNode.insertBefore(box, host);
+    const stateLine = () => {
+      const line = document.getElementById('stState');
+      const run = document.getElementById('stRun');
+      if (!line || !run) return;
+      if (state.ext) {
+        line.textContent = 'الإضافة موجودة — اضغط للاختبار' + (state.version ? ' (نسخة ' + state.version + ')' : '');
+        line.style.color = '#0a765d';
+        run.disabled = false;
+      } else {
+        line.textContent = 'الإضافة غير مثبتة في هذا المتصفح';
+        line.style.color = '#a4541f';
+        run.disabled = true;
+      }
+    };
+    stateLine();
+    setInterval(stateLine, 1200);
     const out = () => document.getElementById('stOut');
     document.getElementById('stRun').addEventListener('click', async () => {
       out().textContent = 'جارٍ الاختبار…';
