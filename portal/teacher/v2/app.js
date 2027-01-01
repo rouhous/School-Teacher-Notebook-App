@@ -119,17 +119,50 @@
     return 'اعتمادك غير مفعّل: ' + reason;
   }
 
-  function actionState() {
+  const SVC_TASKS = { prep: 'preparation', act: 'activities', scorm: 'scorm', exam: 'exam', attach: 'attachments' };
+  function actionState(key) {
     if (!state.ext) return { disabled: true, label: 'يتطلب الإضافة', why: 'install' };
     if (!licenseOk()) return { disabled: true, label: 'اعتمادك موقوف', why: 'license' };
-    return { disabled: true, label: 'المرحلة ٢', why: 'phase2' };
+    if (key === 'settings') return { disabled: false, label: 'افتح الإعدادات', why: 'settings' };
+    if (!state.pick) return { disabled: false, label: 'اختر درسًا', why: 'pick' };
+    return { disabled: false, label: taskName(SVC_TASKS[key] || 'preparation'), why: 'send' };
   }
   function renderServices() {
-    const action = actionState();
-    $('services').innerHTML = SERVICES.map(item =>
-      '<div class="svc"><span class="ico">' + item.svg + '</span>' +
-      '<span class="txt"><span class="nm">' + item.name + '</span><span class="ds">' + item.desc + '</span></span>' +
-      '<button class="btn" type="button" disabled data-svc="' + item.key + '">' + action.label + '</button></div>').join('');
+    $('services').innerHTML = SERVICES.map(item => {
+      const action = actionState(item.key);
+      return '<div class="svc"><span class="ico">' + item.svg + '</span>' +
+        '<span class="txt"><span class="nm">' + item.name + '</span><span class="ds">' + item.desc + '</span></span>' +
+        '<button class="btn" type="button"' + (action.disabled ? ' disabled' : '') + ' data-svc="' + item.key + '">' + esc(action.label) + '</button></div>';
+    }).join('');
+  }
+  function serviceClick(key) {
+    const action = actionState(key);
+    if (action.disabled) {
+      notice(action.why === 'install'
+        ? 'أزرار البطاقات تعمل بعد تثبيت <b>إضافة دفتر نور</b> وفتح صفحة نور مرة واحدة.'
+        : licenseText());
+      return;
+    }
+    if (action.why === 'settings') {
+      toExtension({ kind: 'openPanel' }, 8000).then(reply => {
+        const inner = unpack(reply);
+        if (!inner || inner.ok !== true) notice('لم تُفتح الإعدادات. اضغط مطوّلًا على أيقونة دفتر نور في صفحة نور.');
+      });
+      return;
+    }
+    if (action.why === 'pick') {
+      notice('اختر درسًا من <b>فصولك ودروسك</b> أولًا، ثم اضغط البطاقة مرة أخرى.');
+      const mine = $('mine');
+      if (mine && mine.scrollIntoView) mine.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    state.task = SVC_TASKS[key] || 'preparation';
+    state.sent = false;
+    renderWork();
+    renderSteps();
+    renderTable();
+    const work = $('work');
+    if (work && work.scrollIntoView) work.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function renderGate() {
     if (!state.ext) {
@@ -428,6 +461,8 @@
       applyPeriods();
       return;
     }
+    const svc = event.target.closest('[data-svc]');
+    if (svc) { serviceClick(svc.getAttribute('data-svc')); return; }
     const chip = event.target.closest('[data-task]');
     if (chip) { state.task = chip.getAttribute('data-task'); renderWork(); return; }
     if (event.target.closest('#wkClose')) { state.pick = null; state.suggest = null; render(); return; }
