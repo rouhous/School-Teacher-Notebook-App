@@ -19,7 +19,7 @@
     { key: 'settings', name: 'الإعدادات', desc: 'المفتاح واللغة والمدرسة ونظام الحصص.',
       svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' }
   ];
-  const state = { ext: false, version: '', protocol: 0, sent: false, token: '', expiresAt: 0, kinds: [], data: null, license: null, open: Object.create(null), pick: null, bank: null, suggest: null, task: 'preparation' };
+  const state = { ext: false, version: '', protocol: 0, sent: false, token: '', expiresAt: 0, kinds: [], data: null, license: null, open: Object.create(null), pick: null, bank: null, suggest: null, task: 'preparation', tab: 'work' };
   // فهرس البنك: عدد الحصص لكل درس حسب نظام المدرسة (النشرة) أو دليل المعلم.
   const GRADES = { 'الأول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10, 'الحادي عشر': 11, 'الثاني عشر': 12, 'ثاني عشر': 12, 'حادي عشر': 11 };
   const SUBJECTS = [
@@ -159,7 +159,6 @@
     state.task = SVC_TASKS[key] || 'preparation';
     state.sent = false;
     renderWork();
-    renderSteps();
     renderTable();
     const work = $('work');
     if (work && work.scrollIntoView) work.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -302,7 +301,6 @@
     const result = reply && (reply.run || reply.prepare) ? (reply.run || reply.prepare) : null;
     if (result && result.ok) {
       state.sent = true;
-      renderSteps();
       $('wkNote').textContent = result.started === 'navigating' ? 'الإضافة تفتح الصفحة المطلوبة في نور وستكمل هناك.' : 'بدأ التنفيذ في نور. تابع الحالة على أيقونة دفتر نور.';
     } else {
       const reason = result && result.error ? result.error : (reply && reply.error) || '';
@@ -312,28 +310,74 @@
     }
   }
 
-  function render() { renderGate(); renderServices(); renderClasses(); renderWork(); renderSteps(); renderTable(); }
+  function render() { renderGate(); renderServices(); renderClasses(); renderWork(); renderTabs(); renderResume(); renderTable(); renderSettings(); }
+
+  const TABS = [{ key: 'work', label: 'جاهز لنور' }, { key: 'notebook', label: 'دفتر نور' }, { key: 'settings', label: 'الإعدادات والترخيص' }];
+  function showTab(key) {
+    const wanted = TABS.some(item => item.key === key) ? key : 'work';
+    state.tab = wanted;
+    try { localStorage.setItem('ptTab', wanted); } catch (_) { }
+    try { document.body.setAttribute('data-tab', wanted); } catch (_) { }
+    TABS.forEach(item => {
+      const page = document.getElementById('page-' + item.key);
+      if (page) page.hidden = item.key !== wanted;
+    });
+    renderTabs();
+    if (wanted === 'notebook') renderTable();
+    if (wanted === 'settings') renderSettings();
+  }
+  function renderTabs() {
+    const host = $('tabs');
+    if (!host) return;
+    host.innerHTML = TABS.map(item =>
+      '<button type="button" data-tab="' + item.key + '" class="' + (state.tab === item.key ? 'on' : '') + '">' + esc(item.label) + '</button>').join('');
+  }
+  const RESUME_KEY = 'ptLast';
+  function saveResume() {
+    if (!state.pick) return;
+    const item = state.data && Array.isArray(state.data.classes) ? state.data.classes.find(c => String(c.cid) === String(state.pick.cid)) : null;
+    try {
+      localStorage.setItem(RESUME_KEY, JSON.stringify({
+        cid: state.pick.cid, termId: state.pick.termId, unitId: state.pick.unitId, lessonId: state.pick.lessonId,
+        title: state.pick.title, unitTitle: state.pick.unitTitle, lessonNo: state.pick.lessonNo,
+        label: item ? item.label : '', at: Date.now()
+      }));
+    } catch (_) { }
+    renderResume();
+  }
+  function renderResume() {
+    const host = $('resumeHost');
+    if (!host) return;
+    let last = null;
+    try { last = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null'); } catch (_) { }
+    if (!last || !last.lessonId) { host.innerHTML = ''; return; }
+    const line = [last.label, last.unitTitle, last.title].filter(Boolean).join(' · ');
+    host.innerHTML = '<div class="resume"><span><span class="t">تابع من حيث توقفت</span><span class="l">' + esc(line) + '</span></span>' +
+      '<button type="button" id="rsGo">افتح الدرس</button></div>';
+    const go = $('rsGo');
+    if (go) go.addEventListener('click', () => {
+      state.pick = { cid: last.cid, termId: last.termId, unitId: last.unitId, lessonId: last.lessonId, title: last.title || '', unitTitle: last.unitTitle || '', lessonNo: last.lessonNo || 0 };
+      state.suggest = null;
+      state.sent = false;
+      showTab('work');
+      loadDraft();
+      render();
+      applyPeriods();
+      const work = $('work');
+      if (work && work.scrollIntoView) work.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+  function renderSettings() {
+    const lic = $('setLic');
+    if (lic) lic.innerHTML = licenseOk() ? '<b>اعتمادك فعّال</b> ويمكنك التوليد والإرسال إلى نور.' : licenseText();
+    const ver = $('setVer');
+    if (ver) ver.textContent = state.version ? 'إصدار الإضافة: ' + state.version : 'الإضافة غير مثبتة في هذا المتصفح.';
+    const sel = $('setShift');
+    if (sel) sel.value = shift();
+  }
 
   const TASK_NAMES = { preparation: 'التحضير', activities: 'النشاط', scorm: 'الدرس التفاعلي', exam: 'الاختبارات', attachments: 'المرفقات' };
   function taskName(key) { return TASK_NAMES[key] || TASK_NAMES.preparation; }
-
-  function renderSteps() {
-    const host = $('steps');
-    if (!host) return;
-    const pick = state.pick;
-    const periods = $('wkPeriods') ? Number($('wkPeriods').value) : 0;
-    const steps = [
-      { text: 'اختر الصف من فصولك', done: Boolean(pick && pick.cid) },
-      { text: 'اختر الوحدة والدرس', done: Boolean(pick && pick.lessonId) },
-      { text: 'اضبط المهمة وعدد الحصص', done: Boolean(pick && periods > 0) },
-      { text: 'أرسل إلى نور', done: Boolean(state.sent) }
-    ];
-    const firstOpen = steps.findIndex(step => !step.done);
-    host.innerHTML = '<b style="display:block;font-size:12.5px;color:var(--green);margin-bottom:8px">خطوات العمل</b><ol>' +
-      steps.map((step, index) => '<li class="' + (step.done ? 'done' : index === firstOpen ? 'now' : '') + '">' +
-        '<span class="num"><span>' + (index + 1) + '</span></span><span>' + esc(step.text) + '</span></li>').join('') +
-      '</ol>';
-  }
 
   function draftKey() { return state.pick ? 'ptDraft:' + state.pick.cid + ':' + state.pick.lessonId : 'ptDraft:free'; }
   function renderPreview() {
@@ -360,12 +404,12 @@
       return;
     }
     const periods = state.suggest && state.suggest.periods ? String(state.suggest.periods) : '';
-    host.innerHTML = '<table class="tbl"><thead><tr><th>الوحدة</th><th>الدرس</th><th>الحصص</th><th>المهمة</th><th>الحالة</th></tr></thead><tbody>' +
+    host.innerHTML = '<table class="tbl"><thead><tr><th>الوحدة</th><th>الدرس</th><th>الحصص</th><th>الحضور</th><th>الدرجات</th><th>الحالة</th></tr></thead><tbody>' +
       rows.slice(0, 300).map(row => {
         const picked = String(row.id) === String(pick && pick.lessonId);
         return '<tr><td>' + esc(row.unit) + '</td><td>' + esc(row.lesson) + '</td>' +
           '<td class="num">' + (picked && periods ? esc(periods) : '—') + '</td>' +
-          '<td>' + esc(taskName(state.task)) + '</td>' +
+          '<td>—</td><td>—</td>' +
           '<td>' + (picked ? '<b style="color:#075b49">المحدد الآن</b>' : '') + '</td></tr>';
       }).join('') + '</tbody></table>';
   }
@@ -456,11 +500,14 @@
       state.pick = { cid: parts[0], termId: parts[1], unitId: parts[2], lessonId: parts[3], title: picker.getAttribute('data-title') || '', unitTitle: picker.getAttribute('data-unit') || '', lessonNo: Number(picker.getAttribute('data-no')) || 0 };
       state.suggest = null;
       state.sent = false;
+      saveResume();
       loadDraft();
       render();
       applyPeriods();
       return;
     }
+    const tab = event.target.closest('[data-tab]');
+    if (tab) { showTab(tab.getAttribute('data-tab')); return; }
     const svc = event.target.closest('[data-svc]');
     if (svc) { serviceClick(svc.getAttribute('data-svc')); return; }
     const chip = event.target.closest('[data-task]');
@@ -481,6 +528,8 @@
   document.addEventListener('change', event => {
     if (event.target.id === 'wkShift') {
       try { localStorage.setItem('ptShift', event.target.value); } catch (_) { }
+      const setSel = $('setShift');
+      if (setSel) setSel.value = event.target.value;
       if (state.pick) { localStorage.removeItem(editKey(state.pick.cid, state.pick.lessonId)); state.suggest = null; applyPeriods(); }
       return;
     }
@@ -580,6 +629,24 @@
     loadDraft();
   } catch (_) { }
 
+  try { state.tab = localStorage.getItem('ptTab') || 'work'; } catch (_) { }
+  try {
+    $('setShift').value = shift();
+    $('setShift').addEventListener('change', () => {
+      try { localStorage.setItem('ptShift', $('setShift').value); } catch (_) { }
+      const wk = $('wkShift');
+      if (wk) wk.value = $('setShift').value;
+      if (state.pick) { localStorage.removeItem(editKey(state.pick.cid, state.pick.lessonId)); state.suggest = null; applyPeriods(); }
+    });
+    $('setOpen').addEventListener('click', () => {
+      toExtension({ kind: 'openPanel' }, 8000).then(reply => {
+        const inner = unpack(reply);
+        if (!inner || inner.ok !== true) notice('لم تُفتح الإعدادات. اضغط مطوّلًا على أيقونة دفتر نور في صفحة نور.');
+      });
+    });
+  } catch (_) { }
+
+  showTab(state.tab);
   render();
   setBar('', 'جارٍ الاتصال بإضافة دفتر نور…');
   setTimeout(() => {
