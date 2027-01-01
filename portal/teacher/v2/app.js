@@ -19,7 +19,7 @@
     { key: 'settings', name: 'الإعدادات', desc: 'المفتاح واللغة والمدرسة ونظام الحصص.',
       svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' }
   ];
-  const state = { ext: false, version: '', protocol: 0, sent: false, token: '', expiresAt: 0, kinds: [], data: null, license: null, open: Object.create(null), pick: null, bank: null, suggest: null, task: 'preparation', tab: 'work' };
+  const state = { ext: false, version: '', protocol: 0, sent: false, token: '', expiresAt: 0, kinds: [], data: null, license: null, open: Object.create(null), pick: null, bank: null, suggest: null, task: 'preparation', tab: 'work', openUnit: Object.create(null) };
   // فهرس البنك: عدد الحصص لكل درس حسب نظام المدرسة (النشرة) أو دليل المعلم.
   const GRADES = { 'الأول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10, 'الحادي عشر': 11, 'الثاني عشر': 12, 'ثاني عشر': 12, 'حادي عشر': 11 };
   const SUBJECTS = [
@@ -192,12 +192,19 @@
     return order.map(key => {
       const term = byTerm.get(key);
       const units = term.units.map(unit => {
-        const lessons = (unit.lessons || []).map((lesson, index) => {
+        const openUnit = state.openUnit[classItem.cid] || '';
+        const uKey = String(unit.termId || '') + '|' + String(unit.unitId || '');
+        const open = openUnit === uKey;
+        const lessons = open ? (unit.lessons || []).map((lesson, index) => {
           const picked = state.pick && String(state.pick.lessonId) === String(lesson.id) && String(state.pick.cid) === String(classItem.cid);
           return '<button class="lesson' + (picked ? ' pick' : '') + '" type="button" data-pick="' + esc([classItem.cid, unit.termId, unit.unitId, lesson.id].join('|')) + '" data-title="' + esc(lesson.title) + '" data-unit="' + esc(unit.unit || '') + '" data-no="' + (index + 1) + '">' +
             '<span class="n">' + (index + 1) + '</span><span>' + esc(lesson.title) + '</span></button>';
-        }).join('');
-        return '<div class="unit"><h5>' + esc(unit.unit || '') + '</h5><div class="lessons">' + lessons + '</div></div>';
+        }).join('') : '';
+        const count = (unit.lessons || []).length;
+        return '<div class="unit">' +
+          '<button class="unithead' + (open ? ' open' : '') + '" type="button" data-unitopen="' + esc(classItem.cid) + '" data-term="' + esc(unit.termId || '') + '" data-unitid="' + esc(unit.unitId || '') + '">' +
+          '<h5>' + esc(unit.unit || '') + '</h5><span class="ucount">' + count + ' درسًا</span><span class="caret">' + (open ? '▲' : '▼') + '</span></button>' +
+          (open ? '<div class="lessons">' + lessons + '</div>' : '') + '</div>';
       }).join('');
       return '<div class="term"><h4>' + esc(term.title || 'الفصل') + '</h4>' + units + '</div>';
     }).join('');
@@ -472,6 +479,9 @@
       state.ext = true;
       state.version = String(data.version || '');
       $('ver').textContent = state.version ? 'الإضافة ' + state.version : '';
+      if (state.version && state.version !== '2.9.57') {
+        notice('النسخة العاملة في هذا التبويب <b>' + esc(state.version) + '</b> وليست 2.9.57. حدّث الإضافة ثم <b>أعد تحميل هذه الصفحة</b> وصفحة نور، لأن الإضافة لا تستبدل نفسها في تبويب مفتوح.');
+      }
       $('legacy').hidden = false;
       load();
       return;
@@ -487,10 +497,27 @@
   });
 
   document.addEventListener('click', event => {
+    const unitToggle = event.target.closest('[data-unitopen]');
+    if (unitToggle) {
+      const cid = unitToggle.getAttribute('data-unitopen');
+      const key = String(unitToggle.getAttribute('data-term') || '') + '|' + String(unitToggle.getAttribute('data-unitid') || '');
+      state.openUnit[cid] = (state.openUnit[cid] || '') === key ? '' : key;
+      render();
+      return;
+    }
     const toggle = event.target.closest('[data-toggle]');
     if (toggle) {
       const cid = toggle.getAttribute('data-toggle');
-      state.open[cid] = !state.open[cid];
+      const wasOpen = Boolean(state.open[cid]);
+      state.open = Object.create(null);
+      state.openUnit = Object.create(null);
+      if (!wasOpen) {
+        state.open[cid] = true;
+        // الدرس المختار يبقى ظاهرًا: تُفتح وحدته وحدها إن كان في هذا الصف.
+        if (state.pick && String(state.pick.cid) === String(cid) && state.pick.lessonId) {
+          state.openUnit[cid] = String(state.pick.termId || '') + '|' + String(state.pick.unitId || '');
+        }
+      }
       render();
       return;
     }
